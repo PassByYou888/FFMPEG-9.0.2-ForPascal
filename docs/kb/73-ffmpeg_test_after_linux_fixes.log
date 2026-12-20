@@ -1,0 +1,52 @@
+### apitest build=0
+
+ checks=418 failures=0
+### apitest run=0
+### base_probe build=0
+base_probe failures=0
+### base_probe run=0
+### writer_test build=0
+writer_test failures=0
+### writer_test run=0
+### reader_test build=0
+[h264_cuvid @ 00000000072bf3c0] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 00000000072bd300] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 000000000769e200] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 000000000769d340] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 000000000769d7c0] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 000000000769e1c0] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 00000000072bf9c0] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 00000000072bf9c0] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 00000000072e57c0] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 00000000072c6f00] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 00000000072bf640] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+[h264_cuvid @ 00000000072e53c0] Failed loading nvcuvid.
+X:\ffmpeg\ffmpeg_test\media\sample.mp4gpu avcodec_open2(h264_cuvid) failed: Operation not permitted
+reader_test failures=0
+### reader_test run=0
+### extract_test build=0
+extract_test failures=0
+### extract_test run=0
+### player1_test build=0
+player1_test failures=0
+### player1_test run=0
+### player2_test build=0
+player2_test failures=0
+### player2_test run=0
+### datamarshal_test build=0
+datamarshal_test failures=0
+### datamarshal_test run=0
+ALL DONE failures=0
+
+exit=0
