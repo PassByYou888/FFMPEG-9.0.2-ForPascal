@@ -9,18 +9,16 @@ avdevice 63, swscale 10, swresample 7.
 
 ## Directory layout
 
-| Directory | Target | Files | Origin | Runtime check |
-| --- | --- | --- | --- | --- |
-| `win64/` | Windows x86_64 | `avcodec-63.dll`, `avdevice-63.dll`, `avfilter-12.dll`, `avformat-63.dll`, `avutil-61.dll`, `swresample-7.dll`, `swscale-10.dll` | official gyan.dev `full_build-shared` 9.0.2 | PASS on Windows x64 (native) |
-| `win32/` | Windows x86 (i686) | same 7 DLL names | built here (zig cc 0.17.0, mingw32) | PASS on Windows x64 (WOW64) |
-| `winarm64/` | Windows AArch64 | same 7 DLL names | built here (zig cc 0.17.0, mingw32) | structure only (no ARM64 Windows host) |
-| `linux64/` | Linux x86_64 | `libavcodec.so.63`, `libavdevice.so.63`, `libavfilter.so.12`, `libavformat.so.63`, `libavutil.so.61`, `libswresample.so.7`, `libswscale.so.10` | built here (zig cc 0.17.0, glibc 2.17 baseline) | PASS on Debian 13.5 x86_64 |
-| `linux-arm64/` | Linux AArch64 | same versioned `.so` names | built here (zig cc 0.17.0, glibc 2.17 baseline) | structure only |
-| `linux-loongarch64/` | Linux LoongArch64 | same versioned `.so` names | built here (zig cc 0.17.0, glibc 2.36 baseline) | structure only |
-| `freebsd-x64/` | FreeBSD 15 x86_64 | same versioned `.so` names | built here (zig cc 0.17.0) | PASS on FreeBSD 15.1 x86_64 |
-| `macos-x64/` | macOS x86_64 (10.13+) | `libavcodec.63.dylib`, `libavdevice.63.dylib`, `libavfilter.12.dylib`, `libavformat.63.dylib`, `libavutil.61.dylib`, `libswresample.7.dylib`, `libswscale.10.dylib` | built here (zig cc 0.17.0) | PASS on macOS 10.13.6 (Mac mini) |
-| `macos-arm64/` | macOS AArch64 (11.0+) | same `.dylib` names | built here (zig cc 0.17.0) | structure only |
-| `android-arm64/` | Android AArch64 (API 21+) | `libavcodec.so`, `libavdevice.so`, `libavfilter.so`, `libavformat.so`, `libavutil.so`, `libswresample.so`, `libswscale.so` | built here (NDK r27c clang, target API 21) | structure only |
+- **`win64/`** — Windows x86_64. Origin: official gyan.dev `full_build-shared` 9.0.2. Runtime check: PASS on Windows x64 (native). Files: `avcodec-63.dll`, `avdevice-63.dll`, `avfilter-12.dll`, `avformat-63.dll`, `avutil-61.dll`, `swresample-7.dll`, `swscale-10.dll`
+- **`win32/`** — Windows x86 (i686). Origin: built here (zig cc 0.17.0, mingw32). Runtime check: PASS on Windows x64 (WOW64). Files: same 7 DLL names
+- **`winarm64/`** — Windows AArch64. Origin: built here (zig cc 0.17.0, mingw32). Runtime check: structure only (no ARM64 Windows host). Files: same 7 DLL names
+- **`linux64/`** — Linux x86_64. Origin: built here (zig cc 0.17.0, glibc 2.17 baseline). Runtime check: PASS on Debian 13.5 x86_64. Files: `libavcodec.so.63`, `libavdevice.so.63`, `libavfilter.so.12`, `libavformat.so.63`, `libavutil.so.61`, `libswresample.so.7`, `libswscale.so.10`
+- **`linux-arm64/`** — Linux AArch64. Origin: built here (zig cc 0.17.0, glibc 2.17 baseline). Runtime check: structure only. Files: same versioned `.so` names
+- **`linux-loongarch64/`** — Linux LoongArch64. Origin: built here (zig cc 0.17.0, glibc 2.36 baseline). Runtime check: structure only. Files: same versioned `.so` names
+- **`freebsd-x64/`** — FreeBSD 15 x86_64. Origin: built here (zig cc 0.17.0). Runtime check: PASS on FreeBSD 15.1 x86_64. Files: same versioned `.so` names
+- **`macos-x64/`** — macOS x86_64 (10.13+). Origin: built here (zig cc 0.17.0). Runtime check: PASS on macOS 10.13.6 (Mac mini). Files: `libavcodec.63.dylib`, `libavdevice.63.dylib`, `libavfilter.12.dylib`, `libavformat.63.dylib`, `libavutil.61.dylib`, `libswresample.7.dylib`, `libswscale.10.dylib`
+- **`macos-arm64/`** — macOS AArch64 (11.0+). Origin: built here (zig cc 0.17.0). Runtime check: structure only. Files: same `.dylib` names
+- **`android-arm64/`** — Android AArch64 (API 21+). Origin: built here (NDK r27c clang, target API 21). Runtime check: structure only. Files: `libavcodec.so`, `libavdevice.so`, `libavfilter.so`, `libavformat.so`, `libavutil.so`, `libswresample.so`, `libswscale.so`
 
 "PASS" means the matching directory was uploaded to a real machine and
 `loadtest_posix` / `loadtest-win` opened all seven libraries in dependency order,
@@ -64,17 +62,15 @@ the host zig cc. libx264 was configured with `--enable-static --enable-pic
 
 Target-specific additions:
 
-| Target | Configure additions |
-| --- | --- |
-| win32 | `--target-os=mingw32 --arch=x86 --cpu=i686 --disable-asm` |
-| winarm64 | `--target-os=mingw32 --arch=aarch64 --disable-asm` |
-| linux64 | `--target-os=linux --arch=x86_64 --cpu=x86_64 --disable-x86asm` |
-| linux-arm64 | `--target-os=linux --arch=aarch64` |
-| linux-loongarch64 | `--target-os=linux --arch=loongarch64` |
-| freebsd-x64 | `--target-os=freebsd --arch=x86_64 --cpu=x86_64 --disable-x86asm` |
-| macos-x64 | `--target-os=darwin --arch=x86_64 --cpu=x86_64 --disable-asm --install-name-dir=@loader_path` (min 10.13) |
-| macos-arm64 | `--target-os=darwin --arch=aarch64 --disable-asm --install-name-dir=@loader_path` (min 11.0) |
-| android-arm64 | `--target-os=android --arch=aarch64 --enable-cross-compile` (NDK r27c, API 21) |
+- **win32**: `--target-os=mingw32 --arch=x86 --cpu=i686 --disable-asm`
+- **winarm64**: `--target-os=mingw32 --arch=aarch64 --disable-asm`
+- **linux64**: `--target-os=linux --arch=x86_64 --cpu=x86_64 --disable-x86asm`
+- **linux-arm64**: `--target-os=linux --arch=aarch64`
+- **linux-loongarch64**: `--target-os=linux --arch=loongarch64`
+- **freebsd-x64**: `--target-os=freebsd --arch=x86_64 --cpu=x86_64 --disable-x86asm`
+- **macos-x64**: `--target-os=darwin --arch=x86_64 --cpu=x86_64 --disable-asm --install-name-dir=@loader_path` (min 10.13)
+- **macos-arm64**: `--target-os=darwin --arch=aarch64 --disable-asm --install-name-dir=@loader_path` (min 11.0)
+- **android-arm64**: `--target-os=android --arch=aarch64 --enable-cross-compile` (NDK r27c, API 21)
 
 Notes:
 
