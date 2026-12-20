@@ -16,7 +16,7 @@ The binding is a dynamic-loading transcription of the FFmpeg 9.0.2 C ABI (avutil
 - `docs/` — architecture notes, API references, platform notes, and the knowledge base used while porting.
 - `prebuilt/README.md`, `prebuilt/SHA256SUMS.txt`, `prebuilt/LICENSE.txt` — platform notes, checksums, and the GPL v3 text for the binary packages.
 
-The ten `.7z` prebuilt packages are published under **Releases**. They are intentionally not stored in git history.
+The ten `.7z` prebuilt packages are published on the [v9.0.2 Release page](https://github.com/PassByYou888/FFMPEG-9.0.2-ForPascal/releases/tag/v9.0.2). They are intentionally not stored in git history; no local build is required to use them.
 
 ## Prebuilt shared libraries
 
