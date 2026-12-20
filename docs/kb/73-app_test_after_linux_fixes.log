@@ -1,0 +1,38 @@
+PASS  app_media_reader ../media/h264_bframes.mp4 50 320 240
+PASS  app_media_reader ../media/h265.mp4 50 320 240
+PASS  app_media_reader ../media/long_30fps.mp4 300 640 360
+PASS  app_media_reader ../media/raw_h264.264 50 320 240
+PASS  app_media_reader ../media/raw_h265.265 50 320 240
+PASS  app_player1 ../media/h264_bframes.mp4 50 320 240 audio
+PASS  app_player1 ../media/raw_h264.264 50 320 240
+PASS  app_player1 ../media/raw_h265.265 50 320 240
+PASS  app_player2 ../media/h264_bframes.mp4 50 320 240 audio
+PASS  app_player2 ../media/raw_h264.264 50 320 240
+PASS  app_player2 ../media/raw_h265.265 50 320 240
+PASS  app_player2 ../media/real_demo_clip.mp4 487 540 960
+PASS  app_encode libx264 encode_libx264.h264 320 240 50 25 25 2 800
+PASS  app_encode libx265 encode_libx265.h265 320 240 50 25 25 2 800
+PASS  app_mjpeg 
+compiler: C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc64.exe
+platform: Win64
+build exit=0 log=build\Win64\build.log
+PASS  build app_delphi_reader
+compiler: C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc64.exe
+platform: Win64
+build exit=0 log=build\Win64\build.log
+PASS  build app_delphi_player2
+compiler: C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc64.exe
+platform: Win64
+build exit=0 log=build\Win64\build.log
+PASS  build app_delphi_encode
+PASS  app_delphi_reader ../media/h264_bframes.mp4 50 320 240
+PASS  app_delphi_reader ../media/raw_h264.264 50 320 240
+PASS  app_delphi_player2 ../media/h264_bframes.mp4 50 320 240 audio
+PASS  app_delphi_player2 ../media/real_demo_clip.mp4 487 540 960
+PASS  app_delphi_encode libx264 delphi_encode_libx264.h264 320 240 50 25 25 2 800
+PASS  app_delphi_encode libx265 delphi_encode_libx265.h265 320 240 50 25 25 2 800
+PASS  app_live rtsp://127.0.0.1:8554/live 4 tcp 25
+PASS  app_live rtsp://127.0.0.1:8554/live 4 udp 25
+PASS  app_live rtmp://127.0.0.1:1935/live 4 tcp 25
+ALL DONE cases=27 failures=0
+exit=0
