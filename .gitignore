@@ -1,0 +1,16 @@
+# Binary payloads live in GitHub Releases, not in git history.
+*.7z
+*.zip
+*.tar.gz
+*.tar.xz
+*.dll
+*.so
+*.so.*
+*.dylib
+*.exe
+*.o
+*.ppu
+*.dcu
+*.class
+__history/
+__recovery/
