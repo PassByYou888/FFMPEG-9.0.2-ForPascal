@@ -1,0 +1,26 @@
+Linux run of app_test harnesses (Ubuntu 22.04.5, FPC 3.2.2 unpacked locally, FFmpeg 9.0.2 built locally).
+Command: app_test/tools/run_all_linux.sh  (after tools/build_linux.sh)
+Exit code: 0
+
+===== readers =====
+[PASS] app_media_reader h264_bframes.mp4 50 320 240
+[PASS] app_media_reader h265.mp4 50 320 240
+[PASS] app_media_reader long_30fps.mp4 300 640 360
+[PASS] app_media_reader raw_h264.264 50 320 240
+[PASS] app_media_reader raw_h265.265 50 320 240
+===== players =====
+[PASS] app_player1 h264_bframes.mp4 50 320 240 audio
+[PASS] app_player1 raw_h264.264 50 320 240
+[PASS] app_player1 raw_h265.265 50 320 240
+[PASS] app_player2 h264_bframes.mp4 50 320 240 audio
+[PASS] app_player2 raw_h264.264 50 320 240
+[PASS] app_player2 raw_h265.265 50 320 240
+===== writers =====
+[PASS] app_encode libx264 encode_libx264.h264
+[PASS] app_encode libx265 encode_libx265.h265
+[PASS] app_mjpeg
+===== live (rtsp/rtmp) =====
+[PASS] app_live rtsp://127.0.0.1:8554/live 4 tcp 25
+[PASS] app_live rtsp://127.0.0.1:8554/live 3 udp 25
+[PASS] app_live rtmp://127.0.0.1:1935/live 3 tcp 25
+ALL DONE cases=17 failures=0
