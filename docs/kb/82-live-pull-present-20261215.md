@@ -97,14 +97,12 @@ of the call you are about to make.** The guard now sits after `Render_Preview`.
 30 s run, `_905` pushing `-auto:30`, `_906` pulling `-auto:30`, mediamtx on the
 same box, software decode, no GPU path:
 
-| metric | before | after |
-| --- | --- | --- |
-| decoded | 25.0 fps | 24.8-25.6 fps |
-| shown (window) | 16.5 fps (and 18-19 after only the blit fix) | **23.8-25.6 fps** |
-| copy (DIB) | - | 0.0-2.2 ms |
-| blit (StretchBlt) | 4.6-14.7 ms | 0.6-3.9 ms |
-| total paint | ~11 ms avg | 1.1-5 ms |
-| reconnects | 0 | 0 (727 frames, average 24.2 fps) |
+- **decoded** — before: 25.0 fps; after: 24.8-25.6 fps
+- **shown (window)** — before: 16.5 fps (and 18-19 after only the blit fix); after: **23.8-25.6 fps**
+- **copy (DIB)** — before: -; after: 0.0-2.2 ms
+- **blit (StretchBlt)** — before: 4.6-14.7 ms; after: 0.6-3.9 ms
+- **total paint** — before: ~11 ms avg; after: 1.1-5 ms
+- **reconnects** — before: 0; after: 0 (727 frames, average 24.2 fps)
 
 So the window now tracks the source at 25 fps with roughly 10 % of one core for
 the whole decode + present path. No GPU path is needed to reach the source frame
