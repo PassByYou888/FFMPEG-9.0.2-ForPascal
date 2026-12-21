@@ -167,12 +167,10 @@ Changes:
 
 Verification (headless, `repro2`, decode loop of `_112`, 16 s per file):
 
-| file | fps | audio | result |
-|---|---|---|---|
-| young_girl_and_song.mp4 | 30 | 44.1k stereo | audio starts at 0.000 s, pos 15.774 / master 15.774, drops 0 |
-| market2.mp4 | 30 | 44.1k mono | audio starts, pos 15.727, drops 0 |
-| 1_10.mp4 | 23.976 | 48k 5.1 | audio starts, pos 15.777, drops 0 (was silent after 4.4 s) |
-| gameOfThrones.mp4 | 23.976 | none | wall clock, master 16.000 at wall 16.002 |
+- **young_girl_and_song.mp4** — fps: 30; audio: 44.1k stereo; result: audio starts at 0.000 s, pos 15.774 / master 15.774, drops 0
+- **market2.mp4** — fps: 30; audio: 44.1k mono; result: audio starts, pos 15.727, drops 0
+- **1_10.mp4** — fps: 23.976; audio: 48k 5.1; result: audio starts, pos 15.777, drops 0 (was silent after 4.4 s)
+- **gameOfThrones.mp4** — fps: 23.976; audio: none; result: wall clock, master 16.000 at wall 16.002
 
 The master clock runs 1:1 with the wall clock in every run; the only offset is
 the 0.22 s one-time device start latency before the first sample is consumed.
