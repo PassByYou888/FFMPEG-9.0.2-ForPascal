@@ -21,10 +21,8 @@ expected := ((now_us - FStart_US) * FFPS + 500000) div 1000000
 While the link is down the clock keeps running but no frame is written, so the
 first frame after a reconnect was assigned a PTS *ahead* by the whole outage:
 
-| outage | PTS jump before the fix |
-| ------ | ----------------------- |
-| 22.6 s | 22.6 s |
-| 35.7 s | 35.7 s |
+- **22.6 s** — 22.6 s
+- **35.7 s** — 35.7 s
 
 A player or a segmenter sees that as a discontinuity, and a slice-based packager
 cannot cut a segment across it - the stream looks "stuck" from the viewer side
@@ -59,11 +57,9 @@ that never pumps therefore:
 
 Every embedding application now calls `CheckDoStatus` from its UI timer:
 
-| demo | line |
-| ---- | ---- |
-| `_905` | first statement of `tmrUiTimer` |
-| `_906` | first statement of `tmrUiTimer` |
-| `_179` | already pumped through `CheckThread` in `fpsTimerTimer` |
+- **`_905`** — first statement of `tmrUiTimer`
+- **`_906`** — first statement of `tmrUiTimer`
+- **`_179`** — already pumped through `CheckThread` in `fpsTimerTimer`
 
 After the fix the same soak shows the library talking:
 
@@ -187,9 +183,7 @@ inside it.
 
 ## 7. Command line, both demos
 
-| switch | meaning |
-| ------ | ------- |
-| `-auto:<seconds>` | push for that long, write evidence files, exit |
-| `-keepalive` | supervisor on: restart a dead worker, restart a stalled one |
-| `-noreconnect` | `Auto_Reconnect := False`; the link error kills the worker and the supervisor is what brings it back |
-| `-ui` (`_179` only) | scripted UI walk-through, screenshots written by the program |
+- **`-auto:<seconds>`** — push for that long, write evidence files, exit
+- **`-keepalive`** — supervisor on: restart a dead worker, restart a stalled one
+- **`-noreconnect`** — `Auto_Reconnect := False`; the link error kills the worker and the supervisor is what brings it back
+- **`-ui` (`_179` only)** — scripted UI walk-through, screenshots written by the program
