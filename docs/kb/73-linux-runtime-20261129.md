@@ -5,13 +5,11 @@ measured on a headless cloud VM, not inferred.
 
 ## Environment
 
-| item | value |
-|---|---|
-| OS | Ubuntu 22.04.5 LTS, kernel x86_64 |
-| user | uid 1234, no root, no sudo |
-| CPU | 4 cores |
-| system FFmpeg | 4.x only (`libavutil.so.56`) — unusable for a 9.x binding |
-| Lazarus | absent, and not needed |
+- **OS** — Ubuntu 22.04.5 LTS, kernel x86_64
+- **user** — uid 1234, no root, no sudo
+- **CPU** — 4 cores
+- **system FFmpeg** — 4.x only (`libavutil.so.56`) — unusable for a 9.x binding
+- **Lazarus** — absent, and not needed
 
 ## Toolchain that had to be assembled by hand
 
@@ -33,16 +31,14 @@ dpkg-deb -x x.deb ~/fpcroot
 
 Packages that were actually needed (jammy set, `3.2.2+dfsg-9ubuntu1`):
 
-| deb | why |
-|---|---|
-| `fp-compiler-3.2.2` | `ppcx64` |
-| `fp-units-rtl-3.2.2` | `system`, `sysutils`, `classes`, `rtl-objpas` (Variants) |
-| `fp-units-base-3.2.2` | base units the RTL pulls in |
-| `fp-units-misc-3.2.2` | misc units |
-| `fp-units-fcl-3.2.2` | `SyncObjs` (fcl-base) and the FCL the projects declare |
-| `fp-units-net-3.2.2` | net units referenced by FCL |
-| `fp-utils-3.2.2` | `fpcres` (the resource compiler) |
-| `libx264-dev` (x/x264 pool) | `x264.h` + `libx264.so` for the FFmpeg build |
+- **`fp-compiler-3.2.2`** — `ppcx64`
+- **`fp-units-rtl-3.2.2`** — `system`, `sysutils`, `classes`, `rtl-objpas` (Variants)
+- **`fp-units-base-3.2.2`** — base units the RTL pulls in
+- **`fp-units-misc-3.2.2`** — misc units
+- **`fp-units-fcl-3.2.2`** — `SyncObjs` (fcl-base) and the FCL the projects declare
+- **`fp-units-net-3.2.2`** — net units referenced by FCL
+- **`fp-utils-3.2.2`** — `fpcres` (the resource compiler)
+- **`libx264-dev` (x/x264 pool)** — `x264.h` + `libx264.so` for the FFmpeg build
 
 Two details that cost time:
 
