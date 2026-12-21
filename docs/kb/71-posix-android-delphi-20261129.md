@@ -12,13 +12,11 @@ Before this change `LibOpenFile` / `LibSymbol` / `LibCloseHandle` only had
 `Dynlibs` exports the same names, but a Delphi Android build had no way to
 compile the binding at all. Now:
 
-| platform | open | symbol | close |
-|---|---|---|---|
-| FPC (all) | `Dynlibs.LoadLibrary` | `GetProcedureAddress` | `UnloadLibrary` |
-| Delphi Windows | `LoadLibrary` | `GetProcAddress` | `FreeLibrary` |
-| Delphi Android | `dlopen` (`libdl.so`) | `dlsym` | `dlclose` |
-| Delphi macOS | same, via `libSystem.B.dylib` | | |
-| Delphi Linux | same, via `libdl.so.2` | | |
+- **FPC (all)** — open: `Dynlibs.LoadLibrary`; symbol: `GetProcedureAddress`; close: `UnloadLibrary`
+- **Delphi Windows** — open: `LoadLibrary`; symbol: `GetProcAddress`; close: `FreeLibrary`
+- **Delphi Android** — open: `dlopen` (`libdl.so`); symbol: `dlsym`; close: `dlclose`
+- **Delphi macOS** — open: same, via `libSystem.B.dylib`
+- **Delphi Linux** — open: same, via `libdl.so.2`
 
 Also:
 * `FFmpegLibraryFileName` now returns `libavutil.so` (no version) on Android,
@@ -53,13 +51,11 @@ to the project; the `.dproj` stays path-free as the user requires).
 
 Results on this machine:
 
-| case | result |
-|---|---|
-| `app_delphi_reader h264_bframes.mp4 50 320 240` | failures=0 (50 frames) |
-| `app_delphi_player2 h264_bframes.mp4 50 320 240 audio` | failures=0, 50/50 updates, 1985 ms, bass available |
-| `app_delphi_player2 real_demo_clip.mp4 487 540 960` | failures=0, 487/487 updates, 16.27 s (the case that crashed before the `CopyBGRAFrame` fix) |
-| `app_delphi_encode libx264 …` | failures=0, 14379 bytes — byte-identical to the FPC run |
-| `app_delphi_encode libx265 …` | failures=0, 16011 bytes — byte-identical to the FPC run |
+- **`app_delphi_reader h264_bframes.mp4 50 320 240`** — failures=0 (50 frames)
+- **`app_delphi_player2 h264_bframes.mp4 50 320 240 audio`** — failures=0, 50/50 updates, 1985 ms, bass available
+- **`app_delphi_player2 real_demo_clip.mp4 487 540 960`** — failures=0, 487/487 updates, 16.27 s (the case that crashed before the `CopyBGRAFrame` fix)
+- **`app_delphi_encode libx264 …`** — failures=0, 14379 bytes — byte-identical to the FPC run
+- **`app_delphi_encode libx265 …`** — failures=0, 16011 bytes — byte-identical to the FPC run
 
 The identical byte counts are the useful signal: the two toolchains drive the
 same encoder through different RTL paths and land on the same bitstream.
