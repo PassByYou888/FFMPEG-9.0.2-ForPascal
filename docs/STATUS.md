@@ -7,14 +7,12 @@ Anything not yet proven is listed under "Open work".
 
 ## Reference release
 
-| Item | Value |
-| --- | --- |
-| FFmpeg release | 9.0.2 |
-| ABI source | `downloads/src/FFmpeg-n9.0.2` (GitHub tag archive, 17,319,950 bytes) |
-| Windows shared build | gyan.dev `ffmpeg-9.0.2-full_build-shared-win64.7z` (59,758,994 bytes) |
-| Extracted | `downloads/win64/ffmpeg-9.0.2-full_build-shared/` |
-| Headers matching the DLLs | `downloads/headers` (145 files) |
-| Library versions | avutil 61.1.102, avcodec 63.1.102, avformat 63.1.102, avfilter 12.1.102, avdevice 63.1.102, swscale 10.1.102, swresample 7.1.102 |
+- **FFmpeg release** — 9.0.2
+- **ABI source** — `downloads/src/FFmpeg-n9.0.2` (GitHub tag archive, 17,319,950 bytes)
+- **Windows shared build** — gyan.dev `ffmpeg-9.0.2-full_build-shared-win64.7z` (59,758,994 bytes)
+- **Extracted** — `downloads/win64/ffmpeg-9.0.2-full_build-shared/`
+- **Headers matching the DLLs** — `downloads/headers` (145 files)
+- **Library versions** — avutil 61.1.102, avcodec 63.1.102, avformat 63.1.102, avfilter 12.1.102, avdevice 63.1.102, swscale 10.1.102, swresample 7.1.102
 
 The DLL names delivered by the package confirm the versions:
 `avutil-61.dll`, `avcodec-63.dll`, `avformat-63.dll`, `avfilter-12.dll`,
@@ -24,16 +22,14 @@ The DLL names delivered by the package confirm the versions:
 
 Files in `X:\ffmpeg_new`:
 
-| File | Contents |
-| --- | --- |
-| `Z.FFMPEG.pas` | unit, scalar types, pointer aliases, opaque types, loader API, inline helpers |
-| `Z.FFMPEG.Const.inc` | 582 numeric constants generated from the headers |
-| `Z.FFMPEG.Channel.inc` | 76 channel mask / layout constants |
-| `Z.FFMPEG.Enum.inc` | 26 enumerations (incl. SwsFlags, SwrEngine) |
-| `Z.FFMPEG.Structs.inc` | structure mirror of the C records |
-| `Z.FFMPEG.Api.*.inc` | 7 files, 216 typed entry point variables |
-| `Z.FFMPEG.Bind.inc` | 216 `Bind(...)` statements used by the loader |
-| `Z.FFMPEG.Loader.inc` | library loading, symbol binding, registry, Free_ffmpeg |
+- **`Z.FFMPEG.pas`** — unit, scalar types, pointer aliases, opaque types, loader API, inline helpers
+- **`Z.FFMPEG.Const.inc`** — 582 numeric constants generated from the headers
+- **`Z.FFMPEG.Channel.inc`** — 76 channel mask / layout constants
+- **`Z.FFMPEG.Enum.inc`** — 26 enumerations (incl. SwsFlags, SwrEngine)
+- **`Z.FFMPEG.Structs.inc`** — structure mirror of the C records
+- **`Z.FFMPEG.Api.*.inc`** — 7 files, 216 typed entry point variables
+- **`Z.FFMPEG.Bind.inc`** — 216 `Bind(...)` statements used by the loader
+- **`Z.FFMPEG.Loader.inc`** — library loading, symbol binding, registry, Free_ffmpeg
 
 Generation is reproducible: `ffmpeg_test/tools/gen_enums.py`,
 `assemble_enums.py`, `gen_consts.py`, `gen_channels.py`, `gen_api.py`.
@@ -93,11 +89,9 @@ Delphi. What remains is outside this machine's toolchain:
 
 ## Progress log
 
-| date | item | result |
-| --- | --- | --- |
-| 2026-11-27 | environment: FPC cannot use the share root as unit path, PPU reuse crashes | documented in kb/00-toolchain.md, mirror + base_probe green |
-| 2026-11-27 | TMRaster pixel layout measured | BGRA, kb/10-reader.md |
-| 2026-11-27 | Z.FFMPEG.Writer ported | writer_test failures=0, streams validated with ffmpeg.exe, kb/20-writer.md |
+- **2026-11-27** — item: environment: FPC cannot use the share root as unit path, PPU reuse crashes; result: documented in kb/00-toolchain.md, mirror + base_probe green
+- **2026-11-27** — item: TMRaster pixel layout measured; result: BGRA, kb/10-reader.md
+- **2026-11-27** — item: Z.FFMPEG.Writer ported; result: writer_test failures=0, streams validated with ffmpeg.exe, kb/20-writer.md
 
 ## Progress log (Reader, 2026-11-27)
 * Z.FFMPEG.Reader.pas ported to FFmpeg 9.0.2; public API unchanged, `Drain` and
