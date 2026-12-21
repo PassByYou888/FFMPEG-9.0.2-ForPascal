@@ -16,12 +16,10 @@ programs and starts extending the matrix past Win64.
 
 ## New harnesses (all in `X:\ffmpeg\app_test\`)
 
-| harness | replicates | what it proves |
-|---|---|---|
-| `app_demo_loopseek` | `_16/_17/_27/_40_41/_42_43/_44_45/_46/_85`: `ReadFrame(raster, False)` in a timer, `Seek(0)` on False | every pass decodes the whole clip, first/last frame hashes are identical across passes, presentation time is monotonic and spans the clip, raster geometry follows the reader |
-| `app_tool_encode` | `ZR\tools\MPEGEncodeTool`: 5-arg `Reader.Create`, `Addional_Options.ImportFromStrings`, `OpenH264Codec(named)` with CPU fallback, `EncodeRaster` loop, `Flush` | named encoder (libx264/libx265/h264_nvenc) or CPU fallback is accepted, the written stream reopens, frame count/geometry/time survive and colour stays within tolerance 30 |
-| `app_remote_mjpeg` | `ZRD\ZRemoteDesktop_Chinese\ZRemoteCodec_MJPEG.pas`: `OpenJPEGCodec` + `TFFMPEG_VideoStreamReader.WriteBuffer` | the same byte stream fed whole and fed in 13/97-byte pieces yields the same frame count, geometry and colour, i.e. chunk boundaries inside a JPEG do not lose frames |
-| `app_loader_modes` | three loader styles in the collection: implicit unit initialization, `Load_ffmpeg(<dir>)` after an `FFMPEGOK` probe, and the no-argument `Load_ffmpeg()` | each style ends with a working binding and a real decode afterwards |
+- **`app_demo_loopseek`** — replicates: `_16/_17/_27/_40_41/_42_43/_44_45/_46/_85`: `ReadFrame(raster, False)` in a timer, `Seek(0)` on False; what it proves: every pass decodes the whole clip, first/last frame hashes are identical across passes, presentation time is monotonic and spans the clip, raster geometry follows the reader
+- **`app_tool_encode`** — replicates: `ZR\tools\MPEGEncodeTool`: 5-arg `Reader.Create`, `Addional_Options.ImportFromStrings`, `OpenH264Codec(named)` with CPU fallback, `EncodeRaster` loop, `Flush`; what it proves: named encoder (libx264/libx265/h264_nvenc) or CPU fallback is accepted, the written stream reopens, frame count/geometry/time survive and colour stays within tolerance 30
+- **`app_remote_mjpeg`** — replicates: `ZRD\ZRemoteDesktop_Chinese\ZRemoteCodec_MJPEG.pas`: `OpenJPEGCodec` + `TFFMPEG_VideoStreamReader.WriteBuffer`; what it proves: the same byte stream fed whole and fed in 13/97-byte pieces yields the same frame count, geometry and colour, i.e. chunk boundaries inside a JPEG do not lose frames
+- **`app_loader_modes`** — replicates: three loader styles in the collection: implicit unit initialization, `Load_ffmpeg(<dir>)` after an `FFMPEGOK` probe, and the no-argument `Load_ffmpeg()`; what it proves: each style ends with a working binding and a real decode afterwards
 
 ## Results
 
