@@ -6,18 +6,14 @@ by a build or a run on this machine (Win64, FFmpeg 9.0.2 shared,
 
 Units covered:
 
-| Unit | Role |
-| --- | --- |
-| `X:\ffmpeg\Z.FFMPEG.Pusher.pas` | RTMP / RTSP / file publisher. Generates no pixels of its own: it takes a `TMRaster` plus optional PCM and muxes them. |
-| `X:\ffmpeg\Z.FFMPEG.Reader.pas` | Receiver / decoder, unchanged in shape but two behaviour fixes below. |
+- **`X:\ffmpeg\Z.FFMPEG.Pusher.pas`** — RTMP / RTSP / file publisher. Generates no pixels of its own: it takes a `TMRaster` plus optional PCM and muxes them.
+- **`X:\ffmpeg\Z.FFMPEG.Reader.pas`** — Receiver / decoder, unchanged in shape but two behaviour fixes below.
 
 Demos:
 
-| Demo | Where | Build |
-| --- | --- | --- |
-| `_179_ffmpeg_pusher_LivePush` | `S:\ZAI_Demo\_179_...` (FMX, Delphi 13) | `dcc64`, target `..\Binary` |
-| `_905_LivePushLab` | `Q:\FFMPEG_Demo\_905_...` (LCL, FPC) | `lazbuild`, target `..\Binary` |
-| `_906_LivePullLab` | `Q:\FFMPEG_Demo\_906_...` (LCL, FPC) | `lazbuild`, target `..\Binary` |
+- **`_179_ffmpeg_pusher_LivePush`** — Where: `S:\ZAI_Demo\_179_...` (FMX, Delphi 13); Build: `dcc64`, target `..\Binary`
+- **`_905_LivePushLab`** — Where: `Q:\FFMPEG_Demo\_905_...` (LCL, FPC); Build: `lazbuild`, target `..\Binary`
+- **`_906_LivePullLab`** — Where: `Q:\FFMPEG_Demo\_906_...` (LCL, FPC); Build: `lazbuild`, target `..\Binary`
 
 Both compilers build the publisher: `_179` links `dcc64` in 13.4 s
 (445 283 lines); `_905` links `lazbuild` for x86_64-win64. That is the
@@ -164,13 +160,11 @@ pattern, 906 receives it, and each window reports only what that side measured.
 Measured numbers with mediamtx (`X:\zAI\Binary\mediamtx.exe`, config declaring
 `live/stream1`, RTSP 8554 / RTMP 1935):
 
-| Run | Result |
-| --- | --- |
-| `_905 -auto:16` RTMP | 390/399 frames, drop 9, audio 688, key 8, 266 kB/s, connect 1, write err 0, `12.0 s`-class duration fixed |
-| `_905` `_179` at 25 fps | drop 0 over 250–257 frame runs |
-| `_906 -auto:14` RTSP | 317 frames, 0 reconnects, average 22.5 fps (includes the 2.5 s probe) |
-| `_906` link cut | 3 reconnects, recovery, 771 frames, 25.0 fps |
-| `_906` dead port | `open failed, will retry`, exit 0 after the auto window |
+- **`_905 -auto:16` RTMP** — 390/399 frames, drop 9, audio 688, key 8, 266 kB/s, connect 1, write err 0, `12.0 s`-class duration fixed
+- **`_905` `_179` at 25 fps** — drop 0 over 250–257 frame runs
+- **`_906 -auto:14` RTSP** — 317 frames, 0 reconnects, average 22.5 fps (includes the 2.5 s probe)
+- **`_906` link cut** — 3 reconnects, recovery, 771 frames, 25.0 fps
+- **`_906` dead port** — `open failed, will retry`, exit 0 after the auto window
 
 `_905` still drops ~2 % because its pacing uses `TCompute.Sleep(1)` as a coarse
 tick; `_179` uses a QPC deadline plus a waitable timer and reaches 0. That is a
