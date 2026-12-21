@@ -54,8 +54,12 @@ The units target both Free Pascal 3.2.2 (Lazarus) and Delphi 13. The binding uni
 
 The original port was verified with FPC 3.2.2 and Delphi 13 Win64. The `docs/kb/` notes record the API surface, ABI versions, hardware-switch rules, and the known platform gaps.
 
-## Licence
+## Licence and third-party notices
 
-The Pascal bindings and media units are licensed under **LGPL 2.1 or later**, matching FFmpeg. See `LICENSE`.
+The Pascal bindings, media units and documentation in this repository are written by Lao Zhang (PassByYou888) and released under **GNU Lesser General Public License v2.1 or later** (LGPL-2.1-or-later), matching FFmpeg's library licensing model. See the root `LICENSE`.
 
-The prebuilt binary packages are **GPL v3**: they are built with `--enable-gpl` and statically link libx264, and the official win64 full build also includes libx265. See `prebuilt/LICENSE.txt`. Each package also retains the licence files shipped by its upstream build.
+This repository binds **FFmpeg 9.0.2** (Copyright (c) the FFmpeg developers), which is itself distributed under the LGPL/GPL depending on its build configuration. The binding layer does not relicense FFmpeg; the upstream FFmpeg copyright and licence notices apply to the FFmpeg libraries used at runtime.
+
+The prebuilt binary packages under `prebuilt/` are **GPL v3** distributions built with `--enable-gpl` and statically linked with libx264; the official win64 full build also includes libx265. Each package retains the licence files shipped by its upstream build (see `prebuilt/LICENSE.txt`). **libx264** is GPL-2.0-or-later (or commercial from its authors); **libx265** is GPL-2.0 (or commercial from its authors). Because x265 is GPL-2.0 while the prebuilt bundle is labelled GPLv3, verify x265's GPLv2 compatibility and the upstream package terms before redistributing the binaries. The prebuilt packages may also carry additional components whose notices are listed in their package licence files.
+
+No FFmpeg source tree is bundled here. The author grants no patent licence; H.264/AVC, H.265/HEVC, AAC and other codec standards may require separate patent-pool or owner licences depending on jurisdiction and use. This section is not legal advice.
