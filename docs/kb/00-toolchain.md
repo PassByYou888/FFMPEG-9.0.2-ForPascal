@@ -4,16 +4,14 @@ Verified on 2026-11-27 on WIN11B4 (Windows, local shell = PowerShell 7).
 
 ## Layout
 
-| Path | Meaning |
-| --- | --- |
-| `X:\` | Z library moved to the network share `\\hpc888\CoreLibrary` (DriveType 4). Root holds Z.Core.pas, Z.Define.inc, Z.MD5_64.obj, ... |
-| `X:\Render` | 220 units, includes Z.MemoryRaster.pas |
-| `X:\ObjectData` | 33 units, includes Z.ZDB2.pas (required by Z.MemoryRaster) |
-| `X:\h264`, `X:\h265` | native Pascal codecs used by Reader's PasH264 helpers |
-| `X:\ffmpeg` | the old 4.0 based units being ported |
-| `X:\ffmpeg_new` | new units |
-| `C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe` | FPC 3.2.2 |
-| `C:\lazarus\lazbuild.exe` | Lazarus lazbuild |
+- **`X:\`** — Z library moved to the network share `\\hpc888\CoreLibrary` (DriveType 4). Root holds Z.Core.pas, Z.Define.inc, Z.MD5_64.obj, ...
+- **`X:\Render`** — 220 units, includes Z.MemoryRaster.pas
+- **`X:\ObjectData`** — 33 units, includes Z.ZDB2.pas (required by Z.MemoryRaster)
+- **`X:\h264`, `X:\h265`** — native Pascal codecs used by Reader's PasH264 helpers
+- **`X:\ffmpeg`** — the old 4.0 based units being ported
+- **`X:\ffmpeg_new`** — new units
+- **`C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe`** — FPC 3.2.2
+- **`C:\lazarus\lazbuild.exe`** — Lazarus lazbuild
 
 ## Defect 1 - FPC cannot use the share root as a unit search path
 
