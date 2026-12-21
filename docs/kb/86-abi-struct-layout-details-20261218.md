@@ -21,11 +21,9 @@ the tools.
 
 ## 2. Targets and ABI classes
 
-| ABI class | Targets | Pointer | C `long` | Scalar notes |
-| --- | --- | ---: | ---: | --- |
-| Win64 / LLP64 | `win64`, `winarm64` | 8 | 4 | enums 4; Int64/Double 8-byte aligned |
-| Win32 / ILP32 | `win32` | 4 | 4 | enums 4; Int64/Double 8-byte aligned |
-| LP64 | `linux64`, `linux-arm64`, `linux-loongarch64`, `freebsd-x64`, `macos-x64`, `macos-arm64`, `android-arm64` | 8 | 8 | enums 4; Int64/Double/Pointer 8-byte aligned |
+- **Win64 / LLP64** — Targets: `win64`, `winarm64`; Pointer: 8; C `long`: 4; Scalar notes: enums 4; Int64/Double 8-byte aligned
+- **Win32 / ILP32** — Targets: `win32`; Pointer: 4; C `long`: 4; Scalar notes: enums 4; Int64/Double 8-byte aligned
+- **LP64** — Targets: `linux64`, `linux-arm64`, `linux-loongarch64`, `freebsd-x64`, `macos-x64`, `macos-arm64`, `android-arm64`; Pointer: 8; C `long`: 8; Scalar notes: enums 4; Int64/Double/Pointer 8-byte aligned
 
 The seven LP64 targets have identical layouts for all 32 records (verified against
 the per-target C dumps in the original audit); the table therefore shows one
@@ -34,18 +32,16 @@ inside the 64-bit group is Windows vs LP64 at `AVIOContext.checksum`.
 
 ## 3. Verification matrix
 
-| Target | C compiler layout dump | Pascal compiler probe | Field mismatches |
-| --- | --- | --- | ---: |
-| `win64` | `zig cc` 0.17.0, `x86_64-windows-gnu` (re-run 2026-12-18) | FPC 3.2.2 Win64 + Delphi 13 `dcc64` (both run) | 0 / 0 |
-| `win32` | `zig cc` 0.17.0, `x86-windows-gnu` (re-run 2026-12-18) | Delphi 13 `dcc32` (run) | 0 |
-| `linux64` | `zig cc` 0.17.0, `x86_64-linux-gnu` (re-run 2026-12-18) | C-layout comparison only | 0 |
-| `linux-arm64` | `zig cc` 0.17.0, `aarch64-linux-gnu` (original audit) | C-layout comparison only | 0 |
-| `linux-loongarch64` | `zig cc` 0.17.0, `loongarch64-linux-gnu` (original audit) | C-layout comparison only | 0 |
-| `freebsd-x64` | `zig cc` 0.17.0, `x86_64-freebsd` (original audit) | C-layout comparison only | 0 |
-| `macos-x64` | `zig cc` 0.17.0, `x86_64-macos.10.13` (original audit) | C-layout comparison only | 0 |
-| `macos-arm64` | `zig cc` 0.17.0, `aarch64-macos.11.0` (original audit) | C-layout comparison only | 0 |
-| `android-arm64` | Android NDK r27c clang, `aarch64-linux-android21` (original audit) | C-layout comparison only | 0 |
-| `winarm64` | `zig cc` 0.17.0, `aarch64-windows-gnu` (original audit) | shares Win64 ABI class | 0 |
+- **`win64`** — C compiler layout dump: `zig cc` 0.17.0, `x86_64-windows-gnu` (re-run 2026-12-18); Pascal compiler probe: FPC 3.2.2 Win64 + Delphi 13 `dcc64` (both run); Field mismatches: 0 / 0
+- **`win32`** — C compiler layout dump: `zig cc` 0.17.0, `x86-windows-gnu` (re-run 2026-12-18); Pascal compiler probe: Delphi 13 `dcc32` (run); Field mismatches: 0
+- **`linux64`** — C compiler layout dump: `zig cc` 0.17.0, `x86_64-linux-gnu` (re-run 2026-12-18); Pascal compiler probe: C-layout comparison only; Field mismatches: 0
+- **`linux-arm64`** — C compiler layout dump: `zig cc` 0.17.0, `aarch64-linux-gnu` (original audit); Pascal compiler probe: C-layout comparison only; Field mismatches: 0
+- **`linux-loongarch64`** — C compiler layout dump: `zig cc` 0.17.0, `loongarch64-linux-gnu` (original audit); Pascal compiler probe: C-layout comparison only; Field mismatches: 0
+- **`freebsd-x64`** — C compiler layout dump: `zig cc` 0.17.0, `x86_64-freebsd` (original audit); Pascal compiler probe: C-layout comparison only; Field mismatches: 0
+- **`macos-x64`** — C compiler layout dump: `zig cc` 0.17.0, `x86_64-macos.10.13` (original audit); Pascal compiler probe: C-layout comparison only; Field mismatches: 0
+- **`macos-arm64`** — C compiler layout dump: `zig cc` 0.17.0, `aarch64-macos.11.0` (original audit); Pascal compiler probe: C-layout comparison only; Field mismatches: 0
+- **`android-arm64`** — C compiler layout dump: Android NDK r27c clang, `aarch64-linux-android21` (original audit); Pascal compiler probe: C-layout comparison only; Field mismatches: 0
+- **`winarm64`** — C compiler layout dump: `zig cc` 0.17.0, `aarch64-windows-gnu` (original audit); Pascal compiler probe: shares Win64 ABI class; Field mismatches: 0
 
 For `win64`/`win32`, the re-run compared the real Pascal compiler output against
 the C compiler dump: 32 records, 491 fields, 0 differences each. FPC Win64 and
@@ -55,40 +51,38 @@ Delphi Win64 output were byte-identical (523 probe lines: 32 `REC` + 491 `FIELD`
 
 Columns: `align` = `win32 / win64+winarm64 / LP64`; sizes in bytes.
 
-| # | Pascal record | C struct | Fields | align (W32/W64/LP64) | sizeof W32 | sizeof W64/ARM64 | sizeof LP64 |
-| ---: | --- | --- | ---: | --- | ---: | ---: | ---: |
-| 1 | `TAVRational` | `AVRational` | 2 | 4 / 4 / 4 | 8 | 8 | 8 |
-| 2 | `TAVBufferRef` | `AVBufferRef` | 3 | 4 / 8 / 8 | 12 | 24 | 24 |
-| 3 | `TAVDictionaryEntry` | `AVDictionaryEntry` | 2 | 4 / 8 / 8 | 8 | 16 | 16 |
-| 4 | `TAVOption` | `AVOption` | 9 | 8 / 8 / 8 | 48 | 64 | 64 |
-| 5 | `TAVClass` | `AVClass` | 12 | 4 / 8 / 8 | 48 | 80 | 80 |
-| 6 | `TAVChannelCustom` | `AVChannelCustom` | 3 | 4 / 8 / 8 | 24 | 32 | 32 |
-| 7 | `TAVChannelLayout` | `AVChannelLayout` | 4 | 8 / 8 / 8 | 24 | 24 | 24 |
-| 8 | `TAVComponentDescriptor` | `AVComponentDescriptor` | 5 | 4 / 4 / 4 | 20 | 20 | 20 |
-| 9 | `TAVPixFmtDescriptor` | `AVPixFmtDescriptor` | 7 | 8 / 8 / 8 | 104 | 112 | 112 |
-| 10 | `TAVFrameSideData` | `AVFrameSideData` | 5 | 4 / 8 / 8 | 20 | 40 | 40 |
-| 11 | `TAVFrame` | `AVFrame` | 40 | 8 / 8 / 8 | 296 | 424 | 424 |
-| 12 | `TRcOverride` | `RcOverride` | 4 | 4 / 4 / 4 | 16 | 16 | 16 |
-| 13 | `TAVProfile` | `AVProfile` | 2 | 4 / 8 / 8 | 8 | 16 | 16 |
-| 14 | `TAVCodecDescriptor` | `AVCodecDescriptor` | 7 | 4 / 8 / 8 | 28 | 48 | 48 |
-| 15 | `TAVCodec` | `AVCodec` | 9 | 4 / 8 / 8 | 36 | 56 | 56 |
-| 16 | `TAVPacketSideData` | `AVPacketSideData` | 3 | 4 / 8 / 8 | 12 | 24 | 24 |
-| 17 | `TAVPacket` | `AVPacket` | 14 | 8 / 8 / 8 | 80 | 104 | 104 |
-| 18 | `TAVCodecParameters` | `AVCodecParameters` | 32 | 8 / 8 / 8 | 168 | 184 | 184 |
-| 19 | `TAVCodecContext` | `AVCodecContext` | 151 | 8 / 8 / 8 | 744 | 864 | 864 |
-| 20 | `TAVIOInterruptCB` | `AVIOInterruptCB` | 2 | 4 / 8 / 8 | 8 | 16 | 16 |
-| 21 | `TAVChapter` | `AVChapter` | 5 | 8 / 8 / 8 | 40 | 40 | 40 |
-| 22 | `TAVStream` | `AVStream` | 18 | 8 / 8 / 8 | 184 | 216 | 216 |
-| 23 | `TAVInputFormat` | `AVInputFormat` | 7 | 4 / 8 / 8 | 28 | 56 | 56 |
-| 24 | `TAVOutputFormat` | `AVOutputFormat` | 10 | 4 / 8 / 8 | 40 | 64 | 64 |
-| 25 | `TAVFormatContext` | `AVFormatContext` | 75 | 8 / 8 / 8 | 368 | 480 | 480 |
-| 26 | `TAVIOContext` | `AVIOContext` | 29 | 8 / 8 / 8 | 136 | 200 | 208 |
-| 27 | `TAVDeviceInfo` | `AVDeviceInfo` | 4 | 4 / 8 / 8 | 16 | 32 | 32 |
-| 28 | `TAVDeviceInfoList` | `AVDeviceInfoList` | 3 | 4 / 8 / 8 | 12 | 16 | 16 |
-| 29 | `TAVFilterInOut` | `AVFilterInOut` | 4 | 4 / 8 / 8 | 16 | 32 | 32 |
-| 30 | `TAVHWDeviceContext` | `AVHWDeviceContext` | 5 | 4 / 8 / 8 | 20 | 40 | 40 |
-| 31 | `TAVHWFramesContext` | `AVHWFramesContext` | 12 | 4 / 8 / 8 | 48 | 80 | 80 |
-| 32 | `TAVCodecHWConfig` | `AVCodecHWConfig` | 3 | 4 / 4 / 4 | 12 | 12 | 12 |
+- **1** — Pascal record: `TAVRational`; C struct: `AVRational`; Fields: 2; align (W32/W64/LP64): 4 / 4 / 4; sizeof W32: 8; sizeof W64/ARM64: 8; sizeof LP64: 8
+- **2** — Pascal record: `TAVBufferRef`; C struct: `AVBufferRef`; Fields: 3; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 12; sizeof W64/ARM64: 24; sizeof LP64: 24
+- **3** — Pascal record: `TAVDictionaryEntry`; C struct: `AVDictionaryEntry`; Fields: 2; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 8; sizeof W64/ARM64: 16; sizeof LP64: 16
+- **4** — Pascal record: `TAVOption`; C struct: `AVOption`; Fields: 9; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 48; sizeof W64/ARM64: 64; sizeof LP64: 64
+- **5** — Pascal record: `TAVClass`; C struct: `AVClass`; Fields: 12; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 48; sizeof W64/ARM64: 80; sizeof LP64: 80
+- **6** — Pascal record: `TAVChannelCustom`; C struct: `AVChannelCustom`; Fields: 3; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 24; sizeof W64/ARM64: 32; sizeof LP64: 32
+- **7** — Pascal record: `TAVChannelLayout`; C struct: `AVChannelLayout`; Fields: 4; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 24; sizeof W64/ARM64: 24; sizeof LP64: 24
+- **8** — Pascal record: `TAVComponentDescriptor`; C struct: `AVComponentDescriptor`; Fields: 5; align (W32/W64/LP64): 4 / 4 / 4; sizeof W32: 20; sizeof W64/ARM64: 20; sizeof LP64: 20
+- **9** — Pascal record: `TAVPixFmtDescriptor`; C struct: `AVPixFmtDescriptor`; Fields: 7; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 104; sizeof W64/ARM64: 112; sizeof LP64: 112
+- **10** — Pascal record: `TAVFrameSideData`; C struct: `AVFrameSideData`; Fields: 5; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 20; sizeof W64/ARM64: 40; sizeof LP64: 40
+- **11** — Pascal record: `TAVFrame`; C struct: `AVFrame`; Fields: 40; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 296; sizeof W64/ARM64: 424; sizeof LP64: 424
+- **12** — Pascal record: `TRcOverride`; C struct: `RcOverride`; Fields: 4; align (W32/W64/LP64): 4 / 4 / 4; sizeof W32: 16; sizeof W64/ARM64: 16; sizeof LP64: 16
+- **13** — Pascal record: `TAVProfile`; C struct: `AVProfile`; Fields: 2; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 8; sizeof W64/ARM64: 16; sizeof LP64: 16
+- **14** — Pascal record: `TAVCodecDescriptor`; C struct: `AVCodecDescriptor`; Fields: 7; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 28; sizeof W64/ARM64: 48; sizeof LP64: 48
+- **15** — Pascal record: `TAVCodec`; C struct: `AVCodec`; Fields: 9; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 36; sizeof W64/ARM64: 56; sizeof LP64: 56
+- **16** — Pascal record: `TAVPacketSideData`; C struct: `AVPacketSideData`; Fields: 3; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 12; sizeof W64/ARM64: 24; sizeof LP64: 24
+- **17** — Pascal record: `TAVPacket`; C struct: `AVPacket`; Fields: 14; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 80; sizeof W64/ARM64: 104; sizeof LP64: 104
+- **18** — Pascal record: `TAVCodecParameters`; C struct: `AVCodecParameters`; Fields: 32; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 168; sizeof W64/ARM64: 184; sizeof LP64: 184
+- **19** — Pascal record: `TAVCodecContext`; C struct: `AVCodecContext`; Fields: 151; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 744; sizeof W64/ARM64: 864; sizeof LP64: 864
+- **20** — Pascal record: `TAVIOInterruptCB`; C struct: `AVIOInterruptCB`; Fields: 2; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 8; sizeof W64/ARM64: 16; sizeof LP64: 16
+- **21** — Pascal record: `TAVChapter`; C struct: `AVChapter`; Fields: 5; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 40; sizeof W64/ARM64: 40; sizeof LP64: 40
+- **22** — Pascal record: `TAVStream`; C struct: `AVStream`; Fields: 18; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 184; sizeof W64/ARM64: 216; sizeof LP64: 216
+- **23** — Pascal record: `TAVInputFormat`; C struct: `AVInputFormat`; Fields: 7; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 28; sizeof W64/ARM64: 56; sizeof LP64: 56
+- **24** — Pascal record: `TAVOutputFormat`; C struct: `AVOutputFormat`; Fields: 10; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 40; sizeof W64/ARM64: 64; sizeof LP64: 64
+- **25** — Pascal record: `TAVFormatContext`; C struct: `AVFormatContext`; Fields: 75; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 368; sizeof W64/ARM64: 480; sizeof LP64: 480
+- **26** — Pascal record: `TAVIOContext`; C struct: `AVIOContext`; Fields: 29; align (W32/W64/LP64): 8 / 8 / 8; sizeof W32: 136; sizeof W64/ARM64: 200; sizeof LP64: 208
+- **27** — Pascal record: `TAVDeviceInfo`; C struct: `AVDeviceInfo`; Fields: 4; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 16; sizeof W64/ARM64: 32; sizeof LP64: 32
+- **28** — Pascal record: `TAVDeviceInfoList`; C struct: `AVDeviceInfoList`; Fields: 3; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 12; sizeof W64/ARM64: 16; sizeof LP64: 16
+- **29** — Pascal record: `TAVFilterInOut`; C struct: `AVFilterInOut`; Fields: 4; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 16; sizeof W64/ARM64: 32; sizeof LP64: 32
+- **30** — Pascal record: `TAVHWDeviceContext`; C struct: `AVHWDeviceContext`; Fields: 5; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 20; sizeof W64/ARM64: 40; sizeof LP64: 40
+- **31** — Pascal record: `TAVHWFramesContext`; C struct: `AVHWFramesContext`; Fields: 12; align (W32/W64/LP64): 4 / 8 / 8; sizeof W32: 48; sizeof W64/ARM64: 80; sizeof LP64: 80
+- **32** — Pascal record: `TAVCodecHWConfig`; C struct: `AVCodecHWConfig`; Fields: 3; align (W32/W64/LP64): 4 / 4 / 4; sizeof W32: 12; sizeof W64/ARM64: 12; sizeof LP64: 12
 
 Notes:
 * `TAVRational` is declared in `Z.FFMPEG.pas`; the other 31 records are in
@@ -116,38 +110,36 @@ offset 100 to 104 on 64-bit targets and shifts every following field by 8 bytes.
 
 `TAVIOContext` complete field offsets:
 
-| # | Field | Win32 | Win64/winarm64 | LP64 | LP64 - Win64 |
-| ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | `av_class` | 0 | 0 | 0 | +0 |
-| 2 | `buffer` | 4 | 8 | 8 | +0 |
-| 3 | `buffer_size` | 8 | 16 | 16 | +0 |
-| 4 | `buf_ptr` | 12 | 24 | 24 | +0 |
-| 5 | `buf_end` | 16 | 32 | 32 | +0 |
-| 6 | `opaque` | 20 | 40 | 40 | +0 |
-| 7 | `read_packet` | 24 | 48 | 48 | +0 |
-| 8 | `write_packet` | 28 | 56 | 56 | +0 |
-| 9 | `seek` | 32 | 64 | 64 | +0 |
-| 10 | `pos` | 40 | 72 | 72 | +0 |
-| 11 | `eof_reached` | 48 | 80 | 80 | +0 |
-| 12 | `error` | 52 | 84 | 84 | +0 |
-| 13 | `write_flag` | 56 | 88 | 88 | +0 |
-| 14 | `max_packet_size` | 60 | 92 | 92 | +0 |
-| 15 | `min_packet_size` | 64 | 96 | 96 | +0 |
-| 16 | `checksum` | 68 | 100 | 104 | +4 |
-| 17 | `checksum_ptr` | 72 | 104 | 112 | +8 |
-| 18 | `update_checksum` | 76 | 112 | 120 | +8 |
-| 19 | `read_pause` | 80 | 120 | 128 | +8 |
-| 20 | `read_seek` | 84 | 128 | 136 | +8 |
-| 21 | `seekable` | 88 | 136 | 144 | +8 |
-| 22 | `direct` | 92 | 140 | 148 | +8 |
-| 23 | `protocol_whitelist` | 96 | 144 | 152 | +8 |
-| 24 | `protocol_blacklist` | 100 | 152 | 160 | +8 |
-| 25 | `write_data_type` | 104 | 160 | 168 | +8 |
-| 26 | `ignore_boundary_point` | 108 | 168 | 176 | +8 |
-| 27 | `buf_ptr_max` | 112 | 176 | 184 | +8 |
-| 28 | `bytes_read` | 120 | 184 | 192 | +8 |
-| 29 | `bytes_written` | 128 | 192 | 200 | +8 |
-| | **sizeof / align** | **136 / 8** | **200 / 8** | **208 / 8** | **+8** |
+- **1** — Field: `av_class`; Win32: 0; Win64/winarm64: 0; LP64: 0; LP64 - Win64: +0
+- **2** — Field: `buffer`; Win32: 4; Win64/winarm64: 8; LP64: 8; LP64 - Win64: +0
+- **3** — Field: `buffer_size`; Win32: 8; Win64/winarm64: 16; LP64: 16; LP64 - Win64: +0
+- **4** — Field: `buf_ptr`; Win32: 12; Win64/winarm64: 24; LP64: 24; LP64 - Win64: +0
+- **5** — Field: `buf_end`; Win32: 16; Win64/winarm64: 32; LP64: 32; LP64 - Win64: +0
+- **6** — Field: `opaque`; Win32: 20; Win64/winarm64: 40; LP64: 40; LP64 - Win64: +0
+- **7** — Field: `read_packet`; Win32: 24; Win64/winarm64: 48; LP64: 48; LP64 - Win64: +0
+- **8** — Field: `write_packet`; Win32: 28; Win64/winarm64: 56; LP64: 56; LP64 - Win64: +0
+- **9** — Field: `seek`; Win32: 32; Win64/winarm64: 64; LP64: 64; LP64 - Win64: +0
+- **10** — Field: `pos`; Win32: 40; Win64/winarm64: 72; LP64: 72; LP64 - Win64: +0
+- **11** — Field: `eof_reached`; Win32: 48; Win64/winarm64: 80; LP64: 80; LP64 - Win64: +0
+- **12** — Field: `error`; Win32: 52; Win64/winarm64: 84; LP64: 84; LP64 - Win64: +0
+- **13** — Field: `write_flag`; Win32: 56; Win64/winarm64: 88; LP64: 88; LP64 - Win64: +0
+- **14** — Field: `max_packet_size`; Win32: 60; Win64/winarm64: 92; LP64: 92; LP64 - Win64: +0
+- **15** — Field: `min_packet_size`; Win32: 64; Win64/winarm64: 96; LP64: 96; LP64 - Win64: +0
+- **16** — Field: `checksum`; Win32: 68; Win64/winarm64: 100; LP64: 104; LP64 - Win64: +4
+- **17** — Field: `checksum_ptr`; Win32: 72; Win64/winarm64: 104; LP64: 112; LP64 - Win64: +8
+- **18** — Field: `update_checksum`; Win32: 76; Win64/winarm64: 112; LP64: 120; LP64 - Win64: +8
+- **19** — Field: `read_pause`; Win32: 80; Win64/winarm64: 120; LP64: 128; LP64 - Win64: +8
+- **20** — Field: `read_seek`; Win32: 84; Win64/winarm64: 128; LP64: 136; LP64 - Win64: +8
+- **21** — Field: `seekable`; Win32: 88; Win64/winarm64: 136; LP64: 144; LP64 - Win64: +8
+- **22** — Field: `direct`; Win32: 92; Win64/winarm64: 140; LP64: 148; LP64 - Win64: +8
+- **23** — Field: `protocol_whitelist`; Win32: 96; Win64/winarm64: 144; LP64: 152; LP64 - Win64: +8
+- **24** — Field: `protocol_blacklist`; Win32: 100; Win64/winarm64: 152; LP64: 160; LP64 - Win64: +8
+- **25** — Field: `write_data_type`; Win32: 104; Win64/winarm64: 160; LP64: 168; LP64 - Win64: +8
+- **26** — Field: `ignore_boundary_point`; Win32: 108; Win64/winarm64: 168; LP64: 176; LP64 - Win64: +8
+- **27** — Field: `buf_ptr_max`; Win32: 112; Win64/winarm64: 176; LP64: 184; LP64 - Win64: +8
+- **28** — Field: `bytes_read`; Win32: 120; Win64/winarm64: 184; LP64: 192; LP64 - Win64: +8
+- **29** — Field: `bytes_written`; Win32: 128; Win64/winarm64: 192; LP64: 200; LP64 - Win64: +8
+- Field: **sizeof / align**; Win32: **136 / 8**; Win64/winarm64: **200 / 8**; LP64: **208 / 8**; LP64 - Win64: **+8**
 
 ### 5.2 Records whose size changes on win32
 
@@ -156,34 +148,32 @@ below change `sizeof` between `win32` and the 64-bit ABI classes.
 
 Unchanged-size records (6): `TAVRational` (8), `TAVChannelLayout` (24), `TAVComponentDescriptor` (20), `TRcOverride` (16), `TAVChapter` (40), `TAVCodecHWConfig` (12).
 
-| Pascal record | sizeof W32 | sizeof W64/ARM64 | 64-bit - W32 |
-| --- | ---: | ---: | ---: |
-| `TAVBufferRef` | 12 | 24 | +12 |
-| `TAVDictionaryEntry` | 8 | 16 | +8 |
-| `TAVOption` | 48 | 64 | +16 |
-| `TAVClass` | 48 | 80 | +32 |
-| `TAVChannelCustom` | 24 | 32 | +8 |
-| `TAVPixFmtDescriptor` | 104 | 112 | +8 |
-| `TAVFrameSideData` | 20 | 40 | +20 |
-| `TAVFrame` | 296 | 424 | +128 |
-| `TAVProfile` | 8 | 16 | +8 |
-| `TAVCodecDescriptor` | 28 | 48 | +20 |
-| `TAVCodec` | 36 | 56 | +20 |
-| `TAVPacketSideData` | 12 | 24 | +12 |
-| `TAVPacket` | 80 | 104 | +24 |
-| `TAVCodecParameters` | 168 | 184 | +16 |
-| `TAVCodecContext` | 744 | 864 | +120 |
-| `TAVIOInterruptCB` | 8 | 16 | +8 |
-| `TAVStream` | 184 | 216 | +32 |
-| `TAVInputFormat` | 28 | 56 | +28 |
-| `TAVOutputFormat` | 40 | 64 | +24 |
-| `TAVFormatContext` | 368 | 480 | +112 |
-| `TAVIOContext` | 136 | 200 | +64 |
-| `TAVDeviceInfo` | 16 | 32 | +16 |
-| `TAVDeviceInfoList` | 12 | 16 | +4 |
-| `TAVFilterInOut` | 16 | 32 | +16 |
-| `TAVHWDeviceContext` | 20 | 40 | +20 |
-| `TAVHWFramesContext` | 48 | 80 | +32 |
+- **`TAVBufferRef`** — sizeof W32: 12; sizeof W64/ARM64: 24; 64-bit - W32: +12
+- **`TAVDictionaryEntry`** — sizeof W32: 8; sizeof W64/ARM64: 16; 64-bit - W32: +8
+- **`TAVOption`** — sizeof W32: 48; sizeof W64/ARM64: 64; 64-bit - W32: +16
+- **`TAVClass`** — sizeof W32: 48; sizeof W64/ARM64: 80; 64-bit - W32: +32
+- **`TAVChannelCustom`** — sizeof W32: 24; sizeof W64/ARM64: 32; 64-bit - W32: +8
+- **`TAVPixFmtDescriptor`** — sizeof W32: 104; sizeof W64/ARM64: 112; 64-bit - W32: +8
+- **`TAVFrameSideData`** — sizeof W32: 20; sizeof W64/ARM64: 40; 64-bit - W32: +20
+- **`TAVFrame`** — sizeof W32: 296; sizeof W64/ARM64: 424; 64-bit - W32: +128
+- **`TAVProfile`** — sizeof W32: 8; sizeof W64/ARM64: 16; 64-bit - W32: +8
+- **`TAVCodecDescriptor`** — sizeof W32: 28; sizeof W64/ARM64: 48; 64-bit - W32: +20
+- **`TAVCodec`** — sizeof W32: 36; sizeof W64/ARM64: 56; 64-bit - W32: +20
+- **`TAVPacketSideData`** — sizeof W32: 12; sizeof W64/ARM64: 24; 64-bit - W32: +12
+- **`TAVPacket`** — sizeof W32: 80; sizeof W64/ARM64: 104; 64-bit - W32: +24
+- **`TAVCodecParameters`** — sizeof W32: 168; sizeof W64/ARM64: 184; 64-bit - W32: +16
+- **`TAVCodecContext`** — sizeof W32: 744; sizeof W64/ARM64: 864; 64-bit - W32: +120
+- **`TAVIOInterruptCB`** — sizeof W32: 8; sizeof W64/ARM64: 16; 64-bit - W32: +8
+- **`TAVStream`** — sizeof W32: 184; sizeof W64/ARM64: 216; 64-bit - W32: +32
+- **`TAVInputFormat`** — sizeof W32: 28; sizeof W64/ARM64: 56; 64-bit - W32: +28
+- **`TAVOutputFormat`** — sizeof W32: 40; sizeof W64/ARM64: 64; 64-bit - W32: +24
+- **`TAVFormatContext`** — sizeof W32: 368; sizeof W64/ARM64: 480; 64-bit - W32: +112
+- **`TAVIOContext`** — sizeof W32: 136; sizeof W64/ARM64: 200; 64-bit - W32: +64
+- **`TAVDeviceInfo`** — sizeof W32: 16; sizeof W64/ARM64: 32; 64-bit - W32: +16
+- **`TAVDeviceInfoList`** — sizeof W32: 12; sizeof W64/ARM64: 16; 64-bit - W32: +4
+- **`TAVFilterInOut`** — sizeof W32: 16; sizeof W64/ARM64: 32; 64-bit - W32: +16
+- **`TAVHWDeviceContext`** — sizeof W32: 20; sizeof W64/ARM64: 40; 64-bit - W32: +20
+- **`TAVHWFramesContext`** — sizeof W32: 48; sizeof W64/ARM64: 80; 64-bit - W32: +32
 
 Alignment on win32 is 4 for records that contain only 4-byte scalars and
 pointers, and 8 where Int64/Double fields force 8-byte alignment; exact values
@@ -195,11 +185,9 @@ A probe using the real `Z.FFMPEG.pas` unit printed `SizeOf`, alignment and the
 offset of every field (`NativeUInt(@V.field) - NativeUInt(@V)`), then the output
 was compared with the C dump of the same target:
 
-| Compiler | Target | Records | Fields | sizeof/align mismatches | Field offset mismatches |
-| --- | --- | ---: | ---: | ---: | ---: |
-| FPC 3.2.2 (`ppcx64`) | Win64 | 32 | 491 | 0 | 0 |
-| Delphi 13 (37.0) `dcc64` | Win64 | 32 | 491 | 0 | 0 |
-| Delphi 13 (37.0) `dcc32` | Win32 | 32 | 491 | 0 | 0 |
+- **FPC 3.2.2 (`ppcx64`)** — Target: Win64; Records: 32; Fields: 491; sizeof/align mismatches: 0; Field offset mismatches: 0
+- **Delphi 13 (37.0) `dcc64`** — Target: Win64; Records: 32; Fields: 491; sizeof/align mismatches: 0; Field offset mismatches: 0
+- **Delphi 13 (37.0) `dcc32`** — Target: Win32; Records: 32; Fields: 491; sizeof/align mismatches: 0; Field offset mismatches: 0
 
 The FPC Win64 and Delphi Win64 probe outputs were identical line-for-line. The
 seven LP64 targets were not run through a Pascal compiler on this machine (no
@@ -212,13 +200,11 @@ C record packing).
 
 All fields are identical except Pascal keyword/name adaptations:
 
-| Pascal field | C field | Records |
-| --- | --- | --- |
-| `type_` | `type` | `TAVCodecDescriptor`, `TAVCodec`, `TAVFrameSideData`, `TAVPacketSideData`, `TAVHWDeviceContext` |
-| `opt_type` | `type` | `TAVOption` |
-| `unit_` | `unit` | `TAVOption` |
-| `end_` | `end` | `TAVChapter` |
-| `next_` | `next` | `TAVFilterInOut` |
+- **`type_`** — C field: `type`; Records: `TAVCodecDescriptor`, `TAVCodec`, `TAVFrameSideData`, `TAVPacketSideData`, `TAVHWDeviceContext`
+- **`opt_type`** — C field: `type`; Records: `TAVOption`
+- **`unit_`** — C field: `unit`; Records: `TAVOption`
+- **`end_`** — C field: `end`; Records: `TAVChapter`
+- **`next_`** — C field: `next`; Records: `TAVFilterInOut`
 
 Record names follow `T` + C struct name (`TAVFrame` = `struct AVFrame`), with
 `TRcOverride` = `struct RcOverride`.
@@ -231,654 +217,590 @@ it (see 5.1).
 
 ### `TAVRational` (`struct AVRational`, 2 fields, sizeof W32 8 / W64 8 / LP64 8)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `num` | - | 0 | 0 | 0 |
-| `den` | - | 4 | 4 | 4 |
+- **`num`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`den`** — C name: -; W32: 4; W64: 4; LP64: 4
 
 ### `TAVBufferRef` (`struct AVBufferRef`, 3 fields, sizeof W32 12 / W64 24 / LP64 24)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `buffer` | - | 0 | 0 | 0 |
-| `data` | - | 4 | 8 | 8 |
-| `size` | - | 8 | 16 | 16 |
+- **`buffer`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`data`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`size`** — C name: -; W32: 8; W64: 16; LP64: 16
 
 ### `TAVDictionaryEntry` (`struct AVDictionaryEntry`, 2 fields, sizeof W32 8 / W64 16 / LP64 16)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `key` | - | 0 | 0 | 0 |
-| `value` | - | 4 | 8 | 8 |
+- **`key`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`value`** — C name: -; W32: 4; W64: 8; LP64: 8
 
 ### `TAVOption` (`struct AVOption`, 9 fields, sizeof W32 48 / W64 64 / LP64 64)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `name` | - | 0 | 0 | 0 |
-| `help` | - | 4 | 8 | 8 |
-| `offset` | - | 8 | 16 | 16 |
-| `opt_type` | `type` | 12 | 20 | 20 |
-| `default_val` | - | 16 | 24 | 24 |
-| `min` | - | 24 | 32 | 32 |
-| `max` | - | 32 | 40 | 40 |
-| `flags` | - | 40 | 48 | 48 |
-| `unit_` | `unit` | 44 | 56 | 56 |
+- **`name`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`help`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`offset`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`opt_type`** — C name: `type`; W32: 12; W64: 20; LP64: 20
+- **`default_val`** — C name: -; W32: 16; W64: 24; LP64: 24
+- **`min`** — C name: -; W32: 24; W64: 32; LP64: 32
+- **`max`** — C name: -; W32: 32; W64: 40; LP64: 40
+- **`flags`** — C name: -; W32: 40; W64: 48; LP64: 48
+- **`unit_`** — C name: `unit`; W32: 44; W64: 56; LP64: 56
 
 ### `TAVClass` (`struct AVClass`, 12 fields, sizeof W32 48 / W64 80 / LP64 80)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `class_name` | - | 0 | 0 | 0 |
-| `item_name` | - | 4 | 8 | 8 |
-| `option` | - | 8 | 16 | 16 |
-| `version` | - | 12 | 24 | 24 |
-| `log_level_offset_offset` | - | 16 | 28 | 28 |
-| `parent_log_context_offset` | - | 20 | 32 | 32 |
-| `category` | - | 24 | 36 | 36 |
-| `get_category` | - | 28 | 40 | 40 |
-| `query_ranges` | - | 32 | 48 | 48 |
-| `child_next` | - | 36 | 56 | 56 |
-| `child_class_iterate` | - | 40 | 64 | 64 |
-| `state_flags_offset` | - | 44 | 72 | 72 |
+- **`class_name`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`item_name`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`option`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`version`** — C name: -; W32: 12; W64: 24; LP64: 24
+- **`log_level_offset_offset`** — C name: -; W32: 16; W64: 28; LP64: 28
+- **`parent_log_context_offset`** — C name: -; W32: 20; W64: 32; LP64: 32
+- **`category`** — C name: -; W32: 24; W64: 36; LP64: 36
+- **`get_category`** — C name: -; W32: 28; W64: 40; LP64: 40
+- **`query_ranges`** — C name: -; W32: 32; W64: 48; LP64: 48
+- **`child_next`** — C name: -; W32: 36; W64: 56; LP64: 56
+- **`child_class_iterate`** — C name: -; W32: 40; W64: 64; LP64: 64
+- **`state_flags_offset`** — C name: -; W32: 44; W64: 72; LP64: 72
 
 ### `TAVChannelCustom` (`struct AVChannelCustom`, 3 fields, sizeof W32 24 / W64 32 / LP64 32)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `id` | - | 0 | 0 | 0 |
-| `name` | - | 4 | 4 | 4 |
-| `opaque` | - | 20 | 24 | 24 |
+- **`id`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`name`** — C name: -; W32: 4; W64: 4; LP64: 4
+- **`opaque`** — C name: -; W32: 20; W64: 24; LP64: 24
 
 ### `TAVChannelLayout` (`struct AVChannelLayout`, 4 fields, sizeof W32 24 / W64 24 / LP64 24)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `order` | - | 0 | 0 | 0 |
-| `nb_channels` | - | 4 | 4 | 4 |
-| `u` | - | 8 | 8 | 8 |
-| `opaque` | - | 16 | 16 | 16 |
+- **`order`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`nb_channels`** — C name: -; W32: 4; W64: 4; LP64: 4
+- **`u`** — C name: -; W32: 8; W64: 8; LP64: 8
+- **`opaque`** — C name: -; W32: 16; W64: 16; LP64: 16
 
 ### `TAVComponentDescriptor` (`struct AVComponentDescriptor`, 5 fields, sizeof W32 20 / W64 20 / LP64 20)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `plane` | - | 0 | 0 | 0 |
-| `step` | - | 4 | 4 | 4 |
-| `offset` | - | 8 | 8 | 8 |
-| `shift` | - | 12 | 12 | 12 |
-| `depth` | - | 16 | 16 | 16 |
+- **`plane`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`step`** — C name: -; W32: 4; W64: 4; LP64: 4
+- **`offset`** — C name: -; W32: 8; W64: 8; LP64: 8
+- **`shift`** — C name: -; W32: 12; W64: 12; LP64: 12
+- **`depth`** — C name: -; W32: 16; W64: 16; LP64: 16
 
 ### `TAVPixFmtDescriptor` (`struct AVPixFmtDescriptor`, 7 fields, sizeof W32 104 / W64 112 / LP64 112)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `name` | - | 0 | 0 | 0 |
-| `nb_components` | - | 4 | 8 | 8 |
-| `log2_chroma_w` | - | 5 | 9 | 9 |
-| `log2_chroma_h` | - | 6 | 10 | 10 |
-| `flags` | - | 8 | 16 | 16 |
-| `comp` | - | 16 | 24 | 24 |
-| `alias` | - | 96 | 104 | 104 |
+- **`name`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`nb_components`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`log2_chroma_w`** — C name: -; W32: 5; W64: 9; LP64: 9
+- **`log2_chroma_h`** — C name: -; W32: 6; W64: 10; LP64: 10
+- **`flags`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`comp`** — C name: -; W32: 16; W64: 24; LP64: 24
+- **`alias`** — C name: -; W32: 96; W64: 104; LP64: 104
 
 ### `TAVFrameSideData` (`struct AVFrameSideData`, 5 fields, sizeof W32 20 / W64 40 / LP64 40)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `type_` | `type` | 0 | 0 | 0 |
-| `data` | - | 4 | 8 | 8 |
-| `size` | - | 8 | 16 | 16 |
-| `metadata` | - | 12 | 24 | 24 |
-| `buf` | - | 16 | 32 | 32 |
+- **`type_`** — C name: `type`; W32: 0; W64: 0; LP64: 0
+- **`data`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`size`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`metadata`** — C name: -; W32: 12; W64: 24; LP64: 24
+- **`buf`** — C name: -; W32: 16; W64: 32; LP64: 32
 
 ### `TAVFrame` (`struct AVFrame`, 40 fields, sizeof W32 296 / W64 424 / LP64 424)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `data` | - | 0 | 0 | 0 |
-| `linesize` | - | 32 | 64 | 64 |
-| `extended_data` | - | 64 | 96 | 96 |
-| `width` | - | 68 | 104 | 104 |
-| `height` | - | 72 | 108 | 108 |
-| `nb_samples` | - | 76 | 112 | 112 |
-| `format` | - | 80 | 116 | 116 |
-| `pict_type` | - | 84 | 120 | 120 |
-| `sample_aspect_ratio` | - | 88 | 124 | 124 |
-| `pts` | - | 96 | 136 | 136 |
-| `pkt_dts` | - | 104 | 144 | 144 |
-| `time_base` | - | 112 | 152 | 152 |
-| `quality` | - | 120 | 160 | 160 |
-| `opaque` | - | 124 | 168 | 168 |
-| `repeat_pict` | - | 128 | 176 | 176 |
-| `sample_rate` | - | 132 | 180 | 180 |
-| `buf` | - | 136 | 184 | 184 |
-| `extended_buf` | - | 168 | 248 | 248 |
-| `nb_extended_buf` | - | 172 | 256 | 256 |
-| `side_data` | - | 176 | 264 | 264 |
-| `nb_side_data` | - | 180 | 272 | 272 |
-| `flags` | - | 184 | 276 | 276 |
-| `color_range` | - | 188 | 280 | 280 |
-| `color_primaries` | - | 192 | 284 | 284 |
-| `color_trc` | - | 196 | 288 | 288 |
-| `colorspace` | - | 200 | 292 | 292 |
-| `chroma_location` | - | 204 | 296 | 296 |
-| `best_effort_timestamp` | - | 208 | 304 | 304 |
-| `metadata` | - | 216 | 312 | 312 |
-| `decode_error_flags` | - | 220 | 320 | 320 |
-| `hw_frames_ctx` | - | 224 | 328 | 328 |
-| `opaque_ref` | - | 228 | 336 | 336 |
-| `crop_top` | - | 232 | 344 | 344 |
-| `crop_bottom` | - | 236 | 352 | 352 |
-| `crop_left` | - | 240 | 360 | 360 |
-| `crop_right` | - | 244 | 368 | 368 |
-| `private_ref` | - | 248 | 376 | 376 |
-| `ch_layout` | - | 256 | 384 | 384 |
-| `duration` | - | 280 | 408 | 408 |
-| `alpha_mode` | - | 288 | 416 | 416 |
+- **`data`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`linesize`** — C name: -; W32: 32; W64: 64; LP64: 64
+- **`extended_data`** — C name: -; W32: 64; W64: 96; LP64: 96
+- **`width`** — C name: -; W32: 68; W64: 104; LP64: 104
+- **`height`** — C name: -; W32: 72; W64: 108; LP64: 108
+- **`nb_samples`** — C name: -; W32: 76; W64: 112; LP64: 112
+- **`format`** — C name: -; W32: 80; W64: 116; LP64: 116
+- **`pict_type`** — C name: -; W32: 84; W64: 120; LP64: 120
+- **`sample_aspect_ratio`** — C name: -; W32: 88; W64: 124; LP64: 124
+- **`pts`** — C name: -; W32: 96; W64: 136; LP64: 136
+- **`pkt_dts`** — C name: -; W32: 104; W64: 144; LP64: 144
+- **`time_base`** — C name: -; W32: 112; W64: 152; LP64: 152
+- **`quality`** — C name: -; W32: 120; W64: 160; LP64: 160
+- **`opaque`** — C name: -; W32: 124; W64: 168; LP64: 168
+- **`repeat_pict`** — C name: -; W32: 128; W64: 176; LP64: 176
+- **`sample_rate`** — C name: -; W32: 132; W64: 180; LP64: 180
+- **`buf`** — C name: -; W32: 136; W64: 184; LP64: 184
+- **`extended_buf`** — C name: -; W32: 168; W64: 248; LP64: 248
+- **`nb_extended_buf`** — C name: -; W32: 172; W64: 256; LP64: 256
+- **`side_data`** — C name: -; W32: 176; W64: 264; LP64: 264
+- **`nb_side_data`** — C name: -; W32: 180; W64: 272; LP64: 272
+- **`flags`** — C name: -; W32: 184; W64: 276; LP64: 276
+- **`color_range`** — C name: -; W32: 188; W64: 280; LP64: 280
+- **`color_primaries`** — C name: -; W32: 192; W64: 284; LP64: 284
+- **`color_trc`** — C name: -; W32: 196; W64: 288; LP64: 288
+- **`colorspace`** — C name: -; W32: 200; W64: 292; LP64: 292
+- **`chroma_location`** — C name: -; W32: 204; W64: 296; LP64: 296
+- **`best_effort_timestamp`** — C name: -; W32: 208; W64: 304; LP64: 304
+- **`metadata`** — C name: -; W32: 216; W64: 312; LP64: 312
+- **`decode_error_flags`** — C name: -; W32: 220; W64: 320; LP64: 320
+- **`hw_frames_ctx`** — C name: -; W32: 224; W64: 328; LP64: 328
+- **`opaque_ref`** — C name: -; W32: 228; W64: 336; LP64: 336
+- **`crop_top`** — C name: -; W32: 232; W64: 344; LP64: 344
+- **`crop_bottom`** — C name: -; W32: 236; W64: 352; LP64: 352
+- **`crop_left`** — C name: -; W32: 240; W64: 360; LP64: 360
+- **`crop_right`** — C name: -; W32: 244; W64: 368; LP64: 368
+- **`private_ref`** — C name: -; W32: 248; W64: 376; LP64: 376
+- **`ch_layout`** — C name: -; W32: 256; W64: 384; LP64: 384
+- **`duration`** — C name: -; W32: 280; W64: 408; LP64: 408
+- **`alpha_mode`** — C name: -; W32: 288; W64: 416; LP64: 416
 
 ### `TRcOverride` (`struct RcOverride`, 4 fields, sizeof W32 16 / W64 16 / LP64 16)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `start_frame` | - | 0 | 0 | 0 |
-| `end_frame` | - | 4 | 4 | 4 |
-| `qscale` | - | 8 | 8 | 8 |
-| `quality_factor` | - | 12 | 12 | 12 |
+- **`start_frame`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`end_frame`** — C name: -; W32: 4; W64: 4; LP64: 4
+- **`qscale`** — C name: -; W32: 8; W64: 8; LP64: 8
+- **`quality_factor`** — C name: -; W32: 12; W64: 12; LP64: 12
 
 ### `TAVProfile` (`struct AVProfile`, 2 fields, sizeof W32 8 / W64 16 / LP64 16)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `profile` | - | 0 | 0 | 0 |
-| `name` | - | 4 | 8 | 8 |
+- **`profile`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`name`** — C name: -; W32: 4; W64: 8; LP64: 8
 
 ### `TAVCodecDescriptor` (`struct AVCodecDescriptor`, 7 fields, sizeof W32 28 / W64 48 / LP64 48)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `id` | - | 0 | 0 | 0 |
-| `type_` | `type` | 4 | 4 | 4 |
-| `name` | - | 8 | 8 | 8 |
-| `long_name` | - | 12 | 16 | 16 |
-| `props` | - | 16 | 24 | 24 |
-| `mime_types` | - | 20 | 32 | 32 |
-| `profiles` | - | 24 | 40 | 40 |
+- **`id`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`type_`** — C name: `type`; W32: 4; W64: 4; LP64: 4
+- **`name`** — C name: -; W32: 8; W64: 8; LP64: 8
+- **`long_name`** — C name: -; W32: 12; W64: 16; LP64: 16
+- **`props`** — C name: -; W32: 16; W64: 24; LP64: 24
+- **`mime_types`** — C name: -; W32: 20; W64: 32; LP64: 32
+- **`profiles`** — C name: -; W32: 24; W64: 40; LP64: 40
 
 ### `TAVCodec` (`struct AVCodec`, 9 fields, sizeof W32 36 / W64 56 / LP64 56)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `name` | - | 0 | 0 | 0 |
-| `long_name` | - | 4 | 8 | 8 |
-| `type_` | `type` | 8 | 16 | 16 |
-| `id` | - | 12 | 20 | 20 |
-| `capabilities` | - | 16 | 24 | 24 |
-| `max_lowres` | - | 20 | 28 | 28 |
-| `priv_class` | - | 24 | 32 | 32 |
-| `profiles` | - | 28 | 40 | 40 |
-| `wrapper_name` | - | 32 | 48 | 48 |
+- **`name`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`long_name`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`type_`** — C name: `type`; W32: 8; W64: 16; LP64: 16
+- **`id`** — C name: -; W32: 12; W64: 20; LP64: 20
+- **`capabilities`** — C name: -; W32: 16; W64: 24; LP64: 24
+- **`max_lowres`** — C name: -; W32: 20; W64: 28; LP64: 28
+- **`priv_class`** — C name: -; W32: 24; W64: 32; LP64: 32
+- **`profiles`** — C name: -; W32: 28; W64: 40; LP64: 40
+- **`wrapper_name`** — C name: -; W32: 32; W64: 48; LP64: 48
 
 ### `TAVPacketSideData` (`struct AVPacketSideData`, 3 fields, sizeof W32 12 / W64 24 / LP64 24)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `data` | - | 0 | 0 | 0 |
-| `size` | - | 4 | 8 | 8 |
-| `type_` | `type` | 8 | 16 | 16 |
+- **`data`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`size`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`type_`** — C name: `type`; W32: 8; W64: 16; LP64: 16
 
 ### `TAVPacket` (`struct AVPacket`, 14 fields, sizeof W32 80 / W64 104 / LP64 104)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `buf` | - | 0 | 0 | 0 |
-| `pts` | - | 8 | 8 | 8 |
-| `dts` | - | 16 | 16 | 16 |
-| `data` | - | 24 | 24 | 24 |
-| `size` | - | 28 | 32 | 32 |
-| `stream_index` | - | 32 | 36 | 36 |
-| `flags` | - | 36 | 40 | 40 |
-| `side_data` | - | 40 | 48 | 48 |
-| `side_data_elems` | - | 44 | 56 | 56 |
-| `duration` | - | 48 | 64 | 64 |
-| `pos` | - | 56 | 72 | 72 |
-| `opaque` | - | 64 | 80 | 80 |
-| `opaque_ref` | - | 68 | 88 | 88 |
-| `time_base` | - | 72 | 96 | 96 |
+- **`buf`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`pts`** — C name: -; W32: 8; W64: 8; LP64: 8
+- **`dts`** — C name: -; W32: 16; W64: 16; LP64: 16
+- **`data`** — C name: -; W32: 24; W64: 24; LP64: 24
+- **`size`** — C name: -; W32: 28; W64: 32; LP64: 32
+- **`stream_index`** — C name: -; W32: 32; W64: 36; LP64: 36
+- **`flags`** — C name: -; W32: 36; W64: 40; LP64: 40
+- **`side_data`** — C name: -; W32: 40; W64: 48; LP64: 48
+- **`side_data_elems`** — C name: -; W32: 44; W64: 56; LP64: 56
+- **`duration`** — C name: -; W32: 48; W64: 64; LP64: 64
+- **`pos`** — C name: -; W32: 56; W64: 72; LP64: 72
+- **`opaque`** — C name: -; W32: 64; W64: 80; LP64: 80
+- **`opaque_ref`** — C name: -; W32: 68; W64: 88; LP64: 88
+- **`time_base`** — C name: -; W32: 72; W64: 96; LP64: 96
 
 ### `TAVCodecParameters` (`struct AVCodecParameters`, 32 fields, sizeof W32 168 / W64 184 / LP64 184)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `codec_type` | - | 0 | 0 | 0 |
-| `codec_id` | - | 4 | 4 | 4 |
-| `codec_tag` | - | 8 | 8 | 8 |
-| `extradata` | - | 12 | 16 | 16 |
-| `extradata_size` | - | 16 | 24 | 24 |
-| `coded_side_data` | - | 20 | 32 | 32 |
-| `nb_coded_side_data` | - | 24 | 40 | 40 |
-| `format` | - | 28 | 44 | 44 |
-| `bit_rate` | - | 32 | 48 | 48 |
-| `bits_per_coded_sample` | - | 40 | 56 | 56 |
-| `bits_per_raw_sample` | - | 44 | 60 | 60 |
-| `profile` | - | 48 | 64 | 64 |
-| `level` | - | 52 | 68 | 68 |
-| `width` | - | 56 | 72 | 72 |
-| `height` | - | 60 | 76 | 76 |
-| `sample_aspect_ratio` | - | 64 | 80 | 80 |
-| `framerate` | - | 72 | 88 | 88 |
-| `field_order` | - | 80 | 96 | 96 |
-| `color_range` | - | 84 | 100 | 100 |
-| `color_primaries` | - | 88 | 104 | 104 |
-| `color_trc` | - | 92 | 108 | 108 |
-| `color_space` | - | 96 | 112 | 112 |
-| `chroma_location` | - | 100 | 116 | 116 |
-| `video_delay` | - | 104 | 120 | 120 |
-| `ch_layout` | - | 112 | 128 | 128 |
-| `sample_rate` | - | 136 | 152 | 152 |
-| `block_align` | - | 140 | 156 | 156 |
-| `frame_size` | - | 144 | 160 | 160 |
-| `initial_padding` | - | 148 | 164 | 164 |
-| `trailing_padding` | - | 152 | 168 | 168 |
-| `seek_preroll` | - | 156 | 172 | 172 |
-| `alpha_mode` | - | 160 | 176 | 176 |
+- **`codec_type`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`codec_id`** — C name: -; W32: 4; W64: 4; LP64: 4
+- **`codec_tag`** — C name: -; W32: 8; W64: 8; LP64: 8
+- **`extradata`** — C name: -; W32: 12; W64: 16; LP64: 16
+- **`extradata_size`** — C name: -; W32: 16; W64: 24; LP64: 24
+- **`coded_side_data`** — C name: -; W32: 20; W64: 32; LP64: 32
+- **`nb_coded_side_data`** — C name: -; W32: 24; W64: 40; LP64: 40
+- **`format`** — C name: -; W32: 28; W64: 44; LP64: 44
+- **`bit_rate`** — C name: -; W32: 32; W64: 48; LP64: 48
+- **`bits_per_coded_sample`** — C name: -; W32: 40; W64: 56; LP64: 56
+- **`bits_per_raw_sample`** — C name: -; W32: 44; W64: 60; LP64: 60
+- **`profile`** — C name: -; W32: 48; W64: 64; LP64: 64
+- **`level`** — C name: -; W32: 52; W64: 68; LP64: 68
+- **`width`** — C name: -; W32: 56; W64: 72; LP64: 72
+- **`height`** — C name: -; W32: 60; W64: 76; LP64: 76
+- **`sample_aspect_ratio`** — C name: -; W32: 64; W64: 80; LP64: 80
+- **`framerate`** — C name: -; W32: 72; W64: 88; LP64: 88
+- **`field_order`** — C name: -; W32: 80; W64: 96; LP64: 96
+- **`color_range`** — C name: -; W32: 84; W64: 100; LP64: 100
+- **`color_primaries`** — C name: -; W32: 88; W64: 104; LP64: 104
+- **`color_trc`** — C name: -; W32: 92; W64: 108; LP64: 108
+- **`color_space`** — C name: -; W32: 96; W64: 112; LP64: 112
+- **`chroma_location`** — C name: -; W32: 100; W64: 116; LP64: 116
+- **`video_delay`** — C name: -; W32: 104; W64: 120; LP64: 120
+- **`ch_layout`** — C name: -; W32: 112; W64: 128; LP64: 128
+- **`sample_rate`** — C name: -; W32: 136; W64: 152; LP64: 152
+- **`block_align`** — C name: -; W32: 140; W64: 156; LP64: 156
+- **`frame_size`** — C name: -; W32: 144; W64: 160; LP64: 160
+- **`initial_padding`** — C name: -; W32: 148; W64: 164; LP64: 164
+- **`trailing_padding`** — C name: -; W32: 152; W64: 168; LP64: 168
+- **`seek_preroll`** — C name: -; W32: 156; W64: 172; LP64: 172
+- **`alpha_mode`** — C name: -; W32: 160; W64: 176; LP64: 176
 
 ### `TAVCodecContext` (`struct AVCodecContext`, 151 fields, sizeof W32 744 / W64 864 / LP64 864)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `av_class` | - | 0 | 0 | 0 |
-| `log_level_offset` | - | 4 | 8 | 8 |
-| `codec_type` | - | 8 | 12 | 12 |
-| `codec` | - | 12 | 16 | 16 |
-| `codec_id` | - | 16 | 24 | 24 |
-| `codec_tag` | - | 20 | 28 | 28 |
-| `priv_data` | - | 24 | 32 | 32 |
-| `internal` | - | 28 | 40 | 40 |
-| `opaque` | - | 32 | 48 | 48 |
-| `bit_rate` | - | 40 | 56 | 56 |
-| `flags` | - | 48 | 64 | 64 |
-| `flags2` | - | 52 | 68 | 68 |
-| `extradata` | - | 56 | 72 | 72 |
-| `extradata_size` | - | 60 | 80 | 80 |
-| `time_base` | - | 64 | 84 | 84 |
-| `pkt_timebase` | - | 72 | 92 | 92 |
-| `framerate` | - | 80 | 100 | 100 |
-| `delay` | - | 88 | 108 | 108 |
-| `width` | - | 92 | 112 | 112 |
-| `height` | - | 96 | 116 | 116 |
-| `coded_width` | - | 100 | 120 | 120 |
-| `coded_height` | - | 104 | 124 | 124 |
-| `sample_aspect_ratio` | - | 108 | 128 | 128 |
-| `pix_fmt` | - | 116 | 136 | 136 |
-| `sw_pix_fmt` | - | 120 | 140 | 140 |
-| `color_primaries` | - | 124 | 144 | 144 |
-| `color_trc` | - | 128 | 148 | 148 |
-| `colorspace` | - | 132 | 152 | 152 |
-| `color_range` | - | 136 | 156 | 156 |
-| `chroma_sample_location` | - | 140 | 160 | 160 |
-| `field_order` | - | 144 | 164 | 164 |
-| `refs` | - | 148 | 168 | 168 |
-| `has_b_frames` | - | 152 | 172 | 172 |
-| `slice_flags` | - | 156 | 176 | 176 |
-| `draw_horiz_band` | - | 160 | 184 | 184 |
-| `get_format` | - | 164 | 192 | 192 |
-| `max_b_frames` | - | 168 | 200 | 200 |
-| `b_quant_factor` | - | 172 | 204 | 204 |
-| `b_quant_offset` | - | 176 | 208 | 208 |
-| `i_quant_factor` | - | 180 | 212 | 212 |
-| `i_quant_offset` | - | 184 | 216 | 216 |
-| `lumi_masking` | - | 188 | 220 | 220 |
-| `temporal_cplx_masking` | - | 192 | 224 | 224 |
-| `spatial_cplx_masking` | - | 196 | 228 | 228 |
-| `p_masking` | - | 200 | 232 | 232 |
-| `dark_masking` | - | 204 | 236 | 236 |
-| `nsse_weight` | - | 208 | 240 | 240 |
-| `me_cmp` | - | 212 | 244 | 244 |
-| `me_sub_cmp` | - | 216 | 248 | 248 |
-| `mb_cmp` | - | 220 | 252 | 252 |
-| `ildct_cmp` | - | 224 | 256 | 256 |
-| `dia_size` | - | 228 | 260 | 260 |
-| `last_predictor_count` | - | 232 | 264 | 264 |
-| `me_pre_cmp` | - | 236 | 268 | 268 |
-| `pre_dia_size` | - | 240 | 272 | 272 |
-| `me_subpel_quality` | - | 244 | 276 | 276 |
-| `me_range` | - | 248 | 280 | 280 |
-| `mb_decision` | - | 252 | 284 | 284 |
-| `intra_matrix` | - | 256 | 288 | 288 |
-| `inter_matrix` | - | 260 | 296 | 296 |
-| `chroma_intra_matrix` | - | 264 | 304 | 304 |
-| `intra_dc_precision` | - | 268 | 312 | 312 |
-| `mb_lmin` | - | 272 | 316 | 316 |
-| `mb_lmax` | - | 276 | 320 | 320 |
-| `bidir_refine` | - | 280 | 324 | 324 |
-| `keyint_min` | - | 284 | 328 | 328 |
-| `gop_size` | - | 288 | 332 | 332 |
-| `mv0_threshold` | - | 292 | 336 | 336 |
-| `slices` | - | 296 | 340 | 340 |
-| `sample_rate` | - | 300 | 344 | 344 |
-| `sample_fmt` | - | 304 | 348 | 348 |
-| `ch_layout` | - | 312 | 352 | 352 |
-| `frame_size` | - | 336 | 376 | 376 |
-| `block_align` | - | 340 | 380 | 380 |
-| `cutoff` | - | 344 | 384 | 384 |
-| `audio_service_type` | - | 348 | 388 | 388 |
-| `request_sample_fmt` | - | 352 | 392 | 392 |
-| `initial_padding` | - | 356 | 396 | 396 |
-| `trailing_padding` | - | 360 | 400 | 400 |
-| `seek_preroll` | - | 364 | 404 | 404 |
-| `get_buffer2` | - | 368 | 408 | 408 |
-| `bit_rate_tolerance` | - | 372 | 416 | 416 |
-| `global_quality` | - | 376 | 420 | 420 |
-| `compression_level` | - | 380 | 424 | 424 |
-| `qcompress` | - | 384 | 428 | 428 |
-| `qblur` | - | 388 | 432 | 432 |
-| `qmin` | - | 392 | 436 | 436 |
-| `qmax` | - | 396 | 440 | 440 |
-| `max_qdiff` | - | 400 | 444 | 444 |
-| `rc_buffer_size` | - | 404 | 448 | 448 |
-| `rc_override_count` | - | 408 | 452 | 452 |
-| `rc_override` | - | 412 | 456 | 456 |
-| `rc_max_rate` | - | 416 | 464 | 464 |
-| `rc_min_rate` | - | 424 | 472 | 472 |
-| `rc_max_available_vbv_use` | - | 432 | 480 | 480 |
-| `rc_min_vbv_overflow_use` | - | 436 | 484 | 484 |
-| `rc_initial_buffer_occupancy` | - | 440 | 488 | 488 |
-| `trellis` | - | 444 | 492 | 492 |
-| `stats_out` | - | 448 | 496 | 496 |
-| `stats_in` | - | 452 | 504 | 504 |
-| `workaround_bugs` | - | 456 | 512 | 512 |
-| `strict_std_compliance` | - | 460 | 516 | 516 |
-| `error_concealment` | - | 464 | 520 | 520 |
-| `debug` | - | 468 | 524 | 524 |
-| `err_recognition` | - | 472 | 528 | 528 |
-| `hwaccel` | - | 476 | 536 | 536 |
-| `hwaccel_context` | - | 480 | 544 | 544 |
-| `hw_frames_ctx` | - | 484 | 552 | 552 |
-| `hw_device_ctx` | - | 488 | 560 | 560 |
-| `hwaccel_flags` | - | 492 | 568 | 568 |
-| `extra_hw_frames` | - | 496 | 572 | 572 |
-| `error` | - | 504 | 576 | 576 |
-| `dct_algo` | - | 568 | 640 | 640 |
-| `idct_algo` | - | 572 | 644 | 644 |
-| `bits_per_coded_sample` | - | 576 | 648 | 648 |
-| `bits_per_raw_sample` | - | 580 | 652 | 652 |
-| `thread_count` | - | 584 | 656 | 656 |
-| `thread_type` | - | 588 | 660 | 660 |
-| `active_thread_type` | - | 592 | 664 | 664 |
-| `execute` | - | 596 | 672 | 672 |
-| `execute2` | - | 600 | 680 | 680 |
-| `profile` | - | 604 | 688 | 688 |
-| `level` | - | 608 | 692 | 692 |
-| `skip_loop_filter` | - | 612 | 696 | 696 |
-| `skip_idct` | - | 616 | 700 | 700 |
-| `skip_frame` | - | 620 | 704 | 704 |
-| `skip_alpha` | - | 624 | 708 | 708 |
-| `skip_top` | - | 628 | 712 | 712 |
-| `skip_bottom` | - | 632 | 716 | 716 |
-| `lowres` | - | 636 | 720 | 720 |
-| `codec_descriptor` | - | 640 | 728 | 728 |
-| `sub_charenc` | - | 644 | 736 | 736 |
-| `sub_charenc_mode` | - | 648 | 744 | 744 |
-| `subtitle_header_size` | - | 652 | 748 | 748 |
-| `subtitle_header` | - | 656 | 752 | 752 |
-| `dump_separator` | - | 660 | 760 | 760 |
-| `codec_whitelist` | - | 664 | 768 | 768 |
-| `coded_side_data` | - | 668 | 776 | 776 |
-| `nb_coded_side_data` | - | 672 | 784 | 784 |
-| `export_side_data` | - | 676 | 788 | 788 |
-| `max_pixels` | - | 680 | 792 | 792 |
-| `apply_cropping` | - | 688 | 800 | 800 |
-| `discard_damaged_percentage` | - | 692 | 804 | 804 |
-| `max_samples` | - | 696 | 808 | 808 |
-| `get_encode_buffer` | - | 704 | 816 | 816 |
-| `frame_num` | - | 712 | 824 | 824 |
-| `side_data_prefer_packet` | - | 720 | 832 | 832 |
-| `nb_side_data_prefer_packet` | - | 724 | 840 | 840 |
-| `decoded_side_data` | - | 728 | 848 | 848 |
-| `nb_decoded_side_data` | - | 732 | 856 | 856 |
-| `alpha_mode` | - | 736 | 860 | 860 |
+- **`av_class`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`log_level_offset`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`codec_type`** — C name: -; W32: 8; W64: 12; LP64: 12
+- **`codec`** — C name: -; W32: 12; W64: 16; LP64: 16
+- **`codec_id`** — C name: -; W32: 16; W64: 24; LP64: 24
+- **`codec_tag`** — C name: -; W32: 20; W64: 28; LP64: 28
+- **`priv_data`** — C name: -; W32: 24; W64: 32; LP64: 32
+- **`internal`** — C name: -; W32: 28; W64: 40; LP64: 40
+- **`opaque`** — C name: -; W32: 32; W64: 48; LP64: 48
+- **`bit_rate`** — C name: -; W32: 40; W64: 56; LP64: 56
+- **`flags`** — C name: -; W32: 48; W64: 64; LP64: 64
+- **`flags2`** — C name: -; W32: 52; W64: 68; LP64: 68
+- **`extradata`** — C name: -; W32: 56; W64: 72; LP64: 72
+- **`extradata_size`** — C name: -; W32: 60; W64: 80; LP64: 80
+- **`time_base`** — C name: -; W32: 64; W64: 84; LP64: 84
+- **`pkt_timebase`** — C name: -; W32: 72; W64: 92; LP64: 92
+- **`framerate`** — C name: -; W32: 80; W64: 100; LP64: 100
+- **`delay`** — C name: -; W32: 88; W64: 108; LP64: 108
+- **`width`** — C name: -; W32: 92; W64: 112; LP64: 112
+- **`height`** — C name: -; W32: 96; W64: 116; LP64: 116
+- **`coded_width`** — C name: -; W32: 100; W64: 120; LP64: 120
+- **`coded_height`** — C name: -; W32: 104; W64: 124; LP64: 124
+- **`sample_aspect_ratio`** — C name: -; W32: 108; W64: 128; LP64: 128
+- **`pix_fmt`** — C name: -; W32: 116; W64: 136; LP64: 136
+- **`sw_pix_fmt`** — C name: -; W32: 120; W64: 140; LP64: 140
+- **`color_primaries`** — C name: -; W32: 124; W64: 144; LP64: 144
+- **`color_trc`** — C name: -; W32: 128; W64: 148; LP64: 148
+- **`colorspace`** — C name: -; W32: 132; W64: 152; LP64: 152
+- **`color_range`** — C name: -; W32: 136; W64: 156; LP64: 156
+- **`chroma_sample_location`** — C name: -; W32: 140; W64: 160; LP64: 160
+- **`field_order`** — C name: -; W32: 144; W64: 164; LP64: 164
+- **`refs`** — C name: -; W32: 148; W64: 168; LP64: 168
+- **`has_b_frames`** — C name: -; W32: 152; W64: 172; LP64: 172
+- **`slice_flags`** — C name: -; W32: 156; W64: 176; LP64: 176
+- **`draw_horiz_band`** — C name: -; W32: 160; W64: 184; LP64: 184
+- **`get_format`** — C name: -; W32: 164; W64: 192; LP64: 192
+- **`max_b_frames`** — C name: -; W32: 168; W64: 200; LP64: 200
+- **`b_quant_factor`** — C name: -; W32: 172; W64: 204; LP64: 204
+- **`b_quant_offset`** — C name: -; W32: 176; W64: 208; LP64: 208
+- **`i_quant_factor`** — C name: -; W32: 180; W64: 212; LP64: 212
+- **`i_quant_offset`** — C name: -; W32: 184; W64: 216; LP64: 216
+- **`lumi_masking`** — C name: -; W32: 188; W64: 220; LP64: 220
+- **`temporal_cplx_masking`** — C name: -; W32: 192; W64: 224; LP64: 224
+- **`spatial_cplx_masking`** — C name: -; W32: 196; W64: 228; LP64: 228
+- **`p_masking`** — C name: -; W32: 200; W64: 232; LP64: 232
+- **`dark_masking`** — C name: -; W32: 204; W64: 236; LP64: 236
+- **`nsse_weight`** — C name: -; W32: 208; W64: 240; LP64: 240
+- **`me_cmp`** — C name: -; W32: 212; W64: 244; LP64: 244
+- **`me_sub_cmp`** — C name: -; W32: 216; W64: 248; LP64: 248
+- **`mb_cmp`** — C name: -; W32: 220; W64: 252; LP64: 252
+- **`ildct_cmp`** — C name: -; W32: 224; W64: 256; LP64: 256
+- **`dia_size`** — C name: -; W32: 228; W64: 260; LP64: 260
+- **`last_predictor_count`** — C name: -; W32: 232; W64: 264; LP64: 264
+- **`me_pre_cmp`** — C name: -; W32: 236; W64: 268; LP64: 268
+- **`pre_dia_size`** — C name: -; W32: 240; W64: 272; LP64: 272
+- **`me_subpel_quality`** — C name: -; W32: 244; W64: 276; LP64: 276
+- **`me_range`** — C name: -; W32: 248; W64: 280; LP64: 280
+- **`mb_decision`** — C name: -; W32: 252; W64: 284; LP64: 284
+- **`intra_matrix`** — C name: -; W32: 256; W64: 288; LP64: 288
+- **`inter_matrix`** — C name: -; W32: 260; W64: 296; LP64: 296
+- **`chroma_intra_matrix`** — C name: -; W32: 264; W64: 304; LP64: 304
+- **`intra_dc_precision`** — C name: -; W32: 268; W64: 312; LP64: 312
+- **`mb_lmin`** — C name: -; W32: 272; W64: 316; LP64: 316
+- **`mb_lmax`** — C name: -; W32: 276; W64: 320; LP64: 320
+- **`bidir_refine`** — C name: -; W32: 280; W64: 324; LP64: 324
+- **`keyint_min`** — C name: -; W32: 284; W64: 328; LP64: 328
+- **`gop_size`** — C name: -; W32: 288; W64: 332; LP64: 332
+- **`mv0_threshold`** — C name: -; W32: 292; W64: 336; LP64: 336
+- **`slices`** — C name: -; W32: 296; W64: 340; LP64: 340
+- **`sample_rate`** — C name: -; W32: 300; W64: 344; LP64: 344
+- **`sample_fmt`** — C name: -; W32: 304; W64: 348; LP64: 348
+- **`ch_layout`** — C name: -; W32: 312; W64: 352; LP64: 352
+- **`frame_size`** — C name: -; W32: 336; W64: 376; LP64: 376
+- **`block_align`** — C name: -; W32: 340; W64: 380; LP64: 380
+- **`cutoff`** — C name: -; W32: 344; W64: 384; LP64: 384
+- **`audio_service_type`** — C name: -; W32: 348; W64: 388; LP64: 388
+- **`request_sample_fmt`** — C name: -; W32: 352; W64: 392; LP64: 392
+- **`initial_padding`** — C name: -; W32: 356; W64: 396; LP64: 396
+- **`trailing_padding`** — C name: -; W32: 360; W64: 400; LP64: 400
+- **`seek_preroll`** — C name: -; W32: 364; W64: 404; LP64: 404
+- **`get_buffer2`** — C name: -; W32: 368; W64: 408; LP64: 408
+- **`bit_rate_tolerance`** — C name: -; W32: 372; W64: 416; LP64: 416
+- **`global_quality`** — C name: -; W32: 376; W64: 420; LP64: 420
+- **`compression_level`** — C name: -; W32: 380; W64: 424; LP64: 424
+- **`qcompress`** — C name: -; W32: 384; W64: 428; LP64: 428
+- **`qblur`** — C name: -; W32: 388; W64: 432; LP64: 432
+- **`qmin`** — C name: -; W32: 392; W64: 436; LP64: 436
+- **`qmax`** — C name: -; W32: 396; W64: 440; LP64: 440
+- **`max_qdiff`** — C name: -; W32: 400; W64: 444; LP64: 444
+- **`rc_buffer_size`** — C name: -; W32: 404; W64: 448; LP64: 448
+- **`rc_override_count`** — C name: -; W32: 408; W64: 452; LP64: 452
+- **`rc_override`** — C name: -; W32: 412; W64: 456; LP64: 456
+- **`rc_max_rate`** — C name: -; W32: 416; W64: 464; LP64: 464
+- **`rc_min_rate`** — C name: -; W32: 424; W64: 472; LP64: 472
+- **`rc_max_available_vbv_use`** — C name: -; W32: 432; W64: 480; LP64: 480
+- **`rc_min_vbv_overflow_use`** — C name: -; W32: 436; W64: 484; LP64: 484
+- **`rc_initial_buffer_occupancy`** — C name: -; W32: 440; W64: 488; LP64: 488
+- **`trellis`** — C name: -; W32: 444; W64: 492; LP64: 492
+- **`stats_out`** — C name: -; W32: 448; W64: 496; LP64: 496
+- **`stats_in`** — C name: -; W32: 452; W64: 504; LP64: 504
+- **`workaround_bugs`** — C name: -; W32: 456; W64: 512; LP64: 512
+- **`strict_std_compliance`** — C name: -; W32: 460; W64: 516; LP64: 516
+- **`error_concealment`** — C name: -; W32: 464; W64: 520; LP64: 520
+- **`debug`** — C name: -; W32: 468; W64: 524; LP64: 524
+- **`err_recognition`** — C name: -; W32: 472; W64: 528; LP64: 528
+- **`hwaccel`** — C name: -; W32: 476; W64: 536; LP64: 536
+- **`hwaccel_context`** — C name: -; W32: 480; W64: 544; LP64: 544
+- **`hw_frames_ctx`** — C name: -; W32: 484; W64: 552; LP64: 552
+- **`hw_device_ctx`** — C name: -; W32: 488; W64: 560; LP64: 560
+- **`hwaccel_flags`** — C name: -; W32: 492; W64: 568; LP64: 568
+- **`extra_hw_frames`** — C name: -; W32: 496; W64: 572; LP64: 572
+- **`error`** — C name: -; W32: 504; W64: 576; LP64: 576
+- **`dct_algo`** — C name: -; W32: 568; W64: 640; LP64: 640
+- **`idct_algo`** — C name: -; W32: 572; W64: 644; LP64: 644
+- **`bits_per_coded_sample`** — C name: -; W32: 576; W64: 648; LP64: 648
+- **`bits_per_raw_sample`** — C name: -; W32: 580; W64: 652; LP64: 652
+- **`thread_count`** — C name: -; W32: 584; W64: 656; LP64: 656
+- **`thread_type`** — C name: -; W32: 588; W64: 660; LP64: 660
+- **`active_thread_type`** — C name: -; W32: 592; W64: 664; LP64: 664
+- **`execute`** — C name: -; W32: 596; W64: 672; LP64: 672
+- **`execute2`** — C name: -; W32: 600; W64: 680; LP64: 680
+- **`profile`** — C name: -; W32: 604; W64: 688; LP64: 688
+- **`level`** — C name: -; W32: 608; W64: 692; LP64: 692
+- **`skip_loop_filter`** — C name: -; W32: 612; W64: 696; LP64: 696
+- **`skip_idct`** — C name: -; W32: 616; W64: 700; LP64: 700
+- **`skip_frame`** — C name: -; W32: 620; W64: 704; LP64: 704
+- **`skip_alpha`** — C name: -; W32: 624; W64: 708; LP64: 708
+- **`skip_top`** — C name: -; W32: 628; W64: 712; LP64: 712
+- **`skip_bottom`** — C name: -; W32: 632; W64: 716; LP64: 716
+- **`lowres`** — C name: -; W32: 636; W64: 720; LP64: 720
+- **`codec_descriptor`** — C name: -; W32: 640; W64: 728; LP64: 728
+- **`sub_charenc`** — C name: -; W32: 644; W64: 736; LP64: 736
+- **`sub_charenc_mode`** — C name: -; W32: 648; W64: 744; LP64: 744
+- **`subtitle_header_size`** — C name: -; W32: 652; W64: 748; LP64: 748
+- **`subtitle_header`** — C name: -; W32: 656; W64: 752; LP64: 752
+- **`dump_separator`** — C name: -; W32: 660; W64: 760; LP64: 760
+- **`codec_whitelist`** — C name: -; W32: 664; W64: 768; LP64: 768
+- **`coded_side_data`** — C name: -; W32: 668; W64: 776; LP64: 776
+- **`nb_coded_side_data`** — C name: -; W32: 672; W64: 784; LP64: 784
+- **`export_side_data`** — C name: -; W32: 676; W64: 788; LP64: 788
+- **`max_pixels`** — C name: -; W32: 680; W64: 792; LP64: 792
+- **`apply_cropping`** — C name: -; W32: 688; W64: 800; LP64: 800
+- **`discard_damaged_percentage`** — C name: -; W32: 692; W64: 804; LP64: 804
+- **`max_samples`** — C name: -; W32: 696; W64: 808; LP64: 808
+- **`get_encode_buffer`** — C name: -; W32: 704; W64: 816; LP64: 816
+- **`frame_num`** — C name: -; W32: 712; W64: 824; LP64: 824
+- **`side_data_prefer_packet`** — C name: -; W32: 720; W64: 832; LP64: 832
+- **`nb_side_data_prefer_packet`** — C name: -; W32: 724; W64: 840; LP64: 840
+- **`decoded_side_data`** — C name: -; W32: 728; W64: 848; LP64: 848
+- **`nb_decoded_side_data`** — C name: -; W32: 732; W64: 856; LP64: 856
+- **`alpha_mode`** — C name: -; W32: 736; W64: 860; LP64: 860
 
 ### `TAVIOInterruptCB` (`struct AVIOInterruptCB`, 2 fields, sizeof W32 8 / W64 16 / LP64 16)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `callback` | - | 0 | 0 | 0 |
-| `opaque` | - | 4 | 8 | 8 |
+- **`callback`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`opaque`** — C name: -; W32: 4; W64: 8; LP64: 8
 
 ### `TAVChapter` (`struct AVChapter`, 5 fields, sizeof W32 40 / W64 40 / LP64 40)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `id` | - | 0 | 0 | 0 |
-| `time_base` | - | 8 | 8 | 8 |
-| `start` | - | 16 | 16 | 16 |
-| `end_` | `end` | 24 | 24 | 24 |
-| `metadata` | - | 32 | 32 | 32 |
+- **`id`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`time_base`** — C name: -; W32: 8; W64: 8; LP64: 8
+- **`start`** — C name: -; W32: 16; W64: 16; LP64: 16
+- **`end_`** — C name: `end`; W32: 24; W64: 24; LP64: 24
+- **`metadata`** — C name: -; W32: 32; W64: 32; LP64: 32
 
 ### `TAVStream` (`struct AVStream`, 18 fields, sizeof W32 184 / W64 216 / LP64 216)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `av_class` | - | 0 | 0 | 0 |
-| `index` | - | 4 | 8 | 8 |
-| `id` | - | 8 | 12 | 12 |
-| `codecpar` | - | 12 | 16 | 16 |
-| `priv_data` | - | 16 | 24 | 24 |
-| `time_base` | - | 20 | 32 | 32 |
-| `start_time` | - | 32 | 40 | 40 |
-| `duration` | - | 40 | 48 | 48 |
-| `nb_frames` | - | 48 | 56 | 56 |
-| `disposition` | - | 56 | 64 | 64 |
-| `discard` | - | 60 | 68 | 68 |
-| `sample_aspect_ratio` | - | 64 | 72 | 72 |
-| `metadata` | - | 72 | 80 | 80 |
-| `avg_frame_rate` | - | 76 | 88 | 88 |
-| `attached_pic` | - | 88 | 96 | 96 |
-| `event_flags` | - | 168 | 200 | 200 |
-| `r_frame_rate` | - | 172 | 204 | 204 |
-| `pts_wrap_bits` | - | 180 | 212 | 212 |
+- **`av_class`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`index`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`id`** — C name: -; W32: 8; W64: 12; LP64: 12
+- **`codecpar`** — C name: -; W32: 12; W64: 16; LP64: 16
+- **`priv_data`** — C name: -; W32: 16; W64: 24; LP64: 24
+- **`time_base`** — C name: -; W32: 20; W64: 32; LP64: 32
+- **`start_time`** — C name: -; W32: 32; W64: 40; LP64: 40
+- **`duration`** — C name: -; W32: 40; W64: 48; LP64: 48
+- **`nb_frames`** — C name: -; W32: 48; W64: 56; LP64: 56
+- **`disposition`** — C name: -; W32: 56; W64: 64; LP64: 64
+- **`discard`** — C name: -; W32: 60; W64: 68; LP64: 68
+- **`sample_aspect_ratio`** — C name: -; W32: 64; W64: 72; LP64: 72
+- **`metadata`** — C name: -; W32: 72; W64: 80; LP64: 80
+- **`avg_frame_rate`** — C name: -; W32: 76; W64: 88; LP64: 88
+- **`attached_pic`** — C name: -; W32: 88; W64: 96; LP64: 96
+- **`event_flags`** — C name: -; W32: 168; W64: 200; LP64: 200
+- **`r_frame_rate`** — C name: -; W32: 172; W64: 204; LP64: 204
+- **`pts_wrap_bits`** — C name: -; W32: 180; W64: 212; LP64: 212
 
 ### `TAVInputFormat` (`struct AVInputFormat`, 7 fields, sizeof W32 28 / W64 56 / LP64 56)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `name` | - | 0 | 0 | 0 |
-| `long_name` | - | 4 | 8 | 8 |
-| `flags` | - | 8 | 16 | 16 |
-| `extensions` | - | 12 | 24 | 24 |
-| `codec_tag` | - | 16 | 32 | 32 |
-| `priv_class` | - | 20 | 40 | 40 |
-| `mime_type` | - | 24 | 48 | 48 |
+- **`name`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`long_name`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`flags`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`extensions`** — C name: -; W32: 12; W64: 24; LP64: 24
+- **`codec_tag`** — C name: -; W32: 16; W64: 32; LP64: 32
+- **`priv_class`** — C name: -; W32: 20; W64: 40; LP64: 40
+- **`mime_type`** — C name: -; W32: 24; W64: 48; LP64: 48
 
 ### `TAVOutputFormat` (`struct AVOutputFormat`, 10 fields, sizeof W32 40 / W64 64 / LP64 64)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `name` | - | 0 | 0 | 0 |
-| `long_name` | - | 4 | 8 | 8 |
-| `mime_type` | - | 8 | 16 | 16 |
-| `extensions` | - | 12 | 24 | 24 |
-| `audio_codec` | - | 16 | 32 | 32 |
-| `video_codec` | - | 20 | 36 | 36 |
-| `subtitle_codec` | - | 24 | 40 | 40 |
-| `flags` | - | 28 | 44 | 44 |
-| `codec_tag` | - | 32 | 48 | 48 |
-| `priv_class` | - | 36 | 56 | 56 |
+- **`name`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`long_name`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`mime_type`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`extensions`** — C name: -; W32: 12; W64: 24; LP64: 24
+- **`audio_codec`** — C name: -; W32: 16; W64: 32; LP64: 32
+- **`video_codec`** — C name: -; W32: 20; W64: 36; LP64: 36
+- **`subtitle_codec`** — C name: -; W32: 24; W64: 40; LP64: 40
+- **`flags`** — C name: -; W32: 28; W64: 44; LP64: 44
+- **`codec_tag`** — C name: -; W32: 32; W64: 48; LP64: 48
+- **`priv_class`** — C name: -; W32: 36; W64: 56; LP64: 56
 
 ### `TAVFormatContext` (`struct AVFormatContext`, 75 fields, sizeof W32 368 / W64 480 / LP64 480)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `av_class` | - | 0 | 0 | 0 |
-| `iformat` | - | 4 | 8 | 8 |
-| `oformat` | - | 8 | 16 | 16 |
-| `priv_data` | - | 12 | 24 | 24 |
-| `pb` | - | 16 | 32 | 32 |
-| `ctx_flags` | - | 20 | 40 | 40 |
-| `nb_streams` | - | 24 | 44 | 44 |
-| `streams` | - | 28 | 48 | 48 |
-| `nb_stream_groups` | - | 32 | 56 | 56 |
-| `stream_groups` | - | 36 | 64 | 64 |
-| `nb_chapters` | - | 40 | 72 | 72 |
-| `chapters` | - | 44 | 80 | 80 |
-| `url` | - | 48 | 88 | 88 |
-| `start_time` | - | 56 | 96 | 96 |
-| `duration` | - | 64 | 104 | 104 |
-| `bit_rate` | - | 72 | 112 | 112 |
-| `packet_size` | - | 80 | 120 | 120 |
-| `max_delay` | - | 84 | 124 | 124 |
-| `flags` | - | 88 | 128 | 128 |
-| `probesize` | - | 96 | 136 | 136 |
-| `max_analyze_duration` | - | 104 | 144 | 144 |
-| `key` | - | 112 | 152 | 152 |
-| `keylen` | - | 116 | 160 | 160 |
-| `nb_programs` | - | 120 | 164 | 164 |
-| `programs` | - | 124 | 168 | 168 |
-| `video_codec_id` | - | 128 | 176 | 176 |
-| `audio_codec_id` | - | 132 | 180 | 180 |
-| `subtitle_codec_id` | - | 136 | 184 | 184 |
-| `data_codec_id` | - | 140 | 188 | 188 |
-| `metadata` | - | 144 | 192 | 192 |
-| `start_time_realtime` | - | 152 | 200 | 200 |
-| `fps_probe_size` | - | 160 | 208 | 208 |
-| `error_recognition` | - | 164 | 212 | 212 |
-| `interrupt_callback` | - | 168 | 216 | 216 |
-| `debug` | - | 176 | 232 | 232 |
-| `max_streams` | - | 180 | 236 | 236 |
-| `max_index_size` | - | 184 | 240 | 240 |
-| `max_picture_buffer` | - | 188 | 244 | 244 |
-| `max_interleave_delta` | - | 192 | 248 | 248 |
-| `max_ts_probe` | - | 200 | 256 | 256 |
-| `max_chunk_duration` | - | 204 | 260 | 260 |
-| `max_chunk_size` | - | 208 | 264 | 264 |
-| `max_probe_packets` | - | 212 | 268 | 268 |
-| `strict_std_compliance` | - | 216 | 272 | 272 |
-| `event_flags` | - | 220 | 276 | 276 |
-| `avoid_negative_ts` | - | 224 | 280 | 280 |
-| `audio_preload` | - | 228 | 284 | 284 |
-| `use_wallclock_as_timestamps` | - | 232 | 288 | 288 |
-| `skip_estimate_duration_from_pts` | - | 236 | 292 | 292 |
-| `avio_flags` | - | 240 | 296 | 296 |
-| `duration_estimation_method` | - | 244 | 300 | 300 |
-| `skip_initial_bytes` | - | 248 | 304 | 304 |
-| `correct_ts_overflow` | - | 256 | 312 | 312 |
-| `seek2any` | - | 260 | 316 | 316 |
-| `flush_packets` | - | 264 | 320 | 320 |
-| `probe_score` | - | 268 | 324 | 324 |
-| `format_probesize` | - | 272 | 328 | 328 |
-| `codec_whitelist` | - | 276 | 336 | 336 |
-| `format_whitelist` | - | 280 | 344 | 344 |
-| `protocol_whitelist` | - | 284 | 352 | 352 |
-| `protocol_blacklist` | - | 288 | 360 | 360 |
-| `io_repositioned` | - | 292 | 368 | 368 |
-| `video_codec` | - | 296 | 376 | 376 |
-| `audio_codec` | - | 300 | 384 | 384 |
-| `subtitle_codec` | - | 304 | 392 | 392 |
-| `data_codec` | - | 308 | 400 | 400 |
-| `metadata_header_padding` | - | 312 | 408 | 408 |
-| `opaque` | - | 316 | 416 | 416 |
-| `control_message_cb` | - | 320 | 424 | 424 |
-| `output_ts_offset` | - | 328 | 432 | 432 |
-| `dump_separator` | - | 336 | 440 | 440 |
-| `io_open` | - | 340 | 448 | 448 |
-| `io_close2` | - | 344 | 456 | 456 |
-| `duration_probesize` | - | 352 | 464 | 464 |
-| `name` | - | 360 | 472 | 472 |
+- **`av_class`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`iformat`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`oformat`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`priv_data`** — C name: -; W32: 12; W64: 24; LP64: 24
+- **`pb`** — C name: -; W32: 16; W64: 32; LP64: 32
+- **`ctx_flags`** — C name: -; W32: 20; W64: 40; LP64: 40
+- **`nb_streams`** — C name: -; W32: 24; W64: 44; LP64: 44
+- **`streams`** — C name: -; W32: 28; W64: 48; LP64: 48
+- **`nb_stream_groups`** — C name: -; W32: 32; W64: 56; LP64: 56
+- **`stream_groups`** — C name: -; W32: 36; W64: 64; LP64: 64
+- **`nb_chapters`** — C name: -; W32: 40; W64: 72; LP64: 72
+- **`chapters`** — C name: -; W32: 44; W64: 80; LP64: 80
+- **`url`** — C name: -; W32: 48; W64: 88; LP64: 88
+- **`start_time`** — C name: -; W32: 56; W64: 96; LP64: 96
+- **`duration`** — C name: -; W32: 64; W64: 104; LP64: 104
+- **`bit_rate`** — C name: -; W32: 72; W64: 112; LP64: 112
+- **`packet_size`** — C name: -; W32: 80; W64: 120; LP64: 120
+- **`max_delay`** — C name: -; W32: 84; W64: 124; LP64: 124
+- **`flags`** — C name: -; W32: 88; W64: 128; LP64: 128
+- **`probesize`** — C name: -; W32: 96; W64: 136; LP64: 136
+- **`max_analyze_duration`** — C name: -; W32: 104; W64: 144; LP64: 144
+- **`key`** — C name: -; W32: 112; W64: 152; LP64: 152
+- **`keylen`** — C name: -; W32: 116; W64: 160; LP64: 160
+- **`nb_programs`** — C name: -; W32: 120; W64: 164; LP64: 164
+- **`programs`** — C name: -; W32: 124; W64: 168; LP64: 168
+- **`video_codec_id`** — C name: -; W32: 128; W64: 176; LP64: 176
+- **`audio_codec_id`** — C name: -; W32: 132; W64: 180; LP64: 180
+- **`subtitle_codec_id`** — C name: -; W32: 136; W64: 184; LP64: 184
+- **`data_codec_id`** — C name: -; W32: 140; W64: 188; LP64: 188
+- **`metadata`** — C name: -; W32: 144; W64: 192; LP64: 192
+- **`start_time_realtime`** — C name: -; W32: 152; W64: 200; LP64: 200
+- **`fps_probe_size`** — C name: -; W32: 160; W64: 208; LP64: 208
+- **`error_recognition`** — C name: -; W32: 164; W64: 212; LP64: 212
+- **`interrupt_callback`** — C name: -; W32: 168; W64: 216; LP64: 216
+- **`debug`** — C name: -; W32: 176; W64: 232; LP64: 232
+- **`max_streams`** — C name: -; W32: 180; W64: 236; LP64: 236
+- **`max_index_size`** — C name: -; W32: 184; W64: 240; LP64: 240
+- **`max_picture_buffer`** — C name: -; W32: 188; W64: 244; LP64: 244
+- **`max_interleave_delta`** — C name: -; W32: 192; W64: 248; LP64: 248
+- **`max_ts_probe`** — C name: -; W32: 200; W64: 256; LP64: 256
+- **`max_chunk_duration`** — C name: -; W32: 204; W64: 260; LP64: 260
+- **`max_chunk_size`** — C name: -; W32: 208; W64: 264; LP64: 264
+- **`max_probe_packets`** — C name: -; W32: 212; W64: 268; LP64: 268
+- **`strict_std_compliance`** — C name: -; W32: 216; W64: 272; LP64: 272
+- **`event_flags`** — C name: -; W32: 220; W64: 276; LP64: 276
+- **`avoid_negative_ts`** — C name: -; W32: 224; W64: 280; LP64: 280
+- **`audio_preload`** — C name: -; W32: 228; W64: 284; LP64: 284
+- **`use_wallclock_as_timestamps`** — C name: -; W32: 232; W64: 288; LP64: 288
+- **`skip_estimate_duration_from_pts`** — C name: -; W32: 236; W64: 292; LP64: 292
+- **`avio_flags`** — C name: -; W32: 240; W64: 296; LP64: 296
+- **`duration_estimation_method`** — C name: -; W32: 244; W64: 300; LP64: 300
+- **`skip_initial_bytes`** — C name: -; W32: 248; W64: 304; LP64: 304
+- **`correct_ts_overflow`** — C name: -; W32: 256; W64: 312; LP64: 312
+- **`seek2any`** — C name: -; W32: 260; W64: 316; LP64: 316
+- **`flush_packets`** — C name: -; W32: 264; W64: 320; LP64: 320
+- **`probe_score`** — C name: -; W32: 268; W64: 324; LP64: 324
+- **`format_probesize`** — C name: -; W32: 272; W64: 328; LP64: 328
+- **`codec_whitelist`** — C name: -; W32: 276; W64: 336; LP64: 336
+- **`format_whitelist`** — C name: -; W32: 280; W64: 344; LP64: 344
+- **`protocol_whitelist`** — C name: -; W32: 284; W64: 352; LP64: 352
+- **`protocol_blacklist`** — C name: -; W32: 288; W64: 360; LP64: 360
+- **`io_repositioned`** — C name: -; W32: 292; W64: 368; LP64: 368
+- **`video_codec`** — C name: -; W32: 296; W64: 376; LP64: 376
+- **`audio_codec`** — C name: -; W32: 300; W64: 384; LP64: 384
+- **`subtitle_codec`** — C name: -; W32: 304; W64: 392; LP64: 392
+- **`data_codec`** — C name: -; W32: 308; W64: 400; LP64: 400
+- **`metadata_header_padding`** — C name: -; W32: 312; W64: 408; LP64: 408
+- **`opaque`** — C name: -; W32: 316; W64: 416; LP64: 416
+- **`control_message_cb`** — C name: -; W32: 320; W64: 424; LP64: 424
+- **`output_ts_offset`** — C name: -; W32: 328; W64: 432; LP64: 432
+- **`dump_separator`** — C name: -; W32: 336; W64: 440; LP64: 440
+- **`io_open`** — C name: -; W32: 340; W64: 448; LP64: 448
+- **`io_close2`** — C name: -; W32: 344; W64: 456; LP64: 456
+- **`duration_probesize`** — C name: -; W32: 352; W64: 464; LP64: 464
+- **`name`** — C name: -; W32: 360; W64: 472; LP64: 472
 
 ### `TAVIOContext` (`struct AVIOContext`, 29 fields, sizeof W32 136 / W64 200 / LP64 208)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `av_class` | - | 0 | 0 | 0 |
-| `buffer` | - | 4 | 8 | 8 |
-| `buffer_size` | - | 8 | 16 | 16 |
-| `buf_ptr` | - | 12 | 24 | 24 |
-| `buf_end` | - | 16 | 32 | 32 |
-| `opaque` | - | 20 | 40 | 40 |
-| `read_packet` | - | 24 | 48 | 48 |
-| `write_packet` | - | 28 | 56 | 56 |
-| `seek` | - | 32 | 64 | 64 |
-| `pos` | - | 40 | 72 | 72 |
-| `eof_reached` | - | 48 | 80 | 80 |
-| `error` | - | 52 | 84 | 84 |
-| `write_flag` | - | 56 | 88 | 88 |
-| `max_packet_size` | - | 60 | 92 | 92 |
-| `min_packet_size` | - | 64 | 96 | 96 |
-| `checksum` | - | 68 | 100 | 104 |
-| `checksum_ptr` | - | 72 | 104 | 112 |
-| `update_checksum` | - | 76 | 112 | 120 |
-| `read_pause` | - | 80 | 120 | 128 |
-| `read_seek` | - | 84 | 128 | 136 |
-| `seekable` | - | 88 | 136 | 144 |
-| `direct` | - | 92 | 140 | 148 |
-| `protocol_whitelist` | - | 96 | 144 | 152 |
-| `protocol_blacklist` | - | 100 | 152 | 160 |
-| `write_data_type` | - | 104 | 160 | 168 |
-| `ignore_boundary_point` | - | 108 | 168 | 176 |
-| `buf_ptr_max` | - | 112 | 176 | 184 |
-| `bytes_read` | - | 120 | 184 | 192 |
-| `bytes_written` | - | 128 | 192 | 200 |
+- **`av_class`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`buffer`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`buffer_size`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`buf_ptr`** — C name: -; W32: 12; W64: 24; LP64: 24
+- **`buf_end`** — C name: -; W32: 16; W64: 32; LP64: 32
+- **`opaque`** — C name: -; W32: 20; W64: 40; LP64: 40
+- **`read_packet`** — C name: -; W32: 24; W64: 48; LP64: 48
+- **`write_packet`** — C name: -; W32: 28; W64: 56; LP64: 56
+- **`seek`** — C name: -; W32: 32; W64: 64; LP64: 64
+- **`pos`** — C name: -; W32: 40; W64: 72; LP64: 72
+- **`eof_reached`** — C name: -; W32: 48; W64: 80; LP64: 80
+- **`error`** — C name: -; W32: 52; W64: 84; LP64: 84
+- **`write_flag`** — C name: -; W32: 56; W64: 88; LP64: 88
+- **`max_packet_size`** — C name: -; W32: 60; W64: 92; LP64: 92
+- **`min_packet_size`** — C name: -; W32: 64; W64: 96; LP64: 96
+- **`checksum`** — C name: -; W32: 68; W64: 100; LP64: 104
+- **`checksum_ptr`** — C name: -; W32: 72; W64: 104; LP64: 112
+- **`update_checksum`** — C name: -; W32: 76; W64: 112; LP64: 120
+- **`read_pause`** — C name: -; W32: 80; W64: 120; LP64: 128
+- **`read_seek`** — C name: -; W32: 84; W64: 128; LP64: 136
+- **`seekable`** — C name: -; W32: 88; W64: 136; LP64: 144
+- **`direct`** — C name: -; W32: 92; W64: 140; LP64: 148
+- **`protocol_whitelist`** — C name: -; W32: 96; W64: 144; LP64: 152
+- **`protocol_blacklist`** — C name: -; W32: 100; W64: 152; LP64: 160
+- **`write_data_type`** — C name: -; W32: 104; W64: 160; LP64: 168
+- **`ignore_boundary_point`** — C name: -; W32: 108; W64: 168; LP64: 176
+- **`buf_ptr_max`** — C name: -; W32: 112; W64: 176; LP64: 184
+- **`bytes_read`** — C name: -; W32: 120; W64: 184; LP64: 192
+- **`bytes_written`** — C name: -; W32: 128; W64: 192; LP64: 200
 
 ### `TAVDeviceInfo` (`struct AVDeviceInfo`, 4 fields, sizeof W32 16 / W64 32 / LP64 32)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `device_name` | - | 0 | 0 | 0 |
-| `device_description` | - | 4 | 8 | 8 |
-| `media_types` | - | 8 | 16 | 16 |
-| `nb_media_types` | - | 12 | 24 | 24 |
+- **`device_name`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`device_description`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`media_types`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`nb_media_types`** — C name: -; W32: 12; W64: 24; LP64: 24
 
 ### `TAVDeviceInfoList` (`struct AVDeviceInfoList`, 3 fields, sizeof W32 12 / W64 16 / LP64 16)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `devices` | - | 0 | 0 | 0 |
-| `nb_devices` | - | 4 | 8 | 8 |
-| `default_device` | - | 8 | 12 | 12 |
+- **`devices`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`nb_devices`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`default_device`** — C name: -; W32: 8; W64: 12; LP64: 12
 
 ### `TAVFilterInOut` (`struct AVFilterInOut`, 4 fields, sizeof W32 16 / W64 32 / LP64 32)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `name` | - | 0 | 0 | 0 |
-| `filter_ctx` | - | 4 | 8 | 8 |
-| `pad_idx` | - | 8 | 16 | 16 |
-| `next_` | `next` | 12 | 24 | 24 |
+- **`name`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`filter_ctx`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`pad_idx`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`next_`** — C name: `next`; W32: 12; W64: 24; LP64: 24
 
 ### `TAVHWDeviceContext` (`struct AVHWDeviceContext`, 5 fields, sizeof W32 20 / W64 40 / LP64 40)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `av_class` | - | 0 | 0 | 0 |
-| `type_` | `type` | 4 | 8 | 8 |
-| `hwctx` | - | 8 | 16 | 16 |
-| `free` | - | 12 | 24 | 24 |
-| `user_opaque` | - | 16 | 32 | 32 |
+- **`av_class`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`type_`** — C name: `type`; W32: 4; W64: 8; LP64: 8
+- **`hwctx`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`free`** — C name: -; W32: 12; W64: 24; LP64: 24
+- **`user_opaque`** — C name: -; W32: 16; W64: 32; LP64: 32
 
 ### `TAVHWFramesContext` (`struct AVHWFramesContext`, 12 fields, sizeof W32 48 / W64 80 / LP64 80)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `av_class` | - | 0 | 0 | 0 |
-| `device_ref` | - | 4 | 8 | 8 |
-| `device_ctx` | - | 8 | 16 | 16 |
-| `hwctx` | - | 12 | 24 | 24 |
-| `free` | - | 16 | 32 | 32 |
-| `user_opaque` | - | 20 | 40 | 40 |
-| `pool` | - | 24 | 48 | 48 |
-| `initial_pool_size` | - | 28 | 56 | 56 |
-| `format` | - | 32 | 60 | 60 |
-| `sw_format` | - | 36 | 64 | 64 |
-| `width` | - | 40 | 68 | 68 |
-| `height` | - | 44 | 72 | 72 |
+- **`av_class`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`device_ref`** — C name: -; W32: 4; W64: 8; LP64: 8
+- **`device_ctx`** — C name: -; W32: 8; W64: 16; LP64: 16
+- **`hwctx`** — C name: -; W32: 12; W64: 24; LP64: 24
+- **`free`** — C name: -; W32: 16; W64: 32; LP64: 32
+- **`user_opaque`** — C name: -; W32: 20; W64: 40; LP64: 40
+- **`pool`** — C name: -; W32: 24; W64: 48; LP64: 48
+- **`initial_pool_size`** — C name: -; W32: 28; W64: 56; LP64: 56
+- **`format`** — C name: -; W32: 32; W64: 60; LP64: 60
+- **`sw_format`** — C name: -; W32: 36; W64: 64; LP64: 64
+- **`width`** — C name: -; W32: 40; W64: 68; LP64: 68
+- **`height`** — C name: -; W32: 44; W64: 72; LP64: 72
 
 ### `TAVCodecHWConfig` (`struct AVCodecHWConfig`, 3 fields, sizeof W32 12 / W64 12 / LP64 12)
 
-| Field | C name | W32 | W64 | LP64 |
-| --- | --- | ---: | ---: | ---: |
-| `pix_fmt` | - | 0 | 0 | 0 |
-| `methods` | - | 4 | 4 | 4 |
-| `device_type` | - | 8 | 8 | 8 |
+- **`pix_fmt`** — C name: -; W32: 0; W64: 0; LP64: 0
+- **`methods`** — C name: -; W32: 4; W64: 4; LP64: 4
+- **`device_type`** — C name: -; W32: 8; W64: 8; LP64: 8
 
 ## 9. Method and limits
 
