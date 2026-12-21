@@ -64,11 +64,9 @@ field name mapping (`type_`->`type`, `unit_`->`unit`, `end_`->`end`,
 
   Measured effect (matches C dumps exactly):
 
-  | Target | `TAVIOContext` sizeof | `checksum` offset / size | `checksum_ptr` offset |
-  | --- | ---: | --- | ---: |
-  | win64 / winarm64 | 200 | 100 / 4 | 104 |
-  | win32 | 136 | 68 / 4 | 72 |
-  | linux64 / linux-arm64 / linux-loongarch64 / freebsd-x64 / macos-x64 / macos-arm64 / android-arm64 | 208 | 104 / 8 | 112 |
+- **win64 / winarm64** — `TAVIOContext` sizeof: 200; `checksum` offset / size: 100 / 4; `checksum_ptr` offset: 104
+- **win32** — `TAVIOContext` sizeof: 136; `checksum` offset / size: 68 / 4; `checksum_ptr` offset: 72
+- **linux64 / linux-arm64 / linux-loongarch64 / freebsd-x64 / macos-x64 / macos-arm64 / android-arm64** — `TAVIOContext` sizeof: 208; `checksum` offset / size: 104 / 8; `checksum_ptr` offset: 112
 
 * `sizeof` of other representative records (all 64-bit targets identical):
   `AVCodecContext` 864, `AVFormatContext` 480, `AVFrame` 424, `AVStream` 216,
