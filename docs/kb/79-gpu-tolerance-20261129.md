@@ -16,16 +16,14 @@ change.
 
 ## 1. Where the hardware path can fail, and what happens
 
-| # | Failure point | Where it is handled now |
-|---|---|---|
-| 1 | Planner offers a backend the machine does not have | `FFMPEG_GPU_Open_Decoder_Any` / `OpenCodec_GPU` walk the whole plan list, so the next candidate (finally the software encoder / decoder) is tried inside the same call |
-| 2 | Device cannot be created | `FFMPEG_GPU_Open_Device` fails, that plan is skipped, the next plan is tried |
-| 3 | Decoder opens on the device but `av_hwframe_ctx_init` refuses the surfaces | first frame arrives in a software format; `GPU_Active` drops to False and `GPU_Backend` becomes `software` (reader, stream reader, both players, extract tool) |
-| 4 | Encoder opens but refuses the first picture | `TFFMPEG_Writer.Degrade_To_Software`: close, roll the output stream back to where the codec opened, reopen the software encoder with the same parameters, submit the same picture again |
-| 5 | An explicitly named hardware encoder fails to open with `GPU=True` | `OpenCodec(codec_name)` falls back to the software encoder of that codec instead of failing the job |
-| 6 | A file reader hits a hard decode error mid-stream while running on hardware | `TFFMPEG_Reader.Degrade_To_Software(second)`: close, reopen in software, seek back, keep delivering frames |
-| 7 | The push/stream decoder hits a hard error mid-stream | `DecodeParsedPacket` closes the hardware context, reopens in software, retries the packet |
-| 8 | Downloading a device frame into system memory fails | that frame is dropped and the stream is reported as software; the decoder keeps producing frames |
+- **1** — Failure point: Planner offers a backend the machine does not have; Where it is handled now: `FFMPEG_GPU_Open_Decoder_Any` / `OpenCodec_GPU` walk the whole plan list, so the next candidate (finally the software encoder / decoder) is tried inside the same call
+- **2** — Failure point: Device cannot be created; Where it is handled now: `FFMPEG_GPU_Open_Device` fails, that plan is skipped, the next plan is tried
+- **3** — Failure point: Decoder opens on the device but `av_hwframe_ctx_init` refuses the surfaces; Where it is handled now: first frame arrives in a software format; `GPU_Active` drops to False and `GPU_Backend` becomes `software` (reader, stream reader, both players, extract tool)
+- **4** — Failure point: Encoder opens but refuses the first picture; Where it is handled now: `TFFMPEG_Writer.Degrade_To_Software`: close, roll the output stream back to where the codec opened, reopen the software encoder with the same parameters, submit the same picture again
+- **5** — Failure point: An explicitly named hardware encoder fails to open with `GPU=True`; Where it is handled now: `OpenCodec(codec_name)` falls back to the software encoder of that codec instead of failing the job
+- **6** — Failure point: A file reader hits a hard decode error mid-stream while running on hardware; Where it is handled now: `TFFMPEG_Reader.Degrade_To_Software(second)`: close, reopen in software, seek back, keep delivering frames
+- **7** — Failure point: The push/stream decoder hits a hard error mid-stream; Where it is handled now: `DecodeParsedPacket` closes the hardware context, reopens in software, retries the packet
+- **8** — Failure point: Downloading a device frame into system memory fails; Where it is handled now: that frame is dropped and the stream is reported as software; the decoder keeps producing frames
 
 Case 4 has one deliberate exception: if bytes were already written past the
 open position, the writer refuses to degrade and reports the error, because a
@@ -91,16 +89,14 @@ only up to its fallbacks (no hardware encoder exists here).
 
 ## 5. Platform and language status
 
-| Target | Status of the tolerance code |
-|---|---|
-| FPC Win64 | built and run: 31 cases, 0 failures |
-| Delphi Win64 | compiled: `delphi_gpu.dpr` (430113 lines) and the whole unit set `delphi_units.dpr` including `Player1`/`Player2`/`ExtractTool` (454406 lines) |
-| Delphi Win32 | compiled: dcc32, 445340 / 469633 lines for the same two projects |
-| Delphi linux64 | sources compile; link stops at `-lgcc_s` / `-lrtlhelper_PIC` (no SDK here, same as before) |
-| Delphi osx64 | sources compile; link stops at the missing Apple SDK |
-| Delphi android64 | sources compile; link needs `ldandroid.exe` |
-| FPC Win32 | not run: this host has no i686 FPC units |
-| FPC Linux64 | not run: the Linux host has no copy of this source tree and no FFmpeg 9.0.2 build |
+- **FPC Win64** — built and run: 31 cases, 0 failures
+- **Delphi Win64** — compiled: `delphi_gpu.dpr` (430113 lines) and the whole unit set `delphi_units.dpr` including `Player1`/`Player2`/`ExtractTool` (454406 lines)
+- **Delphi Win32** — compiled: dcc32, 445340 / 469633 lines for the same two projects
+- **Delphi linux64** — sources compile; link stops at `-lgcc_s` / `-lrtlhelper_PIC` (no SDK here, same as before)
+- **Delphi osx64** — sources compile; link stops at the missing Apple SDK
+- **Delphi android64** — sources compile; link needs `ldandroid.exe`
+- **FPC Win32** — not run: this host has no i686 FPC units
+- **FPC Linux64** — not run: the Linux host has no copy of this source tree and no FFmpeg 9.0.2 build
 
 `delphi_units.dpr` needs `X:\Render\SoundInterfaceInBass` in its unit path, because
 `Player1` uses `Z.Sound.Bass.API`. Without it dcc reports
