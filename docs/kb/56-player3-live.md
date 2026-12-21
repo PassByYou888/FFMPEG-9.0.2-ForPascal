@@ -127,17 +127,15 @@ clock = wall                                             (no sound track, or no 
 
 ## What the numbers are now
 
-| scenario | result |
-| --- | --- |
-| live, steady 15 s | `av = -0.004 .. -0.024 s`, `drop 0/0`, `silent 0`, 25 fps, `gap -0.50 s` |
-| live, pusher killed 1.5 s | one break, picture freezes 2 s (the source is away), then `av <= 0.020 s`, `drop 50` (all inside the break), `silent 0` |
-| live, killed 6 s (beyond the read timeout) | read blocked 3657 ms -> `live read failed` -> `reopened 1280x720` -> `sync attached (video=True, audio=True)` -> `av = 0.000` for the next 12 s, `reconnects=1` |
-| file 1280x720 23.976 | `av = -0.008 .. 0.000 s`, `drop 0/0`, `silent 0` |
-| file 640x480, no audio track | wall clock, 24 fps, `av = -0.010 .. -0.004 s` |
-| file 1080x1920 30 fps, 44.1 kHz | `av = 0.000 .. -0.010 s`, `drop 0/0` |
-| two pushers on one socket (fault injection) | no re-anchor storm: candidates never confirm, fragments are dropped |
-| live 30 s, no break | `av <= 0.011 s`, `drop 0/290` (audio fragments only), `silent 0`, 24.7 fps |
-| live, pusher killed 1.2 s and restarted (new timestamp base) | `timeline stepped back 6.094 s` -> reopen in 1.9 s -> `av 0.0 ms`, `maxAV 0.424 s`, `breaks 1`, `reconnects 1` |
+- **live, steady 15 s** — `av = -0.004 .. -0.024 s`, `drop 0/0`, `silent 0`, 25 fps, `gap -0.50 s`
+- **live, pusher killed 1.5 s** — one break, picture freezes 2 s (the source is away), then `av <= 0.020 s`, `drop 50` (all inside the break), `silent 0`
+- **live, killed 6 s (beyond the read timeout)** — read blocked 3657 ms -> `live read failed` -> `reopened 1280x720` -> `sync attached (video=True, audio=True)` -> `av = 0.000` for the next 12 s, `reconnects=1`
+- **file 1280x720 23.976** — `av = -0.008 .. 0.000 s`, `drop 0/0`, `silent 0`
+- **file 640x480, no audio track** — wall clock, 24 fps, `av = -0.010 .. -0.004 s`
+- **file 1080x1920 30 fps, 44.1 kHz** — `av = 0.000 .. -0.010 s`, `drop 0/0`
+- **two pushers on one socket (fault injection)** — no re-anchor storm: candidates never confirm, fragments are dropped
+- **live 30 s, no break** — `av <= 0.011 s`, `drop 0/290` (audio fragments only), `silent 0`, 24.7 fps
+- **live, pusher killed 1.2 s and restarted (new timestamp base)** — `timeline stepped back 6.094 s` -> reopen in 1.9 s -> `av 0.0 ms`, `maxAV 0.424 s`, `breaks 1`, `reconnects 1`
 
 `maxAV` still records 0.16 to 0.19 s in the reconnect scenarios: that spike is
 the moment the clock is re-anchored while the old picture is still on screen,
