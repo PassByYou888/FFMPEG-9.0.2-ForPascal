@@ -8,12 +8,10 @@ where they exist; the rest were cross-compiled from the n9.0.2 source tarball.
 
 ## 1. Official availability survey
 
-| Candidate | Result |
-| --- | --- |
-| gyan.dev Windows builds | **win64 available**: `ffmpeg-9.0.2-full_build-shared-win64.7z` (59,758,994 bytes, SHA256 `4d2060a8b34a940aa47d785142055bb92a63053781e55f2ace4546edd519a8f5`), GPL v3, source commit `946fcce07b`, `av_version_info = 9.0.2-full_build-www.gyan.dev`. No 32-bit or ARM64 shared package. |
-| BtbN/FFmpeg-Builds | no 9.0.2 tag at the time of the survey (9.1 / n8.1 / master only) |
-| macOS official downloads | CLI binary only, no shared dylib package |
-| Linux distributions | system packages are older/different ABI majors; not used |
+- **gyan.dev Windows builds** — **win64 available**: `ffmpeg-9.0.2-full_build-shared-win64.7z` (59,758,994 bytes, SHA256 `4d2060a8b34a940aa47d785142055bb92a63053781e55f2ace4546edd519a8f5`), GPL v3, source commit `946fcce07b`, `av_version_info = 9.0.2-full_build-www.gyan.dev`. No 32-bit or ARM64 shared package.
+- **BtbN/FFmpeg-Builds** — no 9.0.2 tag at the time of the survey (9.1 / n8.1 / master only)
+- **macOS official downloads** — CLI binary only, no shared dylib package
+- **Linux distributions** — system packages are older/different ABI majors; not used
 
 So only `win64/` is the official package, copied untouched from its `bin/`
 directory. Everything else is built from `X:\ffmpeg\downloads\src\FFmpeg-n9.0.2`
@@ -21,18 +19,16 @@ tree SHA256 `6e374ed621e48faa40639307dff48ba6fe574a509977956d2cce9669b7cc27e9`.
 
 ## 2. What is shipped
 
-| Directory | Files | Origin | Runtime verification |
-| --- | --- | --- | --- |
-| `win64` | 7 `*-<major>.dll` | official gyan.dev, unmodified | **PASS** native Windows x64 |
-| `win32` | 7 `*-<major>.dll` | zig cc i686-windows-gnu | **PASS** on Windows x64 via WOW64 |
-| `winarm64` | 7 `*-<major>.dll` | zig cc aarch64-windows-gnu | structure + exports only |
-| `linux64` | 7 `lib*.so.<major>` | zig cc x86_64-linux-gnu | **PASS** on Debian 13.5 x86_64 (192.168.2.90) |
-| `linux-arm64` | 7 `lib*.so.<major>` | zig cc aarch64-linux-gnu | structure + exports only |
-| `linux-loongarch64` | 7 `lib*.so.<major>` | zig cc loongarch64-linux-gnu | structure + exports only |
-| `freebsd-x64` | 7 `lib*.so.<major>` | zig cc x86_64-freebsd | **PASS** on FreeBSD 15.1 x86_64 (192.168.2.105) |
-| `macos-x64` | 7 `lib*.<major>.dylib` | zig cc x86_64-macos.10.13 | **PASS** on macOS 10.13.6 Mac mini (192.168.2.146) |
-| `macos-arm64` | 7 `lib*.<major>.dylib` | zig cc aarch64-macos.11.0 | structure + exports only |
-| `android-arm64` | 7 unversioned `lib*.so` | Android NDK r27c clang, API 21 | structure + exports only |
+- **`win64`** — Files: 7 `*-<major>.dll`; Origin: official gyan.dev, unmodified; Runtime verification: **PASS** native Windows x64
+- **`win32`** — Files: 7 `*-<major>.dll`; Origin: zig cc i686-windows-gnu; Runtime verification: **PASS** on Windows x64 via WOW64
+- **`winarm64`** — Files: 7 `*-<major>.dll`; Origin: zig cc aarch64-windows-gnu; Runtime verification: structure + exports only
+- **`linux64`** — Files: 7 `lib*.so.<major>`; Origin: zig cc x86_64-linux-gnu; Runtime verification: **PASS** on Debian 13.5 x86_64 (192.168.2.90)
+- **`linux-arm64`** — Files: 7 `lib*.so.<major>`; Origin: zig cc aarch64-linux-gnu; Runtime verification: structure + exports only
+- **`linux-loongarch64`** — Files: 7 `lib*.so.<major>`; Origin: zig cc loongarch64-linux-gnu; Runtime verification: structure + exports only
+- **`freebsd-x64`** — Files: 7 `lib*.so.<major>`; Origin: zig cc x86_64-freebsd; Runtime verification: **PASS** on FreeBSD 15.1 x86_64 (192.168.2.105)
+- **`macos-x64`** — Files: 7 `lib*.<major>.dylib`; Origin: zig cc x86_64-macos.10.13; Runtime verification: **PASS** on macOS 10.13.6 Mac mini (192.168.2.146)
+- **`macos-arm64`** — Files: 7 `lib*.<major>.dylib`; Origin: zig cc aarch64-macos.11.0; Runtime verification: structure + exports only
+- **`android-arm64`** — Files: 7 unversioned `lib*.so`; Origin: Android NDK r27c clang, API 21; Runtime verification: structure + exports only
 
 All self-built directories link libx264 0.164.x statically into `libavcodec`
 (`--enable-gpl --enable-libx264`); there is no separate x264 DLL/dylib.
@@ -68,17 +64,15 @@ build trees lived in `D:\Temp\ff` and were removed after the task.
    `--enable-shared --disable-static --disable-programs --disable-doc
    --enable-network --enable-gpl --enable-libx264`, plus per-target flags:
 
-| Target | Extra flags |
-| --- | --- |
-| win32 | `--target-os=mingw32 --arch=x86 --cpu=i686 --disable-asm` |
-| winarm64 | `--target-os=mingw32 --arch=aarch64 --disable-asm` |
-| linux64 | `--target-os=linux --arch=x86_64 --cpu=x86_64 --disable-x86asm` |
-| linux-arm64 | `--target-os=linux --arch=aarch64` |
-| linux-loongarch64 | `--target-os=linux --arch=loongarch64` |
-| freebsd-x64 | `--target-os=freebsd --arch=x86_64 --cpu=x86_64 --disable-x86asm` |
-| macos-x64 | `--target-os=darwin --arch=x86_64 --cpu=x86_64 --disable-asm --install-name-dir=@loader_path` |
-| macos-arm64 | `--target-os=darwin --arch=aarch64 --disable-asm --install-name-dir=@loader_path` |
-| android-arm64 | `--target-os=android --arch=aarch64 --enable-cross-compile` (NDK r27c) |
+- **win32** — `--target-os=mingw32 --arch=x86 --cpu=i686 --disable-asm`
+- **winarm64** — `--target-os=mingw32 --arch=aarch64 --disable-asm`
+- **linux64** — `--target-os=linux --arch=x86_64 --cpu=x86_64 --disable-x86asm`
+- **linux-arm64** — `--target-os=linux --arch=aarch64`
+- **linux-loongarch64** — `--target-os=linux --arch=loongarch64`
+- **freebsd-x64** — `--target-os=freebsd --arch=x86_64 --cpu=x86_64 --disable-x86asm`
+- **macos-x64** — `--target-os=darwin --arch=x86_64 --cpu=x86_64 --disable-asm --install-name-dir=@loader_path`
+- **macos-arm64** — `--target-os=darwin --arch=aarch64 --disable-asm --install-name-dir=@loader_path`
+- **android-arm64** — `--target-os=android --arch=aarch64 --enable-cross-compile` (NDK r27c)
 
 `--disable-asm` / `--disable-x86asm` is required on the x86 targets because
 the Windows cross environment has no yasm/nasm for FFmpeg's own assembly.
@@ -132,13 +126,11 @@ Runtime smoke test: `loadtest.c` (LoadLibrary on Windows) and
 libraries, print `av_version_info`, check `avcodec_version >> 16 == 63`, find
 the `h264` decoder and the `libx264` encoder. Results:
 
-| Target | Host / method | Result |
-| --- | --- | --- |
-| win64 | AIBASE2 Windows x64, `loadtest-win64.exe` | PASS: `9.0.2-full_build-www.gyan.dev`, h264=yes, libx264=yes |
-| win32 | AIBASE2 Windows x64, `loadtest-win32.exe` (WOW64) | PASS: `9.0.2`, h264=yes, libx264=yes |
-| linux64 | Debian 13.5 x86_64 (192.168.2.90), cc + `-ldl` | PASS: `9.0.2`, h264=yes, libx264=yes |
-| macos-x64 | macOS 10.13.6 (192.168.2.146), clang | PASS: `9.0.2`, h264=yes, libx264=yes; `otool -L` shows `@loader_path` refs |
-| freebsd-x64 | FreeBSD 15.1 x86_64 (192.168.2.105), clang, `-ldl` | PASS: `9.0.2`, h264=yes, libx264=yes |
+- **win64** — Host / method: AIBASE2 Windows x64, `loadtest-win64.exe`; Result: PASS: `9.0.2-full_build-www.gyan.dev`, h264=yes, libx264=yes
+- **win32** — Host / method: AIBASE2 Windows x64, `loadtest-win32.exe` (WOW64); Result: PASS: `9.0.2`, h264=yes, libx264=yes
+- **linux64** — Host / method: Debian 13.5 x86_64 (192.168.2.90), cc + `-ldl`; Result: PASS: `9.0.2`, h264=yes, libx264=yes
+- **macos-x64** — Host / method: macOS 10.13.6 (192.168.2.146), clang; Result: PASS: `9.0.2`, h264=yes, libx264=yes; `otool -L` shows `@loader_path` refs
+- **freebsd-x64** — Host / method: FreeBSD 15.1 x86_64 (192.168.2.105), clang, `-ldl`; Result: PASS: `9.0.2`, h264=yes, libx264=yes
 
 Verified structurally only (no matching hardware or emulator was used here):
 `winarm64`, `linux-arm64`, `linux-loongarch64`, `macos-arm64`, `android-arm64`.
