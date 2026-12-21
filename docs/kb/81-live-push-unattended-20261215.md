@@ -98,7 +98,7 @@ are what the supervisor acts on, after 10 s.
 
 ## 4. Measured behaviour
 
-Hardware: TestHost-2, Windows, FPC 3.2.2 / Lazarus, Delphi 13 dcc64, mediamtx 1.0.0
+Hardware: CPU 环境, Windows, FPC 3.2.2 / Lazarus, Delphi 13 dcc64, mediamtx 1.0.0
 (v1.0.0, RTMP 1935), FFmpeg 9.0.2.
 
 ### 4.1 Library reconnect path (`_905 -auto:150 -keepalive`, server killed at t=25 and t=80)

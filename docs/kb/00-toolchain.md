@@ -1,10 +1,10 @@
 # Toolchain, and two real environment defects
 
-Verified on 2026-11-27 on Win11-TestHost (Windows, local shell = PowerShell 7).
+Verified on 2026-11-27 on Win11-测试环境 (Windows, local shell = PowerShell 7).
 
 ## Layout
 
-- **`<core-lib>`** — Z library moved to the network share `\\fileserver\CoreLibrary` (DriveType 4). Root holds Z.Core.pas, Z.Define.inc, Z.MD5_64.obj, ...
+- **`<core-lib>`** — Z library moved to the network share `<core-lib>` (DriveType 4). Root holds Z.Core.pas, Z.Define.inc, Z.MD5_64.obj, ...
 - **`<core-lib>\Render`** — 220 units, includes Z.MemoryRaster.pas
 - **`<core-lib>\ObjectData`** — 33 units, includes Z.ZDB2.pas (required by Z.MemoryRaster)
 - **`<core-lib>\h264`, `<core-lib>\h265`** — native Pascal codecs used by Reader's PasH264 helpers
@@ -30,8 +30,8 @@ cd <core-lib>\ ; fpc -Mdelphi Z.Core.pas
 ```
 
 Tried and failed: `-FuX:\`, `-FuX:/`, `-FuX:\.`, `-FuX:\Render\..`,
-`-Fu..\..\..` (relative to the share root), `-Fu\\fileserver\CoreLibrary`,
-`-Fu//fileserver/CoreLibrary`. All identical failure. A directory junction to the
+`-Fu..\..\..` (relative to the share root), `-Fu<core-lib>`,
+`-Fu<core-lib>`. All identical failure. A directory junction to the
 root cannot be created: `mklink /J` refuses, the volume is a network share
 ("Local NTFS volumes are required").
 

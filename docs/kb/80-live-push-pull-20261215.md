@@ -184,7 +184,7 @@ demo-side limit, not a library one, and is left visible rather than hidden.
   `Z.Status`.
 * `AddDoStatusHookM(nil, Method)` works: the token is only a key, and `nil` is
   the right token from a `TForm`, which is not a `TCore_Object`.
-* FPC cannot use a network path (`\\fileserver\...`) for unit search; the local
+* FPC cannot use a network path (`<share>\...`) for unit search; the local
   `<zlib>\root` junction plus a `-Fu` block in `fpc.cfg` is what makes the
   shared library usable from Lazarus.
 * `-O2` on a bare `fpc.exe` command line hits internal error 200510011 in

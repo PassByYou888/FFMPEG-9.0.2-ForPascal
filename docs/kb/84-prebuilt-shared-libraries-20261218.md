@@ -43,7 +43,7 @@ macOS dylibs are tiny already and carry no debug sections.
 
 ## 3. Build recipe shared by the cross targets
 
-All builds ran on Windows (TestHost-2) under Git bash; the shell scripts and
+All builds ran on Windows (CPU 环境) under Git bash; the shell scripts and
 build trees lived in `<temp>\ff` and were removed after the task.
 
 1. **Source**: copy the n9.0.2 tree to a short ASCII path (`/d/Temp/ff/src`).
@@ -126,8 +126,8 @@ Runtime smoke test: `loadtest.c` (LoadLibrary on Windows) and
 libraries, print `av_version_info`, check `avcodec_version >> 16 == 63`, find
 the `h264` decoder and the `libx264` encoder. Results:
 
-- **win64** — Host / method: TestHost-2 Windows x64, `loadtest-win64.exe`; Result: PASS: `9.0.2-full_build-www.gyan.dev`, h264=yes, libx264=yes
-- **win32** — Host / method: TestHost-2 Windows x64, `loadtest-win32.exe` (WOW64); Result: PASS: `9.0.2`, h264=yes, libx264=yes
+- **win64** — Host / method: CPU 环境 Windows x64, `loadtest-win64.exe`; Result: PASS: `9.0.2-full_build-www.gyan.dev`, h264=yes, libx264=yes
+- **win32** — Host / method: CPU 环境 Windows x64, `loadtest-win32.exe` (WOW64); Result: PASS: `9.0.2`, h264=yes, libx264=yes
 - **linux64** — Host / method: Debian 13.5 x86_64 (192.0.2.90), cc + `-ldl`; Result: PASS: `9.0.2`, h264=yes, libx264=yes
 - **macos-x64** — Host / method: macOS 10.13.6 (192.0.2.146), clang; Result: PASS: `9.0.2`, h264=yes, libx264=yes; `otool -L` shows `@loader_path` refs
 - **freebsd-x64** — Host / method: FreeBSD 15.1 x86_64 (192.0.2.105), clang, `-ldl`; Result: PASS: `9.0.2`, h264=yes, libx264=yes

@@ -51,7 +51,7 @@ fakes the *observation* flag `GPU_Active`; the codec that is really open stays
 the software one, so everything the fallback does - close, roll back, reopen -
 is real work on real objects.
 
-## 3. What is measured on Win11-TestHost (no usable GPU for encoding)
+## 3. What is measured on Win11-测试环境 (no usable GPU for encoding)
 
 `app_gpu_probe`, `failures=0`, cases=31 in the full suite:
 
