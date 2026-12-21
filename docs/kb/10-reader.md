@@ -72,16 +72,14 @@ LockVideoPool/UnLockVideoPool/DecodedRasterNum`. Nothing touches C structures.
 
 ## Deprecated 4.0 API used here and its 9.0 replacement
 
-| old | 9.0 |
-| --- | --- |
-| `av_codec_next` | `av_codec_iterate` (opaque iterator, 3.0+) |
-| `AVStream.codec` | `AVStream.codecpar` + `avcodec_alloc_context3` + `avcodec_parameters_to_context` |
-| `avcodec_close` | `avcodec_free_context` |
-| `av_free_packet` | `av_packet_unref` + `av_packet_free` |
-| `avpicture_get_size/fill` | `av_image_get_buffer_size` / `av_image_alloc` (or `av_image_fill_arrays`) |
-| `av_get_default_channel_layout` | `av_channel_layout_default` |
-| `swr_alloc_set_opts` | `swr_alloc_set_opts2` |
-| `AVCodecContext.channels/channel_layout` | `ch_layout` (embedded `AVChannelLayout`) |
+- **`av_codec_next`** — `av_codec_iterate` (opaque iterator, 3.0+)
+- **`AVStream.codec`** — `AVStream.codecpar` + `avcodec_alloc_context3` + `avcodec_parameters_to_context`
+- **`avcodec_close`** — `avcodec_free_context`
+- **`av_free_packet`** — `av_packet_unref` + `av_packet_free`
+- **`avpicture_get_size/fill`** — `av_image_get_buffer_size` / `av_image_alloc` (or `av_image_fill_arrays`)
+- **`av_get_default_channel_layout`** — `av_channel_layout_default`
+- **`swr_alloc_set_opts`** — `swr_alloc_set_opts2`
+- **`AVCodecContext.channels/channel_layout`** — `ch_layout` (embedded `AVChannelLayout`)
 
 ## Defects found while reading (must be fixed, not carried over)
 
