@@ -13,16 +13,14 @@ canvas, so there is no second widget and no GDI overlay anywhere.
 
 ## Measured on this host (1280x800 window, 100 % present scale)
 
-| metric | value |
-|---|---|
-| decoded | 24.6 - 25.2 fps |
-| presented | 12.0 - 12.5 fps |
-| copy to present raster | 0.5 - 1.8 ms |
-| gl flush (texel traffic) | 76 - 81 ms |
-| gl swap | 0 - 1.8 ms |
-| draw (command build) | 0.0 - 1.2 ms |
-| tile uploads | 2.0 tiles/frame, convert 0.6-2.6 ms, texture 7.2-9.9 ms, ~72-80 MB/s |
-| reconnects | 0 / 371 frames, exit code 0 |
+- **decoded** — 24.6 - 25.2 fps
+- **presented** — 12.0 - 12.5 fps
+- **copy to present raster** — 0.5 - 1.8 ms
+- **gl flush (texel traffic)** — 76 - 81 ms
+- **gl swap** — 0 - 1.8 ms
+- **draw (command build)** — 0.0 - 1.2 ms
+- **tile uploads** — 2.0 tiles/frame, convert 0.6-2.6 ms, texture 7.2-9.9 ms, ~72-80 MB/s
+- **reconnects** — 0 / 371 frames, exit code 0
 
 GDI baseline on the same machine and the same stream: presented 23.8 - 25.6 fps,
 copy 0 - 2.2 ms, blit 0.6 - 3.9 ms.
