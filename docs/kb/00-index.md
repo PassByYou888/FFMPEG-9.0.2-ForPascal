@@ -4,25 +4,24 @@ Working notes for the FFmpeg 9.0.2 port. Every entry records what was
 **verified by a build or a run**, and separates verified facts from open
 questions.
 
-| File | Content |
-| --- | --- |
-| `00-toolchain.md` | Compiler/IDE layout, the network share unit-path defect, the mirror workaround, build recipe |
-| `10-reader.md` | Z.FFMPEG.Reader.pas: purpose, dependencies, deprecated API, defects found, port plan |
-| `11-reader-result.md` | Reader port result: new surface, 13 fixed defects, what tests proved, test coverage |
-| `20-writer.md` | Z.FFMPEG.Writer.pas: defects, base-layer changes, test coverage |
-| `30-extract.md` | Z.FFMPEG.ExtractTool.pas: polling read loop, drain state, defects |
-| `40-player1.md` | Z.FFMPEG.Player1.pas: clock model, the 8x swr overflow, defects |
-| `50-player2.md` | Z.FFMPEG.Player2.pas: multi-stream pool, old sync defects, new clock design, the "first play silent" fix || `60-datamarshal.md` | Z.FFMPEG.DataMarshal.pas: ZDB2 storage layer, 14 logic defects, auto index, test plan |
-| `55-player3.md` | Z.FFMPEG.Player3.pas: MiniAudio output, lazy device + backend choice, clock defects found, 7-test verification table |
-| `56-player3-live.md` | Player3 on live sources: interruptible read, read timeout, reopen + attach, media clock that ignores silence, confirmed timeline breaks, A/V numbers for steady state and for a killed source |
-| `70-baseline-20261129.md` | MD5 evidence for units documented as ported but missing on disk |
-| `71-posix-android-delphi-20261129.md` | POSIX loader branch, Android compile status, BASS-Delphi blocker |
-| `72-player1-symmetry-20261129.md` | Player1 timeline symmetry fix (raw streams), before/after numbers |
-| `73-linux-runtime-20261129.md` | Linux run: hand-built FPC toolchain, local 9.0.2 build, two POSIX-only crash fixes, 17/17 green |
-| `../STATUS.md` | Current state of the binding unit and its self test |
-| `../PLATFORMS.md` | What is verified per platform, library names, what a port still needs |
-| `../../prebuilt/README.md` | Prebuilt shared library directories, origins, build flags, verification matrix |
-| `../../README.md` | Layout, build recipes (FPC and Delphi), test table, changed behaviour |
+- **`00-toolchain.md`** — Compiler/IDE layout, the network share unit-path defect, the mirror workaround, build recipe
+- **`10-reader.md`** — Z.FFMPEG.Reader.pas: purpose, dependencies, deprecated API, defects found, port plan
+- **`11-reader-result.md`** — Reader port result: new surface, 13 fixed defects, what tests proved, test coverage
+- **`20-writer.md`** — Z.FFMPEG.Writer.pas: defects, base-layer changes, test coverage
+- **`30-extract.md`** — Z.FFMPEG.ExtractTool.pas: polling read loop, drain state, defects
+- **`40-player1.md`** — Z.FFMPEG.Player1.pas: clock model, the 8x swr overflow, defects
+- **`50-player2.md`** — Z.FFMPEG.Player2.pas: multi-stream pool, old sync defects, new clock design, the "first play silent" fix
+- **`60-datamarshal.md`** — Z.FFMPEG.DataMarshal.pas: ZDB2 storage layer, 14 logic defects, auto index, test plan
+- **`55-player3.md`** — Z.FFMPEG.Player3.pas: MiniAudio output, lazy device + backend choice, clock defects found, 7-test verification table
+- **`56-player3-live.md`** — Player3 on live sources: interruptible read, read timeout, reopen + attach, media clock that ignores silence, confirmed timeline breaks, A/V numbers for steady state and for a killed source
+- **`70-baseline-20261129.md`** — MD5 evidence for units documented as ported but missing on disk
+- **`71-posix-android-delphi-20261129.md`** — POSIX loader branch, Android compile status, BASS-Delphi blocker
+- **`72-player1-symmetry-20261129.md`** — Player1 timeline symmetry fix (raw streams), before/after numbers
+- **`73-linux-runtime-20261129.md`** — Linux run: hand-built FPC toolchain, local 9.0.2 build, two POSIX-only crash fixes, 17/17 green
+- **`../STATUS.md`** — Current state of the binding unit and its self test
+- **`../PLATFORMS.md`** — What is verified per platform, library names, what a port still needs
+- **`../../prebuilt/README.md`** — Prebuilt shared library directories, origins, build flags, verification matrix
+- **`../../README.md`** — Layout, build recipes (FPC and Delphi), test table, changed behaviour
 
 API facts that cost real time and must not be re-learned the hard way:
 
