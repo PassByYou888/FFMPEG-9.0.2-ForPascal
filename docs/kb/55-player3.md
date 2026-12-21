@@ -74,15 +74,13 @@ else
     if Update(raster) then present
 ```
 
-| Test | File | Result |
-| --- | --- | --- |
-| T1 | 1080x1920 / 30 fps / 44.1k stereo, 16 s | 471 frames, master 15.690 vs wall 15.682, max A/V 0.0302 s, avBad 0, silent 0, underruns 0, dropped 0/0 |
-| T2 | same file, second play in the same process | 181 frames, master 6.010 vs 6.001, clock restarted, max A/V 0.0368 s, avBad 0 |
-| T3 | 1280x720 / 23.976 fps / 48k 5.1, **60 s** | 1440 frames, master 60.020 vs wall 60.000, max A/V 0.0250 s, avBad 0, dropped 0/0 - no drift over a minute |
-| T4 | 640x480, no audio track | 192 frames, master 8.000 vs 8.002, max A/V 0.0109 s |
-| T5 | forced `ma_backend_null` | `Sound_Ready=False`, backend `Null`, 180 frames, max A/V 0.0267 s, picture stays on the wall clock |
-| T6 | audio conversion | 40 fragments, every size a multiple of 8 bytes (2 ch x FLT), peak 0.7027 |
-| T7 | realtime mode, 6 s | 280 frames, media 15.316 s in 6.006 s wall (decode-paced by design), no A/V claim |
+- **T1** — File: 1080x1920 / 30 fps / 44.1k stereo, 16 s; Result: 471 frames, master 15.690 vs wall 15.682, max A/V 0.0302 s, avBad 0, silent 0, underruns 0, dropped 0/0
+- **T2** — File: same file, second play in the same process; Result: 181 frames, master 6.010 vs 6.001, clock restarted, max A/V 0.0368 s, avBad 0
+- **T3** — File: 1280x720 / 23.976 fps / 48k 5.1, **60 s**; Result: 1440 frames, master 60.020 vs wall 60.000, max A/V 0.0250 s, avBad 0, dropped 0/0 - no drift over a minute
+- **T4** — File: 640x480, no audio track; Result: 192 frames, master 8.000 vs 8.002, max A/V 0.0109 s
+- **T5** — File: forced `ma_backend_null`; Result: `Sound_Ready=False`, backend `Null`, 180 frames, max A/V 0.0267 s, picture stays on the wall clock
+- **T6** — File: audio conversion; Result: 40 fragments, every size a multiple of 8 bytes (2 ch x FLT), peak 0.7027
+- **T7** — File: realtime mode, 6 s; Result: 280 frames, media 15.316 s in 6.006 s wall (decode-paced by design), no A/V claim
 
 Total: 0 failures. Notes on the numbers:
 
