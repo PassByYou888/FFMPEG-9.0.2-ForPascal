@@ -805,12 +805,12 @@ it (see 5.1).
 ## 9. Method and limits
 
 * C layouts were produced with `clang -Xclang -fdump-record-layouts` from
-  `X:\ffmpeg\downloads\headers` (FFmpeg 9.0.2 public headers; 143 of 145 files
+  `<core-lib>\ffmpeg\downloads\headers` (FFmpeg 9.0.2 public headers; 143 of 145 files
   byte-identical to the n9.0.2 source tree, the two generated files being
   `libavutil/avconfig.h` and `libavutil/ffversion.h`).
 * Pascal layouts were produced by compiling the real binding with FPC 3.2.2 and
   Delphi 13; every field was addressed with `@V.field`.
-* The temporary probe and dump files lived in `D:\Temp\alignreport` and were
+* The temporary probe and dump files lived in `<temp>\alignreport` and were
   removed after the report was written, per workspace rule.
 * Runtime caveat: this proves layout/symbol compatibility only. Five targets
   (`winarm64`, `linux-arm64`, `linux-loongarch64`, `macos-arm64`, `android-arm64`)

@@ -1,4 +1,4 @@
-# API index for X:\Render
+# API index for `<core-lib>`\Render
 
 ### Z.Agg.AlphaMaskUnpacked8.pas
 - unit: Z.Agg.AlphaMaskUnpacked8
@@ -820,7 +820,7 @@
 - routines: LoadSource, ValidateParameters, BuildScanParams, EncodeOneScan, Execute
 ### Z.JLS.Global.pas
 - unit: Z.JLS.Global
-- uses: // SysUtils is required for the Exception class: FPC declares Exception there, // not in the System unit (Delphi declares it in System). Without it the unit, // fails to compile from scratch with "Identifier not found Exception"., //, // Only light weight units are referenced on purpose.  A JPeg-LS codec has no, // business pulling in the geometry / parser / data engine layers: it keeps the, // codec independent and, on FPC 3.2.2, it also avoids triggering the compiler, // defect that appears when Z.Geometry2D is rebuilt as a dependency (see, // X:\Render\JLS\tests\BUILD_NOTES.txt)., SysUtils, Z.Core, Z.PascalStrings, Z.UPascalStrings
+- uses: // SysUtils is required for the Exception class: FPC declares Exception there, // not in the System unit (Delphi declares it in System). Without it the unit, // fails to compile from scratch with "Identifier not found Exception"., //, // Only light weight units are referenced on purpose.  A JPeg-LS codec has no, // business pulling in the geometry / parser / data engine layers: it keeps the, // codec independent and, on FPC 3.2.2, it also avoids triggering the compiler, // defect that appears when Z.Geometry2D is rebuilt as a dependency (see, // `<core-lib>`\Render\JLS\tests\BUILD_NOTES.txt)., SysUtils, Z.Core, Z.PascalStrings, Z.UPascalStrings
 - types: Pixel, Int, int64_t, uint32_t, TByteArray, TWordArray, IntArrayAccess, ByteArrayAccess, size_t, uint, short, long, ulong, TBytes, TJlsCustomParameters, TJlsParameters, EJlsError
 - routines: JlsError, error, safealloc, safecalloc, IsTrue, Bool_c, ENDIAN8, ENDIAN16, predict, shr_c, JlsClamp, JlsMin, JlsMax, JlsLog2Ceil, JlsComputeRange, JlsComputeMaximumNearLossless, JlsInitializationValueForA, JlsComputeLimit, JlsComputeDefaultParameters, JlsQuantizeGradient, JlsComputePredictedValue, JlsComputeContextId, JlsMapErrorValue, JlsUnmapErrorValue, JlsBitWiseSign, JlsSign, JlsApplySign, JlsApplySignForIndex
 ### Z.JLS.Jpegmark.pas

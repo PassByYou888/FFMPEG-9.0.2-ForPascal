@@ -1,6 +1,6 @@
 # Z.FFMPEG.Reader.pas - analysis and port plan
 
-Source read in full: `X:\ffmpeg\Z.FFMPEG.Reader.pas`, 1,423 lines.
+Source read in full: `<core-lib>\ffmpeg\Z.FFMPEG.Reader.pas`, 1,423 lines.
 
 ## What the unit does
 

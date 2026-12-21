@@ -1,13 +1,13 @@
 # 83 - RTSP pull with a ZEngine OpenGL presenter (Lazarus / FPC)
 
-Demo: `Q:\FFMPEG_Demo\_907_LivePullGL\`  Binary: `Q:\FFMPEG_Demo\Binary\_907_LivePullGL.exe`
+Demo: `<demos>\FFMPEG_Demo\_907_LivePullGL\`  Binary: `<demos>\FFMPEG_Demo\Binary\_907_LivePullGL.exe`
 Sibling GDI baseline: `_906_LivePullLab` (see 82), push side: `_905_LivePushLab` (see 81).
 
 ## What this demo answers
 
 The pull path can present either through GDI (`_906`, `TBitmap.Canvas.StretchDraw`) or
 through the ZEngine OpenGL control `TDrawEngine_OpenGL` in
-`X:\Render\LCL_Opengl\Z.DrawEngine.LCL.OpenGL.pas`.  `_907` is the second variant, and it
+`<core-lib>\Render\LCL_Opengl\Z.DrawEngine.LCL.OpenGL.pas`.  `_907` is the second variant, and it
 draws the whole status panel with `Engine.DrawText` / `Engine.FillBox` inside the GL
 canvas, so there is no second widget and no GDI overlay anywhere.
 
@@ -27,7 +27,7 @@ copy 0 - 2.2 ms, blit 0.6 - 3.9 ms.
 
 **So OpenGL is slower here, and the reason is the host, not the demo.**  `glGetString`
 reports `GL_RENDERER = GDI Generic`, `GL_VENDOR = Microsoft Corporation`,
-`GL_MAX_TEXTURE_SIZE = 1024`.  The display adapter is Microsoft Hyper-V video with no
+`GL_MAX_TEXTURE_SIZE = 1024`.  The display adapter is a virtual display adapter with no
 vendor ICD, so every textured quad is filled by Microsoft's software rasterizer.
 
 Scale sweep on one build isolates the fill cost: 100 % -> flush 91.4 ms / 10.1 fps;
@@ -69,7 +69,7 @@ scissor.  Any string whose length comes from the network must be measured first.
 Impact: the change touches only the LCL GL presenter picture path.  The library's own
 `tests\` directory described in its README is not present in this checkout, so the
 80-test suite could not be run; verification is `_907` plus a minimal smoke program
-(`D:\Temp\glsmoke`, text + fill + `CaptureToRaster`).  Cross-demo regression is **not**
+(`<temp>\glsmoke`, text + fill + `CaptureToRaster`).  Cross-demo regression is **not**
 covered - stated as a gap, not hidden.
 
 ## Traps that cost real time (worth remembering)
@@ -92,7 +92,7 @@ covered - stated as a gap, not hidden.
 
 - `_907` options: `-auto:<sec>`, `-url:<addr>`, `-udp`, `-scale:<10..100>`, `-noinfo`.
 - Files written next to the exe: `_907_LivePullGL_run.log`, `_907_LivePullGL_frame.png`.
-- Running the exe straight from `Q:` / `S:` hangs `Start-Process`; copy exe + the seven
+- Running the exe straight from `<demos>` / `<demos>` hangs `Start-Process`; copy exe + the seven
   FFmpeg DLLs to a local directory first.
 ## Startup behaviour and the colour markup (round 2, same day)
 
@@ -121,7 +121,7 @@ expression, and `TDrawTextExpressionRunTime` exposes the style fields as variabl
 - `||`, `|default|`, `|nil|`, `|null|`, `|origin|` restore the style passed by the caller.
 - anything that does not parse is emitted literally, so a typo becomes visible text.
 - reference implementations: `Parse_Segmention_TextSet` and `Reg_RT_OpM` in
-  `X:\Render\Z.DrawEngine.pas`.
+  `<core-lib>\Render\Z.DrawEngine.pas`.
 
 `_907` wraps values with `Mark_Color`, producing `|color(0.930,0.660,0.260,1.000)|NO SIGNAL||`.
 

@@ -20,7 +20,7 @@ The DLL names delivered by the package confirm the versions:
 
 ## Binding unit (Z.FFMPEG.pas)
 
-Files in `X:\ffmpeg_new`:
+Files in `<core-lib>\ffmpeg_new`:
 
 - **`Z.FFMPEG.pas`** — unit, scalar types, pointer aliases, opaque types, loader API, inline helpers
 - **`Z.FFMPEG.Const.inc`** — 582 numeric constants generated from the headers
@@ -151,7 +151,7 @@ Delphi. What remains is outside this machine's toolchain:
 
 ## Closing pass (2026-11-27)
 * Delphi 13 Win64 is now verified, not only assumed. `dcc64` (RAD Studio 37.0,
-  `C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc64.exe`) compiles
+  `<ProgramFiles>\Embarcadero\Studio\37.0\bin\dcc64.exe`) compiles
   `ffmpeg_test/delphi_check/delphi_check.dproj`'s sources with relative unit
   paths and the resulting executable passes 10 checks: library load,
   avutil/avcodec/avformat majors (61/63/63), h264 decoder lookup,
@@ -231,5 +231,5 @@ aliased away:
 
 ## Prebuilt shared libraries (2026-12-18)
 
-* X:\ffmpeg\prebuilt\ now holds FFmpeg 9.0.2 shared libraries for ten targets: win64 (official gyan.dev full build), win32, winarm64, linux64, linux-arm64, linux-loongarch64, freebsd-x64, macos-x64, macos-arm64, android-arm64 (all others cross-built, static libx264, GPL).
+* `<core-lib>`\ffmpeg\prebuilt\ now holds FFmpeg 9.0.2 shared libraries for ten targets: win64 (official gyan.dev full build), win32, winarm64, linux64, linux-arm64, linux-loongarch64, freebsd-x64, macos-x64, macos-arm64, android-arm64 (all others cross-built, static libx264, GPL).
 * 228/228 bind symbols exported for every target. Runtime loader smoke PASS on win64, win32 WOW64, Debian 13.5 x64, FreeBSD 15.1 x64, macOS 10.13.6 x64; the five ARM64/LoongArch64 targets are structure-verified only. See kb/84-prebuilt-shared-libraries-20261218.md and prebuilt/README.md.

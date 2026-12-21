@@ -1,4 +1,4 @@
-# API index for X:\ObjectData
+# API index for `<core-lib>`\ObjectData
 
 ### Z.MediaCenter.pas
 - unit: Z.MediaCenter

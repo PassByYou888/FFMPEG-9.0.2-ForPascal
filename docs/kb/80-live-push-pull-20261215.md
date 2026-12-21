@@ -2,18 +2,18 @@
 
 Working note for the publishing side of the port. Everything below was verified
 by a build or a run on this machine (Win64, FFmpeg 9.0.2 shared,
-`X:\zAI\Binary`), not by reading the intent of the code.
+`<core-lib>\zAI\Binary`), not by reading the intent of the code.
 
 Units covered:
 
-- **`X:\ffmpeg\Z.FFMPEG.Pusher.pas`** — RTMP / RTSP / file publisher. Generates no pixels of its own: it takes a `TMRaster` plus optional PCM and muxes them.
-- **`X:\ffmpeg\Z.FFMPEG.Reader.pas`** — Receiver / decoder, unchanged in shape but two behaviour fixes below.
+- **`<core-lib>\ffmpeg\Z.FFMPEG.Pusher.pas`** — RTMP / RTSP / file publisher. Generates no pixels of its own: it takes a `TMRaster` plus optional PCM and muxes them.
+- **`<core-lib>\ffmpeg\Z.FFMPEG.Reader.pas`** — Receiver / decoder, unchanged in shape but two behaviour fixes below.
 
 Demos:
 
-- **`_179_ffmpeg_pusher_LivePush`** — Where: `S:\ZAI_Demo\_179_...` (FMX, Delphi 13); Build: `dcc64`, target `..\Binary`
-- **`_905_LivePushLab`** — Where: `Q:\FFMPEG_Demo\_905_...` (LCL, FPC); Build: `lazbuild`, target `..\Binary`
-- **`_906_LivePullLab`** — Where: `Q:\FFMPEG_Demo\_906_...` (LCL, FPC); Build: `lazbuild`, target `..\Binary`
+- **`_179_ffmpeg_pusher_LivePush`** — Where: `<demos>\ZAI_Demo\_179_...` (FMX, Delphi 13); Build: `dcc64`, target `..\Binary`
+- **`_905_LivePushLab`** — Where: `<demos>\FFMPEG_Demo\_905_...` (LCL, FPC); Build: `lazbuild`, target `..\Binary`
+- **`_906_LivePullLab`** — Where: `<demos>\FFMPEG_Demo\_906_...` (LCL, FPC); Build: `lazbuild`, target `..\Binary`
 
 Both compilers build the publisher: `_179` links `dcc64` in 13.4 s
 (445 283 lines); `_905` links `lazbuild` for x86_64-win64. That is the
@@ -24,7 +24,7 @@ push demos exist side by side.
 
 ## 1. Pixel order of a `TMRaster` (settled, do not re-litigate)
 
-`X:\Render\Z.MemoryRaster.pas:54`
+`<core-lib>\Render\Z.MemoryRaster.pas:54`
 
 ```pascal
 TBGRAColorEntry = packed record case Byte of
@@ -157,7 +157,7 @@ pattern, 906 receives it, and each window reports only what that side measured.
   the frame interval plus the decode — calling that decode time would be a
   number that looks like a measurement and is not one.
 
-Measured numbers with mediamtx (`X:\zAI\Binary\mediamtx.exe`, config declaring
+Measured numbers with mediamtx (`<core-lib>\zAI\Binary\mediamtx.exe`, config declaring
 `live/stream1`, RTSP 8554 / RTMP 1935):
 
 - **`_905 -auto:16` RTMP** — 390/399 frames, drop 9, audio 688, key 8, 266 kB/s, connect 1, write err 0, `12.0 s`-class duration fixed
@@ -184,8 +184,8 @@ demo-side limit, not a library one, and is left visible rather than hidden.
   `Z.Status`.
 * `AddDoStatusHookM(nil, Method)` works: the token is only a key, and `nil` is
   the right token from a `TForm`, which is not a `TCore_Object`.
-* FPC cannot use a network path (`\\hpc888\...`) for unit search; the local
-  `C:\zlib\root` junction plus a `-Fu` block in `fpc.cfg` is what makes the
+* FPC cannot use a network path (`\\fileserver\...`) for unit search; the local
+  `<zlib>\root` junction plus a `-Fu` block in `fpc.cfg` is what makes the
   shared library usable from Lazarus.
 * `-O2` on a bare `fpc.exe` command line hits internal error 200510011 in
   `Z.Core.BigList.inc`; the same code builds at `-O2` through `lazbuild`. Build

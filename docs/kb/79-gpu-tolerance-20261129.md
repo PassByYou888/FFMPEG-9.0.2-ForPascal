@@ -51,7 +51,7 @@ fakes the *observation* flag `GPU_Active`; the codec that is really open stays
 the software one, so everything the fallback does - close, roll back, reopen -
 is real work on real objects.
 
-## 3. What is measured on WIN11B4 (no usable GPU for encoding)
+## 3. What is measured on Win11-TestHost (no usable GPU for encoding)
 
 `app_gpu_probe`, `failures=0`, cases=31 in the full suite:
 
@@ -69,7 +69,7 @@ is real work on real objects.
 
 ## 4. What is measured as real hardware
 
-This VM has exactly one usable backend: `dxva2`. FFmpeg's own `-init_hw_device`
+This environment has exactly one usable backend: `dxva2`. FFmpeg's own `-init_hw_device`
 says so, and the reader still ends in software because it wants its own
 `AVHWFramesContext` and `av_hwframe_ctx_init` refuses the surfaces.
 
@@ -98,7 +98,7 @@ only up to its fallbacks (no hardware encoder exists here).
 - **FPC Win32** — not run: this host has no i686 FPC units
 - **FPC Linux64** — not run: the Linux host has no copy of this source tree and no FFmpeg 9.0.2 build
 
-`delphi_units.dpr` needs `X:\Render\SoundInterfaceInBass` in its unit path, because
+`delphi_units.dpr` needs `<core-lib>\Render\SoundInterfaceInBass` in its unit path, because
 `Player1` uses `Z.Sound.Bass.API`. Without it dcc reports
 `F2613 Unit 'Z.Sound.Bass.API' not found` - a search path problem, not a
 platform problem.
@@ -146,7 +146,7 @@ FFMPEG_GPU_Set_Default(True);
   failure is proven only through the injected fault. A machine with a working
   NVENC/AMF/QSV still has to confirm it end to end.
 * The reader's own frame pool (`Prepare_HW_Frames` in the reader path) refuses to
-  initialize on this VM; the decode still ends in software there, which is
+  initialize on this environment; the decode still ends in software there, which is
   correct but hides the success case. The extract/player path shows that the
   same device does decode.
 * MJPEG encoding remains software by design and says so.

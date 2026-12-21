@@ -1,4 +1,4 @@
-# API index for X:\ffmpeg
+# API index for `<core-lib>`\ffmpeg
 
 ### Z.FFMPEG.DataMarshal.pas
 - unit: Z.FFMPEG.DataMarshal

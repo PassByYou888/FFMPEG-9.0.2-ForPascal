@@ -4,7 +4,7 @@
 > offsets for W32 / W64 / LP64) are in `kb/86-abi-struct-layout-details-20261218.md`.
 
 Question: do the record layouts in `Z.FFMPEG.Structs.inc` match the C ABI of
-every target shipped in `X:\ffmpeg\prebuilt\`, including platform-dependent
+every target shipped in `<core-lib>\ffmpeg\prebuilt\`, including platform-dependent
 field sizes and alignment? Answer: **yes, 32 records / 491 fields per target,
 0 offset or sizeof mismatches on all ten targets**, with one platform-dependent
 field (`AVIOContext.checksum`) explicitly modeled by the binding.
@@ -19,7 +19,7 @@ layout by design and were excluded. Other records in the library units
 (`TFFMPEG_*`, `TBASS_*`, `TRaster_Frag`, ...) are internal Pascal structures,
 not FFmpeg ABI.
 
-C side: the FFmpeg **9.0.2 public headers** (`X:\ffmpeg\downloads\headers`,
+C side: the FFmpeg **9.0.2 public headers** (`<core-lib>\ffmpeg\downloads\headers`,
 143 of 145 files byte-identical to `downloads\src\FFmpeg-n9.0.2`; the two
 generated files absent from the source tree are `libavutil/avconfig.h` and
 `libavutil/ffversion.h`). Layouts were dumped by clang's
@@ -91,8 +91,8 @@ C rules), a probe printed `SizeOf` and the address offset of every one of the
 
 ## Reproduce
 
-The audit scripts lived in `D:\Temp\structcheck` during the check and were
-removed with `D:\Temp` afterwards (workspace rule). The method is: parse the
+The audit scripts lived in `<temp>\structcheck` during the check and were
+removed with `<temp>` afterwards (workspace rule). The method is: parse the
 record bodies from `Z.FFMPEG.Structs.inc`/`TAVRational`, dump C layouts with
 `clang -Xclang -fdump-record-layouts` against `downloads\headers` per target
 triple, and compare offsets/sizes in the order above.

@@ -1,7 +1,7 @@
 # 82 - Live pull presentation: the window, not the decoder, was the 15 fps ceiling
 
 Date: 2026-12-15
-Scope: `Q:\FFMPEG_Demo\_906_LivePullLab` (Lazarus / FPC, Win64)
+Scope: `<demos>\FFMPEG_Demo\_906_LivePullLab` (Lazarus / FPC, Win64)
 Question answered: "is the pull demo playing through OpenGL, and if so why is it
 so choppy when a GPU blit should be free?"
 

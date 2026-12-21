@@ -71,8 +71,8 @@ cycles; push mode (49+1 rasters, pool cleanup); ExtractVideoAsH264 (50 frames,
 file decodes with ffmpeg.exe, exit 0).
 
 ## Paths
-* unit: `X:\ffmpeg_new\Z.FFMPEG.Reader.pas`
-* test: `X:\ffmpeg_new\ffmpeg_test\reader_test\reader_test.lpr` + `.lpi`
+* unit: `<core-lib>\ffmpeg_new\Z.FFMPEG.Reader.pas`
+* test: `<core-lib>\ffmpeg_new\ffmpeg_test\reader_test\reader_test.lpr` + `.lpi`
 * log: `ffmpeg_test\reader_test\reports\reader_test.log`
 * sample: `ffmpeg_test\media\sample.mp4`, `sample.h264` (34,545 B)
 * extracted: `ffmpeg_test\reader_test\reports\reader_extract.h264`

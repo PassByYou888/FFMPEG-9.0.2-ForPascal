@@ -1,6 +1,6 @@
 # 84 - FFmpeg 9.0.2 prebuilt shared libraries for ten targets (2026-12-18)
 
-Deliverable: `X:\ffmpeg\prebuilt\` (see its `README.md` and `SHA256SUMS.txt`).
+Deliverable: `<core-lib>\ffmpeg\prebuilt\` (see its `README.md` and `SHA256SUMS.txt`).
 Scope: shared libraries matching the 9.0.2 ABI majors (avutil 61 / avcodec 63 /
 avformat 63 / avfilter 12 / avdevice 63 / swscale 10 / swresample 7) for every
 platform class this workspace targets. Official 9.0.2 shared builds were used
@@ -14,7 +14,7 @@ where they exist; the rest were cross-compiled from the n9.0.2 source tarball.
 - **Linux distributions** — system packages are older/different ABI majors; not used
 
 So only `win64/` is the official package, copied untouched from its `bin/`
-directory. Everything else is built from `X:\ffmpeg\downloads\src\FFmpeg-n9.0.2`
+directory. Everything else is built from `<core-lib>\ffmpeg\downloads\src\FFmpeg-n9.0.2`
 tree SHA256 `6e374ed621e48faa40639307dff48ba6fe574a509977956d2cce9669b7cc27e9`.
 
 ## 2. What is shipped
@@ -22,11 +22,11 @@ tree SHA256 `6e374ed621e48faa40639307dff48ba6fe574a509977956d2cce9669b7cc27e9`.
 - **`win64`** — Files: 7 `*-<major>.dll`; Origin: official gyan.dev, unmodified; Runtime verification: **PASS** native Windows x64
 - **`win32`** — Files: 7 `*-<major>.dll`; Origin: zig cc i686-windows-gnu; Runtime verification: **PASS** on Windows x64 via WOW64
 - **`winarm64`** — Files: 7 `*-<major>.dll`; Origin: zig cc aarch64-windows-gnu; Runtime verification: structure + exports only
-- **`linux64`** — Files: 7 `lib*.so.<major>`; Origin: zig cc x86_64-linux-gnu; Runtime verification: **PASS** on Debian 13.5 x86_64 (192.168.2.90)
+- **`linux64`** — Files: 7 `lib*.so.<major>`; Origin: zig cc x86_64-linux-gnu; Runtime verification: **PASS** on Debian 13.5 x86_64 (192.0.2.90)
 - **`linux-arm64`** — Files: 7 `lib*.so.<major>`; Origin: zig cc aarch64-linux-gnu; Runtime verification: structure + exports only
 - **`linux-loongarch64`** — Files: 7 `lib*.so.<major>`; Origin: zig cc loongarch64-linux-gnu; Runtime verification: structure + exports only
-- **`freebsd-x64`** — Files: 7 `lib*.so.<major>`; Origin: zig cc x86_64-freebsd; Runtime verification: **PASS** on FreeBSD 15.1 x86_64 (192.168.2.105)
-- **`macos-x64`** — Files: 7 `lib*.<major>.dylib`; Origin: zig cc x86_64-macos.10.13; Runtime verification: **PASS** on macOS 10.13.6 Mac mini (192.168.2.146)
+- **`freebsd-x64`** — Files: 7 `lib*.so.<major>`; Origin: zig cc x86_64-freebsd; Runtime verification: **PASS** on FreeBSD 15.1 x86_64 (192.0.2.105)
+- **`macos-x64`** — Files: 7 `lib*.<major>.dylib`; Origin: zig cc x86_64-macos.10.13; Runtime verification: **PASS** on macOS 10.13.6 Mac mini (192.0.2.146)
 - **`macos-arm64`** — Files: 7 `lib*.<major>.dylib`; Origin: zig cc aarch64-macos.11.0; Runtime verification: structure + exports only
 - **`android-arm64`** — Files: 7 unversioned `lib*.so`; Origin: Android NDK r27c clang, API 21; Runtime verification: structure + exports only
 
@@ -43,14 +43,14 @@ macOS dylibs are tiny already and carry no debug sections.
 
 ## 3. Build recipe shared by the cross targets
 
-All builds ran on Windows (AIBASE2) under Git bash; the shell scripts and
-build trees lived in `D:\Temp\ff` and were removed after the task.
+All builds ran on Windows (TestHost-2) under Git bash; the shell scripts and
+build trees lived in `<temp>\ff` and were removed after the task.
 
 1. **Source**: copy the n9.0.2 tree to a short ASCII path (`/d/Temp/ff/src`).
 2. **Toolchain wrappers**: `gen_tc.sh` generated `<prefix>{gcc,g++,ar,ranlib,nm,strip,strings,dlltool}`
-   wrappers in `D:\Temp\ff\tc\<target>\` calling
-   `C:\zig-x86_64-windows-0.17.0\zig.exe cc -target <triple>`.
-   `C:\Program Files\LLVM\bin\llvm-nm.exe` replaces `zig nm`, which does not
+   wrappers in `<temp>\ff\tc\<target>\` calling
+   `<workspace>\zig.exe cc -target <triple>`.
+   `<ProgramFiles>\LLVM\bin\llvm-nm.exe` replaces `zig nm`, which does not
    exist in zig 0.17.0.
 3. **pkg-config shim**: FFmpeg only needs libx264; the shim answers
    `--exists/--cflags/--libs libx264` from `X264_PREFIX` with
@@ -88,7 +88,7 @@ written next to the source.
    `libavutil/file.c`. The build script rewrites `#define HAVE_SYSCTL 0` in
    `config.h` for `--target-os=linux` only. FreeBSD legitimately keeps 1.
    Android, macOS and Windows do not use this path.
-3. **zig on Windows resolves `-lfoo` for LLD into `-l:C:\...`**, where the drive
+3. **zig on Windows resolves `-lfoo` for LLD into `-l:<system-root>`**, where the drive
    colon is invalid. The ELF wrappers expand `-L`/`-l` pairs to explicit library
    paths and set `MSYS2_ARG_CONV_EXCL='-Wl,-rpath-link=*'` so MSYS does not
    turn colon-separated rpath-link lists into Windows paths.
@@ -110,8 +110,8 @@ written next to the source.
    the Mac mini and a real `loadtest_posix` run).
 9. **Windows make command-line limit** (see libx264 `.depend` above).
 10. **Runtime directory separation**: all outputs were built into
-    `D:\Temp\ff\build-<name>`; the final libraries were copied to
-    `X:\ffmpeg\prebuilt\<name>` only after verification.
+    `<temp>\ff\build-<name>`; the final libraries were copied to
+    `<core-lib>\ffmpeg\prebuilt\<name>` only after verification.
 
 ## 5. Verification performed
 
@@ -126,11 +126,11 @@ Runtime smoke test: `loadtest.c` (LoadLibrary on Windows) and
 libraries, print `av_version_info`, check `avcodec_version >> 16 == 63`, find
 the `h264` decoder and the `libx264` encoder. Results:
 
-- **win64** — Host / method: AIBASE2 Windows x64, `loadtest-win64.exe`; Result: PASS: `9.0.2-full_build-www.gyan.dev`, h264=yes, libx264=yes
-- **win32** — Host / method: AIBASE2 Windows x64, `loadtest-win32.exe` (WOW64); Result: PASS: `9.0.2`, h264=yes, libx264=yes
-- **linux64** — Host / method: Debian 13.5 x86_64 (192.168.2.90), cc + `-ldl`; Result: PASS: `9.0.2`, h264=yes, libx264=yes
-- **macos-x64** — Host / method: macOS 10.13.6 (192.168.2.146), clang; Result: PASS: `9.0.2`, h264=yes, libx264=yes; `otool -L` shows `@loader_path` refs
-- **freebsd-x64** — Host / method: FreeBSD 15.1 x86_64 (192.168.2.105), clang, `-ldl`; Result: PASS: `9.0.2`, h264=yes, libx264=yes
+- **win64** — Host / method: TestHost-2 Windows x64, `loadtest-win64.exe`; Result: PASS: `9.0.2-full_build-www.gyan.dev`, h264=yes, libx264=yes
+- **win32** — Host / method: TestHost-2 Windows x64, `loadtest-win32.exe` (WOW64); Result: PASS: `9.0.2`, h264=yes, libx264=yes
+- **linux64** — Host / method: Debian 13.5 x86_64 (192.0.2.90), cc + `-ldl`; Result: PASS: `9.0.2`, h264=yes, libx264=yes
+- **macos-x64** — Host / method: macOS 10.13.6 (192.0.2.146), clang; Result: PASS: `9.0.2`, h264=yes, libx264=yes; `otool -L` shows `@loader_path` refs
+- **freebsd-x64** — Host / method: FreeBSD 15.1 x86_64 (192.0.2.105), clang, `-ldl`; Result: PASS: `9.0.2`, h264=yes, libx264=yes
 
 Verified structurally only (no matching hardware or emulator was used here):
 `winarm64`, `linux-arm64`, `linux-loongarch64`, `macos-arm64`, `android-arm64`.
@@ -150,7 +150,7 @@ default baseline for that target); macOS targets are 10.13 (x64) / 11.0
 `Z.FFMPEG.Loader.inc` names match the shipped files without modification:
 Windows `<lib>-<major>.dll`, macOS `lib<lib>.<major>.dylib`, Linux/FreeBSD
 `lib<lib>.so.<major>` (with fallback to unversioned `lib<lib>.so`), Android
-`lib<lib>.so`. Point `Load_ffmpeg('X:\ffmpeg\prebuilt\<platform>')` at the
+`lib<lib>.so`. Point `Load_ffmpeg('<core-lib>\ffmpeg\prebuilt\<platform>')` at the
 directory; no PATH/DYLD_LIBRARY_PATH change is needed because macOS install
 names are `@loader_path` and ELF SONAMEs are the file names in the same
 directory.

@@ -95,7 +95,7 @@ Total: 0 failures. Notes on the numbers:
 
 ## Demo
 
-`S:\ZAI_Demo\_176_ffmpeg_miniaudio_VideoPlayer` - FMX designer form, exe in
+`<demos>\ZAI_Demo\_176_ffmpeg_miniaudio_VideoPlayer` - FMX designer form, exe in
 `..\Binary`, media `<exe name>_video.mp4` beside the exe, `_run.log` and
 `_screen.png` written on close. `-auto:<s>` plays and closes itself;
 `-ui` drives the real controls (play, stop, realtime, window resize) and writes

@@ -1,7 +1,7 @@
 # 73 — Linux runtime check of the 9.0.2 binding (2026-11-29)
 
 Goal: prove the ported binding is not Windows-only. Everything below was
-measured on a headless cloud VM, not inferred.
+measured on a headless remote Linux host, not inferred.
 
 ## Environment
 
@@ -74,15 +74,15 @@ list is checked against the same ABI generation the user ported to.
 
 ## Source transfer
 
-The VM cannot see `X:\`. Transfer used the existing bridge: Windows
-`FileBatchUpload` → `https://aka.doubaocdn.com/s/<id>` → `curl` on the VM.
+The remote host cannot see `<core-lib>`. Transfer used the existing bridge: Windows
+`FileBatchUpload` → `https://aka.doubaocdn.com/s/<id>` → `curl` on the remote host.
 Two limits were measured:
 
 * a **single file above ~8 MB is rejected** (`SDK_ERROR -39972`), while 10 MB
   succeeded once and 4 MB always did — so the reliable unit is 4 MB chunks;
 * `Compress-Archive` on an 18 MB `.RES` file barely helps (fonts do not compress).
 
-Layout on the VM mirrors the Windows relative paths, so the `.lpi` search paths
+Layout on the remote host mirrors the Windows relative paths, so the `.lpi` search paths
 stay valid without edits:
 
 ```
@@ -119,7 +119,7 @@ paths, so Windows never showed them.
 ### a) `Z.Sound.Bass.API` unloaded libbass in its finalization
 
 `finalization ... UnloadLibrary(FBassDLL)` ran as the last code of the process.
-With `FBassDLL = 0` (headless VM, `BASS_Init` fails, "BASS driver not available")
+With `FBassDLL = 0` (headless environment, `BASS_Init` fails, "BASS driver not available")
 the unload call itself crashed inside `ld-linux`. Fault address resolved into
 `/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2` (`r-xp` mapping).
 
@@ -208,6 +208,6 @@ edits: the changed branches are `{$IFDEF POSIX}`-only.
 * `real_demo_clip.mp4` (487 frames, 540x960, 8 MB) was left out of the transfer
   because of the 4 MB chunk routine; the Player2 real-clip case therefore still
   runs on Windows only.
-* Audio output: the VM has no sound device, so `BASS_Init` fails and the players
+* Audio output: this environment has no sound device, so `BASS_Init` fails and the players
   run in their documented "silent audio" mode. Audio **decoding** is still
   exercised (87 AAC frames counted on the mp4 case).

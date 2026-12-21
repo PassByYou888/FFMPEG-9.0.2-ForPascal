@@ -129,7 +129,7 @@ Process, Set_Codec_Stream, Sync x2, Update, counters), and
 Reported on `_112_ffmpeg_and_bass_VideoPlayer`: the first playback of a file
 showed the picture but stayed silent, a second play was not reliable either.
 
-Root cause, reproduced headless (D:\Temp\p112\repro): the first `Update` call
+Root cause, reproduced headless (`<temp>`\p112\repro): the first `Update` call
 routinely arrives before a single audio fragment has been decoded, because the
 demuxer hands out the leading video packets first. The old `StartPlayback`
 committed the anchor anyway, ran its skip loop over an empty queue, then hit

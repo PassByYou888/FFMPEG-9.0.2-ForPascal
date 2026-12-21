@@ -202,7 +202,7 @@ sound device prepared
 
 `Sound_Ready = False` and `Backend = 'none'`; the sync object then runs on the
 wall clock and the video path is unchanged. This is the honest behaviour for a
-headless VM, and it is what the UI reports (`backend: none / live`).
+headless environment, and it is what the UI reports (`backend: none / live`).
 
 ## Constants
 
@@ -241,7 +241,7 @@ C3_Reopen_After_Jump    = 2.00
 
 ## Demo
 
-`S:\ZAI_Demo\_177_ffmpeg_miniaudio_LiveStream` - FMX designer form, one worker
+`<demos>\ZAI_Demo\_177_ffmpeg_miniaudio_LiveStream` - FMX designer form, one worker
 `TCompute` thread, source address in `<exe>_url.txt`, `_run.log` and
 `_screen.png` beside the exe, `-ui` drives play / window resize / stop and
 writes one screenshot per step. `-auto:<seconds>` runs headless and closes.
@@ -257,7 +257,7 @@ clock drive the picture):
   step 2 `a/v 0.0 ms` after `reconnected #1`, step 3 window 1360x880 with the
   layout intact, `play done: shown=245 dropped video=10 audio=2 silent=0
   breaks=1 reconnects=1`.
-* The audio path itself is **not** verified on this host: the VM exposes zero
+* The audio path itself is **not** verified on this host: the environment exposes zero
   WASAPI endpoints and the sound is reported off. `silent frames: 0` and a
   rising audio PTS only prove that audio fragments keep arriving; they do not
   prove what a real card would sound like.

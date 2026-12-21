@@ -1,7 +1,7 @@
 # Z.FFMPEG.Writer.pas - port notes
 
-Old source: `X:\ffmpeg\Z.FFMPEG.Writer.pas`, 512 lines.
-New source: `X:\ffmpeg_new\Z.FFMPEG.Writer.pas`.
+Old source: `<core-lib>\ffmpeg\Z.FFMPEG.Writer.pas`, 512 lines.
+New source: `<core-lib>\ffmpeg_new\Z.FFMPEG.Writer.pas`.
 Test: `ffmpeg_test\writer_test` (lazbuild project, log in `reports\writer_test.log`).
 
 Status: **passing** - `writer_test failures=0`, exit code 0. Both produced streams

@@ -1,17 +1,17 @@
 # Toolchain, and two real environment defects
 
-Verified on 2026-11-27 on WIN11B4 (Windows, local shell = PowerShell 7).
+Verified on 2026-11-27 on Win11-TestHost (Windows, local shell = PowerShell 7).
 
 ## Layout
 
-- **`X:\`** — Z library moved to the network share `\\hpc888\CoreLibrary` (DriveType 4). Root holds Z.Core.pas, Z.Define.inc, Z.MD5_64.obj, ...
-- **`X:\Render`** — 220 units, includes Z.MemoryRaster.pas
-- **`X:\ObjectData`** — 33 units, includes Z.ZDB2.pas (required by Z.MemoryRaster)
-- **`X:\h264`, `X:\h265`** — native Pascal codecs used by Reader's PasH264 helpers
-- **`X:\ffmpeg`** — the old 4.0 based units being ported
-- **`X:\ffmpeg_new`** — new units
-- **`C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe`** — FPC 3.2.2
-- **`C:\lazarus\lazbuild.exe`** — Lazarus lazbuild
+- **`<core-lib>`** — Z library moved to the network share `\\fileserver\CoreLibrary` (DriveType 4). Root holds Z.Core.pas, Z.Define.inc, Z.MD5_64.obj, ...
+- **`<core-lib>\Render`** — 220 units, includes Z.MemoryRaster.pas
+- **`<core-lib>\ObjectData`** — 33 units, includes Z.ZDB2.pas (required by Z.MemoryRaster)
+- **`<core-lib>\h264`, `<core-lib>\h265`** — native Pascal codecs used by Reader's PasH264 helpers
+- **`<core-lib>\ffmpeg`** — the old 4.0 based units being ported
+- **`<core-lib>\ffmpeg_new`** — new units
+- **`<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`** — FPC 3.2.2
+- **`<Lazarus>\lazbuild.exe`** — Lazarus lazbuild
 
 ## Defect 1 - FPC cannot use the share root as a unit search path
 
@@ -25,13 +25,13 @@ p3.pas(3,6) Fatal: Can't find unit Z.FPC.GenericList used by p3
 while `-FuX:\Render` finds units normally, and
 
 ```
-cd X:\ ; fpc -Mdelphi Z.Core.pas
+cd <core-lib>\ ; fpc -Mdelphi Z.Core.pas
 15499 lines compiled        <- works, Z.FPC.GenericList found via cwd
 ```
 
 Tried and failed: `-FuX:\`, `-FuX:/`, `-FuX:\.`, `-FuX:\Render\..`,
-`-Fu..\..\..` (relative to the share root), `-Fu\\hpc888\CoreLibrary`,
-`-Fu//hpc888/CoreLibrary`. All identical failure. A directory junction to the
+`-Fu..\..\..` (relative to the share root), `-Fu\\fileserver\CoreLibrary`,
+`-Fu//fileserver/CoreLibrary`. All identical failure. A directory junction to the
 root cannot be created: `mklink /J` refuses, the volume is a network share
 ("Local NTFS volumes are required").
 
@@ -64,7 +64,7 @@ here; sources must be visible.
 ## Workaround actually in use: a refreshed source mirror
 
 `ffmpeg_test/tools/sync_zsrc.ps1` copies root level `*.pas`, `*.inc`, `*.obj`
-and `*.res` (98 files) from `X:\` into `X:\ffmpeg_new\zsrc`. Projects then use
+and `*.res` (98 files) from `<core-lib>` into `<core-lib>\ffmpeg_new\zsrc`. Projects then use
 relative paths only:
 
 ```xml
@@ -73,21 +73,21 @@ relative paths only:
 ```
 
 Verified: `base_probe` builds with lazbuild and runs, printing
-`base_probe failures=0`, exit code 0. Compiling the real units from `X:\Render`
+`base_probe failures=0`, exit code 0. Compiling the real units from `<core-lib>\Render`
 works against the mirror.
 
 Trade-offs, stated openly:
 
 * the mirror can go stale - run `sync_zsrc.ps1` before every build (it is cheap
   and always overwrites);
-* error messages point at `zsrc\...` instead of `X:\...`; the content is
+* error messages point at `zsrc\...` instead of `<core-lib>`; the content is
   byte-identical because the script copies, never edits;
 * only root level units are mirrored. Sub directories are searched directly,
   so nothing else is duplicated.
 
 ## Build recipe used for every project
 
-1. `& X:\ffmpeg_new\ffmpeg_test\tools\sync_zsrc.ps1` (refresh mirror)
+1. `& <core-lib>\ffmpeg_new\ffmpeg_test\tools\sync_zsrc.ps1` (refresh mirror)
 2. `lazbuild <project>.lpi` from the project directory
 3. run `bin\<program>.exe` and check the exit code
 

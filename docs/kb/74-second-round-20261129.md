@@ -1,20 +1,20 @@
 # 74 - Second-round deep test: four real usage patterns, Win64 + Linux64
 
 Round two of the FFmpeg field test. Round one (kb 70-73) proved the 9.0.2 binding
-works; this round rebuilds the *usage styles* found in `Z:\` and `V:\` as running
+works; this round rebuilds the *usage styles* found in `<temp>` and `<demos>` as running
 programs and starts extending the matrix past Win64.
 
 ## What the scan said (recap)
 
-- `Z:` 4838 Pascal files, 42 mention FFmpeg: `Z-AI1.41` 24, `ZR` 8, `ZRD` 10.
-- `V:` 14 hits, byte-identical to `Z:\Z-AI1.41\Demo` (V: is the demo library root,
+- `<temp>` 4838 Pascal files, 42 mention FFmpeg: `Z-AI1.41` 24, `ZR` 8, `ZRD` 10.
+- `<demos>` 14 hits, byte-identical to `<temp>\Z-AI1.41\Demo` (`<demos>` is the demo library root,
   Z: the working copy).
 - Three code lineages: `PasAI.FFMPEG.*`, `ZR.FFMPEG.*` (DLL major 57),
   `Z.FFMPEG.*` (the ported one, DLL major 61/63).
 - Eight usage styles were extracted; four of them were previously untested and
   are covered by the new harnesses below.
 
-## New harnesses (all in `X:\ffmpeg\app_test\`)
+## New harnesses (all in `<core-lib>\ffmpeg\app_test\`)
 
 - **`app_demo_loopseek`** — replicates: `_16/_17/_27/_40_41/_42_43/_44_45/_46/_85`: `ReadFrame(raster, False)` in a timer, `Seek(0)` on False; what it proves: every pass decodes the whole clip, first/last frame hashes are identical across passes, presentation time is monotonic and spans the clip, raster geometry follows the reader
 - **`app_tool_encode`** — replicates: `ZR\tools\MPEGEncodeTool`: 5-arg `Reader.Create`, `Addional_Options.ImportFromStrings`, `OpenH264Codec(named)` with CPU fallback, `EncodeRaster` loop, `Flush`; what it proves: named encoder (libx264/libx265/h264_nvenc) or CPU fallback is accepted, the written stream reopens, frame count/geometry/time survive and colour stays within tolerance 30
@@ -51,7 +51,7 @@ Linux64 (FPC 3.2.2, `ppcx64`, Ubuntu 22.04), same sources:
   cleanly: 442080 lines, 4.99 MB code — so the 32-bit binding and the harness
   are source-compatible with the 32-bit compiler.
 - It cannot run: the only 32-bit FFmpeg on this machine is major 57
-  (`Z:\ZR\Samples\binary\FFMPEG_x86\avcodec-57.dll`), while the 9.0.2 binding
+  (`<temp>\ZR\Samples\binary\FFMPEG_x86\avcodec-57.dll`), while the 9.0.2 binding
   needs avcodec 63 / avformat 63 / avutil 61. The run fails honestly with
   `loaded=False` and six failed checks, no crash.
 - To close it a 32-bit 9.0.2 build is required, i.e. an i686 cross build of the

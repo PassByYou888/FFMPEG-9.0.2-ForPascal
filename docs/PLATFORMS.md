@@ -5,7 +5,7 @@ Two verification levels are recorded here; do not mix them:
 * **binding tests** - the Pascal test projects (apitest, extract_test, ...) run
   with a real FFmpeg 9.0.2 shared build;
 * **prebuilt loader smoke test** - `loadtest.c` / `loadtest_posix.c` opens the
-  seven libraries from `X:\ffmpeg\prebuilt\<platform>`, checks
+  seven libraries from `<core-lib>\ffmpeg\prebuilt\<platform>`, checks
   `av_version_info = 9.0.2`, the `h264` decoder and the `libx264` encoder.
 
 The prebuilt packages themselves are described in
@@ -61,7 +61,7 @@ The binding itself is platform neutral apart from `AVERROR_EAGAIN`
 ## What a non-Windows port still needs
 
 1. ~~A shared FFmpeg 9.x build for the target~~ - provided under
-   `X:\ffmpeg\prebuilt\` for the ten targets listed above (ABI majors
+   `<core-lib>\ffmpeg\prebuilt\` for the ten targets listed above (ABI majors
    61 / 63 / 63 / 12 / 63 / 10 / 7).
 2. A test run of `apitest` and `extract_test` on that platform; they do not
    touch BASS and cover the loader, demux, decode, scale and resample paths.

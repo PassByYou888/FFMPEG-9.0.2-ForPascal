@@ -3,7 +3,7 @@
 Stage note for the 9.0.2 port. Everything below was executed on this machine;
 nothing is inferred from documentation.
 
-## 1. What changed in `X:\ffmpeg`
+## 1. What changed in `<core-lib>\ffmpeg`
 
 ### 1.1 Z.FFMPEG.Loader.inc — POSIX branch
 
@@ -72,7 +72,7 @@ Proven (compile level, `dccaarm64`):
 
 * binding, `Reader`, `Writer`, `ExtractTool`, `DataMarshal` compile clean.
 
-Blocked: `Player1` / `Player2`, because `Z.Sound.Bass.API.pas` (X:\Render\
+Blocked: `Player1` / `Player2`, because `Z.Sound.Bass.API.pas` (`<core-lib>`\Render\
 SoundInterfaceInBass) uses `DynLibs` on POSIX and assigns untyped
 `GetProcAddress` results to 96 typed procedure variables — legal in FPC,
 rejected by Delphi. Fixing it is a BASS-wrapper task (one POSIX-Delphi branch
@@ -107,27 +107,27 @@ chosen by the URL.
 
 ## 5. The user's own Player2 demo still compiles
 
-`V:\_112_ffmpeg_and_bass_VideoPlayer\ffmpeg_and_bass_VideoPlayerFrm.pas` is the
+`<demos>\_112_ffmpeg_and_bass_VideoPlayer\ffmpeg_and_bass_VideoPlayerFrm.pas` is the
 form that drives `Z.FFMPEG.Player2` in production. Compiled with `dcc64`
-against `X:\ffmpeg` (plus the Z tree it needs) it returns **exit 0**, so the
+against `<core-lib>\ffmpeg` (plus the Z tree it needs) it returns **exit 0**, so the
 ported binding keeps the API and the unit names the demo expects.
 
 Dependency set that had to be on the search path (recorded because it is
 non-obvious and the IDE global path is empty here):
 
 ```
-X:\ffmpeg           binding + Z.MediaCenter / Z.MemoryRaster mirrors
-X:\ffmpeg\zsrc      remaining Z core units, and Z.Define.inc
-X:\Render           raster / draw engine sources
-X:\Render\SoundInterfaceInBass
-X:\Render\DrawInterfaceInFMX   Z.DrawEngine.SlowFMX
-X:\ObjectData       Z.MediaCenter, Z.ZDB2
-X:\h264
-V:\_88_DNN_Dog      StyleModuleUnit (the demo's data module)
-X:\                 Z.Define.inc fallback
+<core-lib>\ffmpeg           binding + Z.MediaCenter / Z.MemoryRaster mirrors
+<core-lib>\ffmpeg\zsrc      remaining Z core units, and Z.Define.inc
+<core-lib>\Render           raster / draw engine sources
+<core-lib>\Render\SoundInterfaceInBass
+<core-lib>\Render\DrawInterfaceInFMX   Z.DrawEngine.SlowFMX
+<core-lib>\ObjectData       Z.MediaCenter, Z.ZDB2
+<core-lib>\h264
+<demos>\_88_DNN_Dog      StyleModuleUnit (the demo's data module)
+<core-lib>\                 Z.Define.inc fallback
 ```
 
-`-I` must include `X:\ffmpeg\zsrc` and `X:\`; `-U` alone does not satisfy
+`-I` must include `<core-lib>\ffmpeg\zsrc` and `<core-lib>`; `-U` alone does not satisfy
 `{$I Z.Define.inc}`.
 
 ## 7. Final state
