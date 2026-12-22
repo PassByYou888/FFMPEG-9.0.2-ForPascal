@@ -13,15 +13,15 @@ PASS  app_player2 ../media/real_demo_clip.mp4 487 540 960
 PASS  app_encode libx264 encode_libx264.h264 320 240 50 25 25 2 800
 PASS  app_encode libx265 encode_libx265.h265 320 240 50 25 25 2 800
 PASS  app_mjpeg 
-compiler: C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc64.exe
+compiler: Delphi dcc64 (Win64)
 platform: Win64
 build exit=0 log=build\Win64\build.log
 PASS  build app_delphi_reader
-compiler: C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc64.exe
+compiler: Delphi dcc64 (Win64)
 platform: Win64
 build exit=0 log=build\Win64\build.log
 PASS  build app_delphi_player2
-compiler: C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc64.exe
+compiler: Delphi dcc64 (Win64)
 platform: Win64
 build exit=0 log=build\Win64\build.log
 PASS  build app_delphi_encode

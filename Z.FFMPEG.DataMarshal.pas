@@ -4,7 +4,7 @@
 unit Z.FFMPEG.DataMarshal;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I EXT\lib\Z.Define.inc}
 
 interface
 

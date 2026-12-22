@@ -8,7 +8,7 @@ unit Z.FFMPEG.Player3;
  * not link Z.Sound.Bass.API - no bass dll is loaded, not even optionally. The
  * demuxing, decoding, colour conversion and per-stream codec state live in this
  * unit and speak only to FFmpeg; the sound card is the native Z MiniAudio port
- * (X:\Render\MiniAudio).
+ * (the Z MiniAudio port).
  *
  *   1. TFFMPEG_Player_Extract_Tool / TCodec_Stream_Pool /
  *      TFFMPEG_Player_Video_Transform - the decoding half, same contract as
@@ -49,7 +49,7 @@ unit Z.FFMPEG.Player3;
 
 {$DEFINE FPC_DELPHI_MODE}
 
-{$I ..\Z.Define.inc}
+{$I EXT\lib\Z.Define.inc}
 
 interface
 
