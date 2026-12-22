@@ -63,3 +63,19 @@ This repository binds **FFmpeg 9.0.2** (Copyright (c) the FFmpeg developers), wh
 The prebuilt binary packages under `prebuilt/` are **GPL v3** distributions built with `--enable-gpl` and statically linked with libx264; the official win64 full build also includes libx265. Each package retains the licence files shipped by its upstream build (see `prebuilt/LICENSE.txt`). **libx264** is GPL-2.0-or-later (or commercial from its authors); **libx265** is GPL-2.0 (or commercial from its authors). Because x265 is GPL-2.0 while the prebuilt bundle is labelled GPLv3, verify x265's GPLv2 compatibility and the upstream package terms before redistributing the binaries. The prebuilt packages may also carry additional components whose notices are listed in their package licence files.
 
 No FFmpeg source tree is bundled here. The author grants no patent licence; H.264/AVC, H.265/HEVC, AAC and other codec standards may require separate patent-pool or owner licences depending on jurisdiction and use. This section is not legal advice.
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- FFmpeg & Media Playback (S15)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 17,408
+- Physical lines: 21,723
+- Code files: 24
+- Language breakdown: Pascal 17,408 (100.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
