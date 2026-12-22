@@ -1,0 +1,238 @@
+object _177_ffmpeg_miniaudio_LiveStreamForm: T_177_ffmpeg_miniaudio_LiveStreamForm
+  Left = 0
+  Top = 0
+  Caption = 'ffmpeg + Z MiniAudio live stream (Player3), create by.qq600585'
+  ClientHeight = 660
+  ClientWidth = 1060
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  AutoScroll = False
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  object PanelTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1060
+    Height = 46
+    Anchors = [akLeft, akTop, akRight]
+    BevelOuter = bvNone
+    TabOrder = 0
+    object lblFile: TLabel
+      Left = 0
+      Top = 0
+      Width = 92
+      Height = 46
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'source url'
+      Layout = tlCenter
+    end
+    object btnPlay: TButton
+      Left = 96
+      Top = 7
+      Width = 96
+      Height = 32
+      Caption = 'play/stop'
+      TabOrder = 0
+      OnClick = btnPlayClick
+    end
+    object urlEdit: TEdit
+      Left = 196
+      Top = 9
+      Width = 350
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      TabOrder = 1
+    end
+    object chkReconnect: TCheckBox
+      Left = 556
+      Top = 12
+      Width = 124
+      Height = 24
+      Anchors = [akTop, akRight]
+      Caption = 'reconnect'
+      Checked = True
+      State = cbChecked
+      TabOrder = 2
+    end
+    object chkRealtime: TCheckBox
+      Left = 690
+      Top = 12
+      Width = 180
+      Height = 24
+      Anchors = [akTop, akRight]
+      Caption = 'realtime (no sound)'
+      TabOrder = 3
+    end
+    object pbPos: TProgressBar
+      Left = 880
+      Top = 13
+      Width = 176
+      Height = 19
+      Anchors = [akTop, akRight]
+      Max = 100
+      Smooth = True
+      TabOrder = 4
+    end
+  end
+  object PanelInfo: TPanel
+    Left = 780
+    Top = 46
+    Width = 280
+    Height = 586
+    Anchors = [akTop, akRight, akBottom]
+    BevelOuter = bvNone
+    TabOrder = 1
+    object lblInfoTitle: TLabel
+      Left = 8
+      Top = 8
+      Width = 264
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'Live stream + MiniAudio'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblBackend: TLabel
+      Left = 8
+      Top = 40
+      Width = 264
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'backend: waiting'
+    end
+    object lblClock: TLabel
+      Left = 8
+      Top = 68
+      Width = 264
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'media clock: -'
+    end
+    object lblSync: TLabel
+      Left = 8
+      Top = 96
+      Width = 264
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'a/v error: -'
+    end
+    object lblQueue: TLabel
+      Left = 8
+      Top = 124
+      Width = 264
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'queue: -'
+    end
+    object lblDrop: TLabel
+      Left = 8
+      Top = 152
+      Width = 264
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'dropped: -'
+    end
+    object lblSilent: TLabel
+      Left = 8
+      Top = 180
+      Width = 264
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'silent: -'
+    end
+    object lblBreaks: TLabel
+      Left = 8
+      Top = 208
+      Width = 264
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'timeline breaks: 0'
+    end
+    object lblReconn: TLabel
+      Left = 8
+      Top = 236
+      Width = 264
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'reconnects: 0'
+    end
+    object lblGap: TLabel
+      Left = 8
+      Top = 264
+      Width = 264
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'audio gap: -'
+    end
+  end
+  object pb: TDrawEngineLCLControl
+    Left = 0
+    Top = 46
+    Width = 780
+    Height = 436
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Color = clBlack
+  end
+  object Memo: TMemo
+    Left = 0
+    Top = 482
+    Width = 1060
+    Height = 150
+    Anchors = [akLeft, akBottom, akRight]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+    ScrollBars = ssBoth
+    TabOrder = 2
+    WordWrap = False
+  end
+  object PanelStatus: TPanel
+    Left = 0
+    Top = 632
+    Width = 1060
+    Height = 28
+    Anchors = [akLeft, akBottom, akRight]
+    BevelOuter = bvNone
+    TabOrder = 3
+    object lblStatus: TLabel
+      Left = 8
+      Top = 3
+      Width = 820
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'ready'
+      Layout = tlCenter
+    end
+    object lblRate: TLabel
+      Left = 838
+      Top = 3
+      Width = 210
+      Height = 22
+      Alignment = taRightJustify
+      Anchors = [akTop, akRight]
+      Caption = '0.00 s'
+      Layout = tlCenter
+    end
+  end
+  object fpsTimer: TTimer
+    Interval = 10
+    OnTimer = fpsTimerTimer
+    Left = 64
+    Top = 88
+  end
+end

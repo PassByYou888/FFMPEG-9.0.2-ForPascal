@@ -1,0 +1,34 @@
+# ===========================================================================
+# FFmpeg EXT demo build script (Pascal Make / pmmake)
+#
+#   pmmake EXT\demo\lazarus\pmmake.pms --build --mode=Release
+#
+# Discovers every demo main source under this folder (.lpr -> .lpi),
+# generates or corrects the project file beside it, and builds it with
+# lazbuild.  Every path is relative to this script's folder, so a copy of
+# the repository builds wherever it is placed.
+# ===========================================================================
+
+defaults begin
+  kind        = lcl;
+  optimize    = 2;
+  debuginfo   = off;
+  modes       = Debug, Release;
+  defaultmode = Release;
+
+  # Shared demo units live in .\Common, the EXT dependency closure lives in
+  # ..\..\lib, the FFmpeg binding itself in the repository root.
+  unitpath    = '.', 'Common', '..\..\lib', '..\..\..';
+  emitpaths   = off;
+  scan        = off;
+end
+
+discover '.' begin
+  depth    = 2;
+  kinds    = lpi;
+  missing  = generate;
+  existing = correct;
+  kind     = lcl;
+  output   = 'Binary';
+  intdir   = '..\Temp\dcu\${project}';
+end

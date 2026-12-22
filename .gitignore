@@ -14,3 +14,9 @@
 *.class
 __history/
 __recovery/
+# EXT demo build outputs
+EXT/demo/lazarus/Temp/
+EXT/demo/delphi/Temp/
+EXT/demo/lazarus/Binary/
+EXT/demo/delphi/Binary/
+

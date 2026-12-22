@@ -1,0 +1,202 @@
+object _176_ffmpeg_miniaudio_VideoPlayerForm: T_176_ffmpeg_miniaudio_VideoPlayerForm
+  Left = 0
+  Top = 0
+  Caption = 'ffmpeg + Z MiniAudio VideoPlayer3, create by.qq600585'
+  ClientHeight = 660
+  ClientWidth = 1040
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  AutoScroll = False
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  object PanelTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1040
+    Height = 46
+    Anchors = [akLeft, akTop, akRight]
+    BevelOuter = bvNone
+    TabOrder = 0
+    object lblFile: TLabel
+      Left = 0
+      Top = 0
+      Width = 86
+      Height = 46
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'video file'
+      Layout = tlCenter
+    end
+    object btnPlay: TButton
+      Left = 90
+      Top = 7
+      Width = 96
+      Height = 32
+      Caption = 'play/stop'
+      TabOrder = 0
+      OnClick = btnPlayClick
+    end
+    object urlEdit: TEdit
+      Left = 190
+      Top = 9
+      Width = 420
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      TabOrder = 1
+    end
+    object pbPos: TProgressBar
+      Left = 618
+      Top = 13
+      Width = 220
+      Height = 19
+      Anchors = [akTop, akRight]
+      Max = 100
+      Smooth = True
+      TabOrder = 2
+    end
+    object chkRealtime: TCheckBox
+      Left = 846
+      Top = 12
+      Width = 190
+      Height = 24
+      Anchors = [akTop, akRight]
+      Caption = 'realtime (video only)'
+      TabOrder = 3
+    end
+  end
+  object PanelInfo: TPanel
+    Left = 770
+    Top = 46
+    Width = 270
+    Height = 586
+    Anchors = [akTop, akRight, akBottom]
+    BevelOuter = bvNone
+    TabOrder = 1
+    object lblInfoTitle: TLabel
+      Left = 8
+      Top = 8
+      Width = 254
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'Player3 + MiniAudio'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblBackend: TLabel
+      Left = 8
+      Top = 40
+      Width = 254
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'backend: waiting'
+    end
+    object lblClock: TLabel
+      Left = 8
+      Top = 68
+      Width = 254
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'audio clock: -'
+    end
+    object lblSync: TLabel
+      Left = 8
+      Top = 96
+      Width = 254
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'a/v error: -'
+    end
+    object lblQueue: TLabel
+      Left = 8
+      Top = 124
+      Width = 254
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'queue: -'
+    end
+    object lblDrop: TLabel
+      Left = 8
+      Top = 152
+      Width = 254
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'dropped: -'
+    end
+    object lblSilent: TLabel
+      Left = 8
+      Top = 180
+      Width = 254
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'silent: -'
+    end
+  end
+  object pb: TDrawEngineLCLControl
+    Left = 0
+    Top = 46
+    Width = 770
+    Height = 436
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Color = clBlack
+  end
+  object Memo: TMemo
+    Left = 0
+    Top = 482
+    Width = 1040
+    Height = 150
+    Anchors = [akLeft, akBottom, akRight]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+    ScrollBars = ssBoth
+    TabOrder = 2
+    WordWrap = False
+  end
+  object PanelStatus: TPanel
+    Left = 0
+    Top = 632
+    Width = 1040
+    Height = 28
+    Anchors = [akLeft, akBottom, akRight]
+    BevelOuter = bvNone
+    TabOrder = 3
+    object lblStatus: TLabel
+      Left = 8
+      Top = 3
+      Width = 810
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'ready'
+      Layout = tlCenter
+    end
+    object lblRate: TLabel
+      Left = 822
+      Top = 3
+      Width = 210
+      Height = 22
+      Alignment = taRightJustify
+      Anchors = [akTop, akRight]
+      Caption = '0.00 s'
+      Layout = tlCenter
+    end
+  end
+  object fpsTimer: TTimer
+    Interval = 10
+    OnTimer = fpsTimerTimer
+    Left = 40
+    Top = 96
+  end
+end

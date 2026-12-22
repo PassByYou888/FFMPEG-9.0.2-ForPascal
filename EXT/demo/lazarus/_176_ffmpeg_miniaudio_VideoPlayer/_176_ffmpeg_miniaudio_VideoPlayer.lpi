@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <PathDelim Value="\"/>
+    <General>
+      <Flags>
+        <MainUnitHasCreateFormStatements Value="True"/>
+        <MainUnitHasTitleStatement Value="True"/>
+        <MainUnitHasScaledStatement Value="False"/>
+      </Flags>
+      <SessionStorage Value="InProjectDir"/>
+      <MainUnit Value="0"/>
+      <Title Value="_176_ffmpeg_miniaudio_VideoPlayer"/>
+      <UseAppBundle Value="False"/>
+      <ResourceType Value="res"/>
+    </General>
+    <BuildModes Count="2">
+        <Item1 Name="Release" Default="True">
+            <CompilerOptions>
+                <Version Value="11"/>
+                <PathDelim Value="\"/>
+                <Target>
+                    <Filename Value="..\Binary\_176_ffmpeg_miniaudio_VideoPlayer"/>
+                </Target>
+                <SearchPaths>
+                    <IncludeFiles Value="$(ProjOutDir)"/>
+                    <OtherUnitFiles Value="..;..\Common;..\..\..\lib;..\..\..\.."/>
+                    <UnitOutputDirectory Value="..\Temp\dcu\_176_ffmpeg_miniaudio_VideoPlayer"/>
+                </SearchPaths>
+                <CodeGeneration>
+                    <Optimizations>
+                        <OptimizationLevel Value="3"/>
+                    </Optimizations>
+                </CodeGeneration>
+                <Linking>
+                    <Debugging>
+                        <GenerateDebugInfo Value="False"/>
+                        <StripSymbols Value="True"/>
+                    </Debugging>
+                    <Options>
+                        <Win32>
+                            <GraphicApplication Value="True"/>
+                        </Win32>
+                    </Options>
+                </Linking>
+            </CompilerOptions>
+        </Item1>
+        <Item2 Name="Debug">
+            <CompilerOptions>
+                <Version Value="11"/>
+                <PathDelim Value="\"/>
+                <Target>
+                    <Filename Value="..\Binary\_176_ffmpeg_miniaudio_VideoPlayer"/>
+                </Target>
+                <SearchPaths>
+                    <IncludeFiles Value="$(ProjOutDir)"/>
+                    <OtherUnitFiles Value="..;..\Common;..\..\..\lib;..\..\..\.."/>
+                    <UnitOutputDirectory Value="..\Temp\dcu\_176_ffmpeg_miniaudio_VideoPlayer"/>
+                </SearchPaths>
+                <CodeGeneration>
+                    <Optimizations>
+                        <OptimizationLevel Value="0"/>
+                    </Optimizations>
+                </CodeGeneration>
+                <Linking>
+                    <Debugging>
+                        <GenerateDebugInfo Value="True"/>
+                        <StripSymbols Value="False"/>
+                    </Debugging>
+                    <Options>
+                        <Win32>
+                            <GraphicApplication Value="True"/>
+                        </Win32>
+                    </Options>
+                </Linking>
+            </CompilerOptions>
+        </Item2>
+    </BuildModes>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+    <RunParams>
+      <FormatVersion Value="2"/>
+    </RunParams>
+    <RequiredPackages>
+      <Item>
+        <PackageName Value="LCL"/>
+      </Item>
+    </RequiredPackages>
+    <Units>
+      <Unit>
+        <Filename Value="_176_ffmpeg_miniaudio_VideoPlayer.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="_176_ffmpeg_miniaudio_VideoPlayerFrm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="_176_ffmpeg_miniaudio_VideoPlayerForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="_176_ffmpeg_miniaudio_VideoPlayerFrm"/>
+      </Unit>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+      <Version Value="11"/>
+      <PathDelim Value="\"/>
+      <Target>
+          <Filename Value="..\Binary\_176_ffmpeg_miniaudio_VideoPlayer"/>
+      </Target>
+      <SearchPaths>
+          <IncludeFiles Value="$(ProjOutDir)"/>
+          <OtherUnitFiles Value="..;..\Common;..\..\..\lib;..\..\..\.."/>
+          <UnitOutputDirectory Value="..\Temp\dcu\_176_ffmpeg_miniaudio_VideoPlayer"/>
+      </SearchPaths>
+      <CodeGeneration>
+          <Optimizations>
+              <OptimizationLevel Value="3"/>
+          </Optimizations>
+      </CodeGeneration>
+      <Linking>
+          <Debugging>
+              <GenerateDebugInfo Value="False"/>
+              <StripSymbols Value="True"/>
+          </Debugging>
+          <Options>
+              <Win32>
+                  <GraphicApplication Value="True"/>
+              </Win32>
+          </Options>
+      </Linking>
+  </CompilerOptions>
+  <Debugging>
+    <Exceptions>
+      <AviodSignalValue Value="True"/>
+    </Exceptions>
+  </Debugging>
+</CONFIG>

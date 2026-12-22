@@ -1,0 +1,271 @@
+object _178_ffmpeg_miniaudio_MoviePlayerForm: T_178_ffmpeg_miniaudio_MoviePlayerForm
+  Left = 0
+  Top = 0
+  Caption = 'ffmpeg + Z MiniAudio movie player (Player3), create by.qq600585'
+  ClientHeight = 700
+  ClientWidth = 1120
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  AutoScroll = False
+  OnClose = DoFormClose
+  OnCreate = FormCreate
+  object PanelTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1120
+    Height = 46
+    Anchors = [akLeft, akTop, akRight]
+    BevelOuter = bvNone
+    TabOrder = 0
+    object lblFile: TLabel
+      Left = 0
+      Top = 0
+      Width = 66
+      Height = 46
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'file'
+      Layout = tlCenter
+    end
+    object btnOpen: TButton
+      Left = 66
+      Top = 7
+      Width = 92
+      Height = 32
+      Caption = 'open...'
+      TabOrder = 0
+      OnClick = btnOpenClick
+    end
+    object btnPlay: TButton
+      Left = 158
+      Top = 7
+      Width = 110
+      Height = 32
+      Caption = 'play'
+      TabOrder = 1
+      OnClick = btnPlayClick
+    end
+    object btnStop: TButton
+      Left = 268
+      Top = 7
+      Width = 92
+      Height = 32
+      Caption = 'stop'
+      TabOrder = 2
+      OnClick = btnStopClick
+    end
+    object pbPos: TProgressBar
+      Left = 880
+      Top = 13
+      Width = 240
+      Height = 19
+      Anchors = [akTop, akRight]
+      Max = 100
+      Smooth = True
+      TabOrder = 3
+      OnMouseDown = pbPosMouseDown
+      OnMouseMove = pbPosMouseMove
+      OnMouseUp = pbPosMouseUp
+    end
+    object pathEdit: TEdit
+      Left = 368
+      Top = 9
+      Width = 504
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      TabOrder = 4
+    end
+  end
+  object PanelInfo: TPanel
+    Left = 830
+    Top = 46
+    Width = 290
+    Height = 474
+    Anchors = [akTop, akRight, akBottom]
+    BevelOuter = bvNone
+    TabOrder = 1
+    object lblInfoTitle: TLabel
+      Left = 8
+      Top = 0
+      Width = 274
+      Height = 32
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'Movie + MiniAudio'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object lblBackend: TLabel
+      Left = 8
+      Top = 32
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'backend: waiting'
+      Layout = tlCenter
+    end
+    object lblClock: TLabel
+      Left = 8
+      Top = 60
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'media clock: -'
+      Layout = tlCenter
+    end
+    object lblSync: TLabel
+      Left = 8
+      Top = 88
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'a/v error: -'
+      Layout = tlCenter
+    end
+    object lblDataLag: TLabel
+      Left = 8
+      Top = 116
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'frame queue lag: -'
+      Layout = tlCenter
+    end
+    object lblFps: TLabel
+      Left = 8
+      Top = 144
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'fps: -'
+      Layout = tlCenter
+    end
+    object lblQueue: TLabel
+      Left = 8
+      Top = 172
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'queue: -'
+      Layout = tlCenter
+    end
+    object lblDrop: TLabel
+      Left = 8
+      Top = 200
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'dropped: -'
+      Layout = tlCenter
+    end
+    object lblSilent: TLabel
+      Left = 8
+      Top = 228
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'silent: -'
+      Layout = tlCenter
+    end
+    object lblDrift: TLabel
+      Left = 8
+      Top = 256
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'drift fixes: 0'
+      Layout = tlCenter
+    end
+    object lblBreaks: TLabel
+      Left = 8
+      Top = 284
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'timeline breaks: 0'
+      Layout = tlCenter
+    end
+    object lblGap: TLabel
+      Left = 8
+      Top = 312
+      Width = 274
+      Height = 28
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'audio gap: -'
+      Layout = tlCenter
+    end
+  end
+  object pb: TDrawEngineLCLControl
+    Left = 0
+    Top = 46
+    Width = 830
+    Height = 474
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Color = clBlack
+  end
+  object Memo: TMemo
+    Left = 0
+    Top = 520
+    Width = 1120
+    Height = 152
+    Anchors = [akLeft, akBottom, akRight]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+    ScrollBars = ssBoth
+    TabOrder = 2
+    WordWrap = False
+  end
+  object PanelStatus: TPanel
+    Left = 0
+    Top = 672
+    Width = 1120
+    Height = 28
+    Anchors = [akLeft, akBottom, akRight]
+    BevelOuter = bvNone
+    TabOrder = 3
+    object lblStatus: TLabel
+      Left = 8
+      Top = 3
+      Width = 840
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'ready'
+      Layout = tlCenter
+    end
+    object lblRate: TLabel
+      Left = 856
+      Top = 3
+      Width = 256
+      Height = 22
+      Alignment = taRightJustify
+      Anchors = [akTop, akRight]
+      Caption = '0.00 / 0.00 s'
+      Layout = tlCenter
+    end
+  end
+  object fpsTimer: TTimer
+    Interval = 10
+    OnTimer = fpsTimerTimer
+    Left = 40
+    Top = 96
+  end
+  object OpenDlg: TOpenDialog
+    Filter = 
+      'Video files|*.mp4;*.mkv;*.avi;*.mov;*.ts;*.m2ts;*.flv;*.webm;*.wmv;*.mpg;*.mpeg;*.h264;*.h265;*.hevc|All files|*.*'
+    Left = 128
+    Top = 96
+  end
+end
