@@ -6,6 +6,8 @@ Pascal bindings, media units, documentation, and ready-to-load FFmpeg 9.0.2 shar
 
 The binding is a dynamic-loading transcription of the FFmpeg 9.0.2 C ABI (avutil 61, avcodec 63, avformat 63, avfilter 12, avdevice 63, swscale 10, swresample 7). Nothing is linked statically: the application loads the seven shared libraries at run time with `Load_ffmpeg(dir)`.
 
+---
+
 ## What is in this repository
 
 - `Z.FFMPEG.pas` and `Z.FFMPEG.*.inc` — types, constants, structures, seven API include files, binder and loader.
@@ -19,6 +21,8 @@ The binding is a dynamic-loading transcription of the FFmpeg 9.0.2 C ABI (avutil
 - `prebuilt/README.md`, `prebuilt/SHA256SUMS.txt`, `prebuilt/LICENSE.txt` — platform notes, checksums, and the GPL v3 text for the binary packages.
 
 The ten `.7z` prebuilt packages are published on the [v9.0.2 Release page](https://github.com/PassByYou888/FFMPEG-9.0.2-ForPascal/releases/tag/v9.0.2). They are intentionally not stored in git history; no local build is required to use them.
+
+---
 
 ## Prebuilt shared libraries
 
@@ -37,6 +41,8 @@ Each release archive expands to a platform directory that can be passed directly
 
 Structural verification means architecture, SONAME/install name, export table, and the 228-symbol binding surface were checked on the build host; those targets were not executed on matching hardware. See `prebuilt/README.md` for build flags, origins, and the exact per-platform results.
 
+---
+
 ## Loading the libraries
 
 ```pascal
@@ -50,11 +56,15 @@ WriteLn(av_version_info());   // e.g. 9.0.2-full_build-www.gyan.dev
 
 `Load_ffmpeg(dir)` opens the seven libraries in dependency order. A partially deployed set still yields a usable binding, but `FFMPEGOK()` is true only when avutil, avcodec, and avformat are available. Missing optional symbols are recorded in `FFmpeg_Missing_Functions` instead of aborting the load.
 
+---
+
 ## Building
 
 The units target both Free Pascal 3.2.2 (Lazarus) and Delphi 13. The binding units carry `{$MODE DELPHI}` so they behave the same in either compiler. They depend on the Z core units (`Z.Core`, `Z.PascalStrings`, `Z.MemoryRaster`, `Z.ZDB2.*`, and related files); keep those units on the compiler unit path.
 
 The original port was verified with FPC 3.2.2 and Delphi 13 Win64. The `docs/kb/` notes record the API surface, ABI versions, hardware-switch rules, and the known platform gaps.
+
+---
 
 ## Licence and third-party notices
 
@@ -68,11 +78,19 @@ No FFmpeg source tree is bundled here. The author grants no patent licence; H.26
 
 ---
 
+## Dependencies
+
+- This repository is a standalone project and declares no mandatory dependency on other repositories in the family; toolchains, third-party components, models and other build/runtime requirements are described in the corresponding sections above.
+
+---
+
 ## Technology Systems
 
 Classified by source files:
 
 - FFmpeg & Media Playback (S15)
+
+---
 
 ## Code Statistics
 
@@ -95,3 +113,9 @@ Classified by source files:
 - DeepSeek (deepseek-v4-pro daytime): about ¥92.61 ($13.04)
 - Claude (Claude Sonnet 5.5/5.6): about ¥199 ($28.06)
 - GPT (GPT-6.2 Sol): about ¥199 ($28.06)
+
+---
+
+## About the author
+
+**Lao Zhang (QQ: 600585)** — independent developer (PassByYou888), maintaining the Z-family open-source projects. Projects and feedback: <https://github.com/PassByYou888>.
