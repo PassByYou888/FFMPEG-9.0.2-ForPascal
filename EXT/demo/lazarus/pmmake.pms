@@ -32,3 +32,11 @@ discover '.' begin
   output   = 'Binary';
   intdir   = '..\Temp\dcu\${project}';
 end
+
+discover '..\delphi' begin
+  depth    = 2;
+  kinds    = dproj;
+  missing  = skip;
+  existing = keep;
+  kind     = auto;
+end
