@@ -36,7 +36,10 @@ unit Z.h264.Encoder;
 interface
 
 uses
-  SysUtils, Windows, SyncObjs, Z.h264.Types, Z.h264.Common, Z.h264.Util, Z.h264.Parameters, Z.h264.Frame, Z.h264.stream, Z.h264.Stats, Z.h264.Loopfilter,
+  SysUtils,
+  {$IFDEF MSWINDOWS}Windows,{$ENDIF}
+  {$IFNDEF MSWINDOWS}Classes,{$ENDIF}
+  SyncObjs, Z.h264.Types, Z.h264.Common, Z.h264.Util, Z.h264.Parameters, Z.h264.Frame, Z.h264.stream, Z.h264.Stats, Z.h264.Loopfilter,
   Z.h264.Intra_pred, Z.h264.Motion_comp, Z.h264.Motion_est, Z.h264.RateControl, Z.h264.Image_LIB, Z.h264.MB_encoder, Z.Core;
 
 type
@@ -165,16 +168,15 @@ type
 
 implementation
 
+{ Wall-clock seconds from Z.Core's portable monotonic tick counter.
+  GetTimeTick() returns 64-bit milliseconds on every supported compiler
+  target (Windows, Linux, macOS, Android, FPC), so no platform-specific
+  timing API or unit is required. Stage timings are quantized to 1 ms;
+  UpdateAutoTuning compares a scale-invariant ratio and guards against
+  the 0/0 case when fast stages both round down to zero. }
 function NowQPC: Double;
-var
-  f, c: Int64;
 begin
-  QueryPerformanceFrequency(f);
-  QueryPerformanceCounter(c);
-  if f > 0 then
-      Result := c / f
-  else
-      Result := 0;
+  Result := GetTimeTick() / 1000.0;
 end;
 
 constructor TH264SliceWorker.Create(const AIndex: int32_t; const AOwner: TObject);
@@ -214,6 +216,7 @@ begin
   WaitFor;
 end;
 
+{$IFDEF MSWINDOWS}
 function GetCPUCount: int32_t;
 var
   si: TSystemInfo;
@@ -269,6 +272,126 @@ begin
     FreeMemory(buf);
   end;
 end;
+{$ELSE}
+
+{ Linux / other POSIX targets: FPC's RTL CPUCount stays 1 on Linux, so the
+  CPU topology is read from /proc/cpuinfo. }
+
+{ Reads /proc/cpuinfo into a string; '' when the file is not readable. }
+function H264_ReadProcCpuInfo: string;
+var
+  fs: TFileStream;
+  buf: array[0..4095] of Byte;
+  n: Integer;
+begin
+  { /proc/cpuinfo reports st_size = 0, so read until EOF instead of using Size. }
+  Result := '';
+  try
+    fs := TFileStream.Create('/proc/cpuinfo', fmOpenRead or fmShareDenyNone);
+    try
+      repeat
+        n := fs.Read(buf, SizeOf(buf));
+        if n > 0 then
+          begin
+            SetLength(Result, Length(Result) + n);
+            Move(buf[0], Result[Length(Result) - n + 1], n);
+          end;
+      until n <= 0;
+    finally
+      fs.Free;
+    end;
+  except
+    Result := '';
+  end;
+end;
+
+function H264_CpuInfoFieldValue(const L, Name: string): string;
+var
+  p: Integer;
+begin
+  Result := '';
+  if Copy(L, 1, Length(Name)) <> Name then
+      Exit;
+  p := Pos(':', L);
+  if p <= 0 then
+      Exit;
+  Result := Trim(Copy(L, p + 1, Length(L)));
+end;
+
+{ Number of logical processors: one "processor" line per hardware thread. }
+function GetCPUCount: int32_t;
+var
+  S, line: string;
+  i, e, n: Integer;
+begin
+  Result := 0;
+  S := H264_ReadProcCpuInfo;
+  n := Length(S);
+  i := 1;
+  while i <= n do
+    begin
+      e := i;
+      while (e <= n) and (S[e] <> #10) do
+          Inc(e);
+      line := Copy(S, i, e - i);
+      if (Length(line) > 0) and (line[Length(line)] = #13) then
+          SetLength(line, Length(line) - 1);
+      if (Length(line) >= 9) and (Copy(line, 1, 9) = 'processor') then
+          Inc(Result);
+      i := e + 1;
+    end;
+  if Result < 1 then
+      Result := 1;
+end;
+
+{ Physical (non-SMT-sibling) core count: unique (physical id, core id) pairs.
+  Returns 0 when /proc/cpuinfo has no topology lines (the caller then falls
+  back to the logical count). }
+function GetPhysicalCoreCount: int32_t;
+var
+  S, line, lc, phys: string;
+  i, e, n: Integer;
+  seen: TStringList;
+begin
+  Result := 0;
+  phys := '';
+  seen := TStringList.Create;
+  try
+    seen.Sorted := True;
+    seen.Duplicates := dupIgnore;
+    S := H264_ReadProcCpuInfo;
+    n := Length(S);
+    i := 1;
+    while i <= n do
+      begin
+        e := i;
+        while (e <= n) and (S[e] <> #10) do
+            Inc(e);
+        line := Copy(S, i, e - i);
+        if (Length(line) > 0) and (line[Length(line)] = #13) then
+            SetLength(line, Length(line) - 1);
+        if line = '' then
+            phys := ''
+        else
+          begin
+            lc := LowerCase(line);
+            if Copy(lc, 1, 11) = 'physical id' then
+                phys := H264_CpuInfoFieldValue(lc, 'physical id')
+            else if Copy(lc, 1, 7) = 'core id' then
+              begin
+                lc := H264_CpuInfoFieldValue(lc, 'core id');
+                if lc <> '' then
+                    seen.Add(phys + ':' + lc);
+              end;
+          end;
+        i := e + 1;
+      end;
+    Result := seen.Count;
+  finally
+    seen.Free;
+  end;
+end;
+{$ENDIF}
 
 function TH264_Encoder___.GetThreadCount: int32_t;
 begin
@@ -413,7 +536,9 @@ begin
   // cost in joinT; skip tuning for that frame
   if createdNow then
       Exit;
-  if (FCurSlices < FThreads) and (joinT <= mainT * 1.25) then
+  // GetTimeTick has 1 ms resolution: a sub-millisecond main slice can round
+  // to zero. Skip that indeterminate 0/0 case instead of eagerly growing.
+  if (FCurSlices < FThreads) and (mainT > 0) and (joinT <= mainT * 1.25) then
     begin
       // workers finished before/with the caller thread: caller is the critical
       // path -> double the slice count (lazy workers spawn on the next frame)

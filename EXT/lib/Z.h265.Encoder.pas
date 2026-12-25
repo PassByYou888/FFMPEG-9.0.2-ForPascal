@@ -19,7 +19,7 @@ unit Z.h265.Encoder;
   The reconstruction buffer is updated in coding order because later CTBs
   predict from reconstructed neighbours, not from the source picture.
 
-  Multithreading (slice-parallel) is the same mechanism as the Z.H264 sibling library
+  Multithreading (slice-parallel) is the same mechanism as X:\h264
   (TFevh264Encoder / TH264_Writer):
     * the picture is split into N horizontal CTB-row bands, each band is one
       independent slice segment (own slice header + own CABAC stream + own
@@ -48,7 +48,9 @@ unit Z.h265.Encoder;
 interface
 
 uses
-  SysUtils, Classes, SyncObjs, Windows, Z.Core, Z.h265.Types, Z.h265.Tables, Z.h265.BitStream,
+  SysUtils, Classes, SyncObjs,
+  {$IFDEF MSWINDOWS}Windows,{$ENDIF}
+  Z.Core, Z.h265.Types, Z.h265.Tables, Z.h265.BitStream,
   Z.h265.Params, Z.h265.CABAC, Z.h265.Transform, Z.h265.Residual,
   Z.h265.IntraPred, Z.h265.Deblock;
 
@@ -175,7 +177,7 @@ type
     property  WorkersCreated: Integer read FWorkersCreated;
     { Number of slice segments in the most recently encoded picture. }
     property  LastSliceCount: Integer read FLastSlices;
-    { Per-frame timing accumulators, milliseconds. }
+    { Per-frame timing accumulators, wall seconds (diagnostics; accumulated). }
     property  DbgSliceMain: Double read FDbgSliceMain;
     property  DbgSliceJoin: Double read FDbgSliceJoin;
     property  DbgSlicePost: Double read FDbgSlicePost;
@@ -183,20 +185,18 @@ type
 
 implementation
 
-function H265_GetLogicalProcessorInformationEx(RelationshipType: DWORD; Buffer: Pointer;
-  var ReturnedLength: DWORD): BOOL; stdcall; external 'kernel32.dll' name 'GetLogicalProcessorInformationEx';
-
-function QPCFreq: Int64;
-begin
-  QueryPerformanceFrequency(Result);
-  if Result <= 0 then
-    Result := 1;
-end;
-
+{ Portable millisecond timestamp source backed by Z.Core.GetTimeTick(),
+  which returns a monotonically increasing 64-bit millisecond counter on
+  every supported compiler target. The encoders expose DbgSlice* in
+  seconds, so callers convert tick deltas with / 1000.0. }
 function NowTicks: Int64;
 begin
-  QueryPerformanceCounter(Result);
+  Result := Int64(GetTimeTick());
 end;
+
+{$IFDEF MSWINDOWS}
+function H265_GetLogicalProcessorInformationEx(RelationshipType: DWORD; Buffer: Pointer;
+  var ReturnedLength: DWORD): BOOL; stdcall; external 'kernel32.dll' name 'GetLogicalProcessorInformationEx';
 
 function GetCPUCount: Integer;
 var
@@ -250,6 +250,122 @@ begin
     FreeMemory(buf);
   end;
 end;
+{$ELSE}
+
+{ Non-Windows targets: the CPU topology is read from /proc/cpuinfo because
+  FPC's RTL CPUCount stays 1 on Linux. Platforms without /proc (macOS, iOS)
+  simply fall back to a logical CPU count of 1. }
+
+function H265_ReadProcCpuInfo: string;
+var
+  fs: TFileStream;
+  buf: array[0..4095] of Byte;
+  n: Integer;
+begin
+  { /proc/cpuinfo reports st_size = 0, so read until EOF instead of using Size. }
+  Result := '';
+  try
+    fs := TFileStream.Create('/proc/cpuinfo', fmOpenRead or fmShareDenyNone);
+    try
+      repeat
+        n := fs.Read(buf, SizeOf(buf));
+        if n > 0 then
+          begin
+            SetLength(Result, Length(Result) + n);
+            Move(buf[0], Result[Length(Result) - n + 1], n);
+          end;
+      until n <= 0;
+    finally
+      fs.Free;
+    end;
+  except
+    Result := '';
+  end;
+end;
+
+function H265_CpuInfoFieldValue(const L, Name: string): string;
+var
+  p: Integer;
+begin
+  Result := '';
+  if Copy(L, 1, Length(Name)) <> Name then
+      Exit;
+  p := Pos(':', L);
+  if p <= 0 then
+      Exit;
+  Result := Trim(Copy(L, p + 1, Length(L)));
+end;
+
+function GetCPUCount: Integer;
+var
+  S, line: string;
+  i, e, n: Integer;
+begin
+  Result := 0;
+  S := H265_ReadProcCpuInfo;
+  n := Length(S);
+  i := 1;
+  while i <= n do
+    begin
+      e := i;
+      while (e <= n) and (S[e] <> #10) do
+          Inc(e);
+      line := Copy(S, i, e - i);
+      if (Length(line) > 0) and (line[Length(line)] = #13) then
+          SetLength(line, Length(line) - 1);
+      if (Length(line) >= 9) and (Copy(line, 1, 9) = 'processor') then
+          Inc(Result);
+      i := e + 1;
+    end;
+  if Result < 1 then
+      Result := 1;
+end;
+
+function GetPhysicalCoreCount: Integer;
+var
+  S, line, lc, phys: string;
+  i, e, n: Integer;
+  seen: TStringList;
+begin
+  Result := 0;
+  phys := '';
+  seen := TStringList.Create;
+  try
+    seen.Sorted := True;
+    seen.Duplicates := dupIgnore;
+    S := H265_ReadProcCpuInfo;
+    n := Length(S);
+    i := 1;
+    while i <= n do
+      begin
+        e := i;
+        while (e <= n) and (S[e] <> #10) do
+            Inc(e);
+        line := Copy(S, i, e - i);
+        if (Length(line) > 0) and (line[Length(line)] = #13) then
+            SetLength(line, Length(line) - 1);
+        if line = '' then
+            phys := ''
+        else
+          begin
+            lc := LowerCase(line);
+            if Copy(lc, 1, 11) = 'physical id' then
+                phys := H265_CpuInfoFieldValue(lc, 'physical id')
+            else if Copy(lc, 1, 7) = 'core id' then
+              begin
+                lc := H265_CpuInfoFieldValue(lc, 'core id');
+                if lc <> '' then
+                    seen.Add(phys + ':' + lc);
+              end;
+          end;
+        i := e + 1;
+      end;
+    Result := seen.Count;
+  finally
+    seen.Free;
+  end;
+end;
+{$ENDIF}
 
 { ---------- slice worker ---------- }
 
@@ -565,8 +681,10 @@ begin
   if createdNow then
     Exit;
   { Grow only when the workers finished within 1.25x of the main slice; grow
-    gradually (double) and never shrink. }
-  if (FCurSlices < FThreads) and (joinT <= mainT * 1.25) then
+    gradually (double) and never shrink. The ratio is independent of the
+    seconds-vs-tick unit, but GetTimeTick resolves 1 ms: skip the 0/0 case
+    where both sub-millisecond stages round to zero instead of growing. }
+  if (FCurSlices < FThreads) and (mainT > 0) and (joinT <= mainT * 1.25) then
   begin
     FCurSlices := FCurSlices * 2;
     if FCurSlices > FThreads then
@@ -944,8 +1062,10 @@ begin
     FWorkers[i - 1].DoneEvent.ResetEvent;
   end;
   tk2 := NowTicks;
-  mainT := (tk1 - tk0) / QPCFreq;
-  joinT := (tk2 - tk1) / QPCFreq;
+  { Convert tick deltas from milliseconds to wall seconds, matching the
+    DbgSlice* property contract and the H.264 encoder diagnostics. }
+  mainT := Double(tk1 - tk0) / 1000.0;
+  joinT := Double(tk2 - tk1) / 1000.0;
   FDbgSliceMain := FDbgSliceMain + mainT;
   FDbgSliceJoin := FDbgSliceJoin + joinT;
 
@@ -972,7 +1092,7 @@ begin
       DeblockPicture(FRecon, FSps.Log2CtbSize, FQp, FCbQpOffset, FCrQpOffset,
         FBetaOffsetDiv2, FTcOffsetDiv2);
   end;
-  FDbgSlicePost := FDbgSlicePost + (NowTicks - tk2) / QPCFreq;
+  FDbgSlicePost := FDbgSlicePost + Double(NowTicks - tk2) / 1000.0;
 
   if FThreadAuto then
     UpdateAutoTuning(mainT, joinT, createdNow);
