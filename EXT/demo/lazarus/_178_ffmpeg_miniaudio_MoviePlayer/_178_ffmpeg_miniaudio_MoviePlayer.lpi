@@ -14,7 +14,11 @@
       <Title Value="_178_ffmpeg_miniaudio_MoviePlayer"/>
       <UseAppBundle Value="False"/>
       <ResourceType Value="res"/>
-    </General>
+      <Scaled Value="True"/>
+      <UseXPManifest Value="True"/>
+      <XPManifest>
+        <DpiAware Value="True/PM_V2"/>
+      </XPManifest></General>
     <BuildModes Count="2">
         <Item1 Name="Release" Default="True">
             <CompilerOptions>

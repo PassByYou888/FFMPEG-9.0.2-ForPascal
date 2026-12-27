@@ -17,6 +17,8 @@ uses
 {$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.CreateForm(T_177_ffmpeg_miniaudio_LiveStreamForm,
     _177_ffmpeg_miniaudio_LiveStreamForm);

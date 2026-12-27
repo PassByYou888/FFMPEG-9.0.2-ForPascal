@@ -17,6 +17,8 @@ uses
 {$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.CreateForm(T_178_ffmpeg_miniaudio_MoviePlayerForm,
     _178_ffmpeg_miniaudio_MoviePlayerForm);

@@ -14,7 +14,11 @@
       <Title Value="_177_ffmpeg_miniaudio_LiveStream"/>
       <UseAppBundle Value="False"/>
       <ResourceType Value="res"/>
-    </General>
+      <Scaled Value="True"/>
+      <UseXPManifest Value="True"/>
+      <XPManifest>
+        <DpiAware Value="True/PM_V2"/>
+      </XPManifest></General>
     <BuildModes Count="2">
         <Item1 Name="Release" Default="True">
             <CompilerOptions>

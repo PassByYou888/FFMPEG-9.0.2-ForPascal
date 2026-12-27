@@ -8,6 +8,7 @@ object _176_ffmpeg_miniaudio_VideoPlayerForm: T_176_ffmpeg_miniaudio_VideoPlayer
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
@@ -88,6 +89,7 @@ object _176_ffmpeg_miniaudio_VideoPlayerForm: T_176_ffmpeg_miniaudio_VideoPlayer
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -158,6 +160,7 @@ object _176_ffmpeg_miniaudio_VideoPlayerForm: T_176_ffmpeg_miniaudio_VideoPlayer
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -16
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Consolas'
     Font.Style = []
     ParentFont = False
